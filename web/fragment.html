@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>被检查的页面片段</title>
+  <style>
+    body { font: 13px/1.4 system-ui, sans-serif; margin: 8px; }
+    section { border: 1px dashed #cbd5e1; margin: 6px 0; padding: 6px; }
+    .ghost { visibility: hidden; }
+    .zero { opacity: 0; }
+  </style>
+</head>
+<body>
+<div id="fragment-root">
+
+  <!-- 重复名称：两个同名 navigation 地标 -->
+  <nav aria-label="主导航"><a href="#a">首页</a></nav>
+  <nav aria-label="主导航"><a href="#b">归档</a></nav>
+
+  <!-- 错误父子角色：listitem 不在 list 中；空 list -->
+  <section>
+    <div role="listitem">游离列表项</div>
+    <ul></ul>
+  </section>
+
+  <!-- 缺失可访问名称 -->
+  <section>
+    <button></button>
+    <img src="x.png">
+    <input type="checkbox">
+  </section>
+
+  <!-- 无效属性组合 -->
+  <section>
+    <div role="checkbox" aria-checked="yes" id="fixme">错误取值（点下方按钮修复）</div>
+    <span role="generic" aria-label="不允许的命名">generic 命名</span>
+    <div role="button" aria-checked="true">button 不支持 aria-checked</div>
+    <button aria-hidden="true">aria-hidden 但可聚焦</button>
+  </section>
+
+  <!-- 引用问题：缺失 id 与跨根引用 -->
+  <section>
+    <span id="ext-label">外部标签文本</span>
+    <div role="textbox" aria-labelledby="no-such-id">缺失引用</div>
+    <x-widget></x-widget>
+  </section>
+
+  <!-- 隐藏节点：整段不参与检查 -->
+  <section hidden>
+    <div role="checkbox" aria-checked="maybe">隐藏区域内的错误不应报告</div>
+  </section>
+
+  <!-- 不可见计算样式：仍检查，但单独统计 -->
+  <section>
+    <button class="ghost">visibility:hidden 按钮</button>
+    <button class="zero">opacity:0 按钮</button>
+  </section>
+
+  <!-- 动态更新演示 -->
+  <section id="dynamic">
+    <div id="dyn-list" role="list">
+      <div role="listitem" id="dyn-item-1">动态项 1</div>
+    </div>
+  </section>
+</div>
+
+<div class="controls">
+  <button id="add-item">添加列表项</button>
+  <button id="remove-item">删除列表项</button>
+  <button id="fix-attr">修复 aria-checked</button>
+  <button id="break-attr">破坏 aria-checked</button>
+</div>
+
+<script>
+  // 跨根引用：shadow 内部 aria-labelledby 指向 document 中的 id。
+  const host = document.querySelector("x-widget");
+  const shadow = host.attachShadow({ mode: "open" });
+  shadow.innerHTML =
+    '<div role="textbox" aria-labelledby="ext-label">shadow 内文本框</div>';
+
+  let n = 1;
+  document.getElementById("add-item").addEventListener("click", () => {
+    n += 1;
+    const item = document.createElement("div");
+    item.setAttribute("role", "listitem");
+    item.id = "dyn-item-" + n;
+    item.textContent = "动态项 " + n;
+    document.getElementById("dyn-list").appendChild(item);
+  });
+  document.getElementById("remove-item").addEventListener("click", () => {
+    const list = document.getElementById("dyn-list");
+    if (list.lastElementChild) list.lastElementChild.remove();
+  });
+  document.getElementById("fix-attr").addEventListener("click", () => {
+    document.getElementById("fixme").setAttribute("aria-checked", "mixed");
+  });
+  document.getElementById("break-attr").addEventListener("click", () => {
+    document.getElementById("fixme").setAttribute("aria-checked", "yes");
+  });
+</script>
+</body>
+</html>

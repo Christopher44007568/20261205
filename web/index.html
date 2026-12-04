@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>ARIA 角色与名称检查器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>ARIA 角色与名称检查器</h1>
+    <div class="toolbar">
+      <button id="btn-rescan">重新扫描</button>
+      <button id="btn-role-check">角色检查（API）</button>
+      <button id="btn-retry">重试失败项</button>
+      <button id="btn-idempotent">重发相同操作</button>
+      <button id="btn-compare">对比空结果样例</button>
+    </div>
+    <div id="stats" class="stats"></div>
+  </header>
+  <main>
+    <section class="pane">
+      <h2>DOM 树</h2>
+      <div id="dom-tree" class="tree"></div>
+    </section>
+    <section class="pane">
+      <h2>诊断</h2>
+      <div id="diagnostics"></div>
+    </section>
+    <section class="pane">
+      <h2>计算后的可访问关系</h2>
+      <div id="details"><p class="empty">在 DOM 树中选择节点。</p></div>
+      <h2>页面片段</h2>
+      <iframe id="fragment-frame" src="fragment.html" title="被检查的页面片段"></iframe>
+      <h2>联调日志</h2>
+      <div id="api-log" class="log"></div>
+    </section>
+  </main>
+  <script src="js/aria-model.js"></script>
+  <script src="js/accname.js"></script>
+  <script src="js/checker.js"></script>
+  <script src="js/domtree.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
