@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>高对比度主题设计器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>高对比度主题设计器</h1>
+    <label>
+      <input type="checkbox" id="hc-toggle" />
+      高对比度模式
+    </label>
+    <span class="spacer"></span>
+    <span id="identity-badge" title="本轮同步执行身份"></span>
+  </header>
+
+  <div id="draft-banner">
+    <span id="draft-text">发现未完成的草稿</span>
+    <button id="draft-resume">继续处理</button>
+    <button id="draft-discard" class="danger">丢弃</button>
+  </div>
+
+  <div class="layout">
+    <!-- 视图一：编辑器 -->
+    <section class="panel" id="editor-view">
+      <h2>颜色（实时调整）</h2>
+      <div id="color-controls"></div>
+      <div class="actions">
+        <button id="btn-preview" class="primary">进入预览</button>
+        <button id="btn-exit-preview" disabled>退出预览</button>
+        <button id="btn-commit">提交保存</button>
+        <button id="btn-draft">存为草稿</button>
+      </div>
+      <div class="actions">
+        <button id="btn-export">导出</button>
+        <button id="btn-import">导入</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden />
+      </div>
+      <div id="status-line"></div>
+    </section>
+
+    <!-- 视图二：组件预览 + 校验 -->
+    <section>
+      <div class="panel">
+        <h2>组件预览</h2>
+        <div id="preview-stage">
+          <div class="demo-row">
+            <button class="demo-btn" id="demo-btn">按钮</button>
+            <button class="demo-btn" disabled>禁用按钮</button>
+            <input class="demo-input" placeholder="输入框" />
+            <input class="demo-input" placeholder="禁用输入" disabled />
+            <a href="#" class="demo-link">链接</a>
+          </div>
+          <div class="demo-row" style="margin-top: 16px">
+            <div class="demo-card">
+              <strong>卡片标题</strong>
+              <p>普通主题带渐变与阴影装饰；高对比度模式下装饰被移除，且不得覆盖焦点与禁用状态。</p>
+            </div>
+            <div class="demo-menu">
+              <div class="item" tabindex="0">菜单项</div>
+              <div class="item selected" tabindex="0">选中项</div>
+              <div class="item disabled">禁用项</div>
+            </div>
+          </div>
+          <div class="state-swatches" id="state-swatches"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="validation" style="margin-top: 16px">
+        <h2>状态校验（焦点 / 禁用 / 选中分别验证，透明叠加按最终颜色）</h2>
+        <table>
+          <thead>
+            <tr><th>组件</th><th>状态</th><th>对比度</th><th>阈值</th><th>结果</th></tr>
+          </thead>
+          <tbody id="validation-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="color.js"></script>
+  <script src="validate.js"></script>
+  <script src="api.js"></script>
+  <script src="state.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
