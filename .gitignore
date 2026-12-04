@@ -1,0 +1,6 @@
+/bin/
+*.test
+*.out
+/formerr
+/formerr-*
+/.formerr-demo/

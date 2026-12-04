@@ -1,0 +1,85 @@
+== 1/8 gofmt 检查 ==
+gofmt 通过
+== 2/8 go vet ==
+== 3/8 go test ==
+?   	formerr/cmd/formerr	[no test files]
+ok  	formerr/internal/formerr	0.002s
+ok  	formerr/internal/httpserver	0.006s
+ok  	formerr/internal/i18n	0.003s
+ok  	formerr/internal/render	0.003s
+== 4/8 构建 CLI ==
+构建通过: bin/formerr
+== 5/8 验收场景 demo（49 项断言） ==
+formerr — 多语言表单错误呈现器 · 验收场景演示
+
+== 1. 同一错误在 zh-CN / en-US / ja-JP 下字段与焦点一致 ==
+  PASS  zh-CN field anchor
+  PASS  zh-CN focus selector
+  PASS  en-US field anchor
+  PASS  en-US focus selector
+  PASS  ja-JP field anchor
+  PASS  ja-JP focus selector
+  PASS  three locales share one focus target
+  PASS  localized messages differ
+
+== 2. 未知错误代码显示可诊断回退（字段/语言/原始参数） ==
+  PASS  zh-CN fallback keeps code
+  PASS  zh-CN fallback keeps field and language
+  PASS  zh-CN fallback keeps raw params
+  PASS  zh-CN structured diagnostic
+  PASS  en-US fallback keeps code
+  PASS  en-US fallback keeps field and language
+  PASS  en-US fallback keeps raw params
+  PASS  en-US structured diagnostic
+  PASS  ja-JP fallback keeps code
+  PASS  ja-JP fallback keeps field and language
+  PASS  ja-JP fallback keeps raw params
+  PASS  ja-JP structured diagnostic
+
+== 3. 切换语言后同一错误定位同一字段，表单数据不变 ==
+  PASS  data unchanged after zh-CN
+  PASS  data unchanged after en-US
+  PASS  data unchanged after ja-JP
+  PASS  data unchanged after zh-CN
+  PASS  focus stable across switches
+
+== 4. 同字段多错误按严重度与首次出现顺序合并 ==
+  PASS  two field groups in first-occurrence order
+  PASS  email primary = highest severity
+  PASS  name tie keeps earliest occurrence
+  PASS  global focus on critical email error
+  PASS  merged field view keeps all errors with severity winner
+
+== 5. 删除来源对象后增量更新只重算受影响区域 ==
+  PASS  affected fields = [email]
+  PASS  email/summary/focus recomputed
+  PASS  unrelated name region served from cache
+  PASS  name region recomputed exactly once
+  PASS  email region recomputed twice (init + delete)
+  PASS  email survives via the other source with merged winner
+
+== 6. 批量记录分别保留成功/失败项，重试不重复执行 ==
+  PASS  first batch partitions successes and failures
+  PASS  retry recovers transient b2; permanent b3 remains failed
+  PASS  successful items executed exactly once despite retry
+  PASS  failed items are retried (b2 recovers, b3 keeps failing)
+  PASS  RetryFailed touches only remaining failures and not successes
+
+== 7. Go 接口桩异常分支返回候选并按版本比较选择 ==
+  PASS  semver numeric comparison 1.10 > 1.9
+  PASS  selected highest version-compatible candidate 1.10.0
+
+== 8. HTML 呈现：三种语言锚点与 autofocus 一致 ==
+  PASS  zh-CN html anchors/focus
+  PASS  zh-CN html echoes data
+  PASS  en-US html anchors/focus
+  PASS  en-US html echoes data
+  PASS  ja-JP html anchors/focus
+  PASS  ja-JP html echoes data
+
+49/49 checks passed — ALL CHECKS PASSED
+== 6/8 render 三语言契约 ==
+== 7/8 batch 成功/失败分离与重试不重复 ==
+== 8/8 HTTP 服务与增量删除 ==
+
+ALL CHECKS PASSED ✅  报告: /home/hj/userfeedback2/uid5-0012/verify-report.txt

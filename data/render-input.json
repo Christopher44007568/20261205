@@ -1,0 +1,48 @@
+{
+  "locale": "zh-CN",
+  "data": {
+    "email": "not-an-email",
+    "name": "",
+    "age": 17
+  },
+  "records": [
+    {
+      "id": "e-email-format",
+      "field": "email",
+      "code": "validation.email",
+      "severity": "error",
+      "sourceId": "src-validation"
+    },
+    {
+      "id": "e-email-length",
+      "field": "email",
+      "code": "validation.min_length",
+      "params": { "min": 6, "actual": 2 },
+      "severity": "warning",
+      "sourceId": "src-validation"
+    },
+    {
+      "id": "e-name-required",
+      "field": "name",
+      "code": "validation.required",
+      "severity": "error",
+      "sourceId": "src-validation"
+    },
+    {
+      "id": "e-age-range",
+      "field": "age",
+      "code": "validation.range",
+      "params": { "min": 18, "max": 99 },
+      "severity": "warning",
+      "sourceId": "src-profile"
+    },
+    {
+      "id": "e-phone-unknown",
+      "field": "phone",
+      "code": "unknown.code.phone_format",
+      "params": { "country": "CN", "digits": 11 },
+      "severity": "error",
+      "sourceId": "src-profile"
+    }
+  ]
+}

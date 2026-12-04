@@ -1,0 +1,21 @@
+{
+  "locale": "ja-JP",
+  "schema_version": "1.0.0",
+  "fallback_locale": "en-US",
+  "messages": {
+    "validation.required": "この項目は必須です。入力してから送信してください。",
+    "validation.email": "有効なメールアドレスを入力してください（例: name@example.com）。",
+    "validation.min_length": "長さは {min} 文字以上で入力してください（現在 {actual} 文字）。",
+    "validation.max_length": "長さは {max} 文字以下で入力してください。",
+    "validation.pattern": "形式が正しくありません。ルール: {pattern}",
+    "validation.number": "有効な数値を入力してください。",
+    "validation.range": "数値は {min} から {max} の間で入力してください。",
+    "validation.custom": "{message}",
+    "field.email": "メールアドレス",
+    "field.name": "お名前",
+    "field.age": "年齢",
+    "diagnostic.unknown_code": "不明なエラーコード {code}（フィールド: {field}；言語: {locale}）。原始パラメータ: {params}",
+    "summary.errors": "フォームに修正が必要なエラーが {count} 件あります。",
+    "focus.first_field": "最初のエラー項目にフォーカスしました: {field}"
+  }
+}

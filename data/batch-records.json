@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "id": "job-001",
+      "locale": "zh-CN",
+      "error": { "field": "email", "code": "validation.email", "severity": "error" }
+    },
+    {
+      "id": "job-002",
+      "locale": "en-US",
+      "error": { "field": "name", "code": "validation.required", "severity": "error" }
+    },
+    {
+      "id": "job-003",
+      "locale": "ja-JP",
+      "error": {
+        "field": "age",
+        "code": "validation.range",
+        "params": { "min": 18, "max": 99 },
+        "severity": "warning"
+      }
+    },
+    {
+      "id": "job-004",
+      "locale": "zh-CN",
+      "error": {
+        "field": "phone",
+        "code": "unknown.code.demo",
+        "params": { "region": "CN", "digits": 11 },
+        "severity": "error"
+      }
+    },
+    {
+      "id": "job-005-invalid-field",
+      "locale": "en-US",
+      "error": { "field": "", "code": "validation.email" }
+    },
+    {
+      "id": "job-006-invalid-code",
+      "locale": "zh-CN",
+      "error": { "field": "name", "code": "" }
+    }
+  ]
+}

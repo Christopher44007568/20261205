@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="{{.Presentation.Locale}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multilingual Form Error Presenter</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 2rem; color: #1f2937; }
+    form { max-width: 34rem; display: grid; gap: 1rem; }
+    .field { display: grid; gap: .25rem; }
+    .field label { font-weight: 600; }
+    .field input { padding: .5rem .6rem; border: 1px solid #9ca3af; border-radius: .375rem; font-size: 1rem; }
+    .field.has-error input { border-color: #dc2626; background: #fef2f2; }
+    .field-error { color: #b91c1c; margin: 0; font-size: .9rem; }
+    .all-errors { margin: .25rem 0 0; padding-left: 1.2rem; color: #b91c1c; font-size: .85rem; }
+    .form-summary { padding: .75rem 1rem; border-radius: .5rem; background: #fff7ed; border: 1px solid #fdba74; }
+    .lang-switch { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    .lang-switch a { padding: .25rem .75rem; border: 1px solid #6b7280; border-radius: 999px; text-decoration: none; color: #374151; }
+    .lang-switch a.active { background: #111827; color: #fff; }
+    .diagnostics { margin-top: 1.5rem; }
+    .diagnostics pre { background: #111827; color: #e5e7eb; padding: .75rem; border-radius: .5rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <nav class="lang-switch" aria-label="language">
+    {{range .Locales}}
+    <a href="?lang={{.}}" {{if eq . $.Presentation.Locale}}class="active" aria-current="true"{{end}} data-locale="{{.}}">{{.}}</a>
+    {{end}}
+  </nav>
+
+  <div class="form-summary" role="status" data-region="summary">
+    {{.Presentation.Summary.Message}}
+  </div>
+
+  <form id="feedback-form" method="post" novalidate>
+    {{range .Presentation.Fields}}
+    <div class="field{{if .HasError}} has-error{{end}}" data-field="{{.Field}}" data-region="field:{{.Field}}">
+      <label for="{{.ElementID}}">{{.Label}}</label>
+      <input type="text"
+             id="{{.ElementID}}"
+             name="{{.Field}}"
+             data-field="{{.Field}}"
+             value="{{$.FieldValue .Field}}"
+             autocomplete="off"
+             {{if .HasError}}aria-invalid="true" aria-describedby="error-{{.ElementID}}"{{end}}
+             {{if eq $.FocusField .Field}}autofocus data-autofocus="true"{{end}}>
+      {{if .HasError}}
+      <p class="field-error" id="error-{{.ElementID}}" role="alert" data-code="{{.PrimaryCode}}" data-severity="{{.Severity}}">{{.Message}}</p>
+      {{if gt .Count 1}}
+      <ul class="all-errors" aria-label="all errors for {{.Field}}">
+        {{range .Errors}}
+        <li data-code="{{.Code}}" data-severity="{{.Severity}}">{{.Message}}</li>
+        {{end}}
+      </ul>
+      {{end}}
+      {{end}}
+    </div>
+    {{end}}
+    <button type="submit">Submit</button>
+  </form>
+
+  {{if .Presentation.Diagnostics}}
+  <section class="diagnostics" data-region="diagnostics" aria-label="diagnostics">
+    <h2>Diagnostics</h2>
+    <pre>{{.DiagnosticsJSON}}</pre>
+    <ul class="diagnostic-list">
+      {{range .Presentation.Diagnostics}}
+      <li data-field="{{.Field}}" data-locale="{{.Locale}}" data-code="{{.Code}}">{{.Reason}}: {{.Code}} @ {{.Field}} ({{.Locale}}) params={{.Params}}</li>
+      {{end}}
+    </ul>
+  </section>
+  {{end}}
+</body>
+</html>

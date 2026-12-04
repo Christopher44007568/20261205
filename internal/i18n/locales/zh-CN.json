@@ -1,0 +1,21 @@
+{
+  "locale": "zh-CN",
+  "schema_version": "1.0.0",
+  "fallback_locale": "en-US",
+  "messages": {
+    "validation.required": "该字段为必填项，请填写后再提交。",
+    "validation.email": "请输入有效的邮箱地址，例如 name@example.com。",
+    "validation.min_length": "内容长度不能少于 {min} 个字符，当前为 {actual} 个。",
+    "validation.max_length": "内容长度不能超过 {max} 个字符。",
+    "validation.pattern": "格式不正确，请符合规则：{pattern}。",
+    "validation.number": "请输入有效的数字。",
+    "validation.range": "数值必须在 {min} 到 {max} 之间。",
+    "validation.custom": "{message}",
+    "field.email": "邮箱",
+    "field.name": "姓名",
+    "field.age": "年龄",
+    "diagnostic.unknown_code": "未知错误代码 {code}（字段：{field}；语言：{locale}）。原始参数：{params}",
+    "summary.errors": "表单共有 {count} 个错误需要修正。",
+    "focus.first_field": "已聚焦到第一个错误字段：{field}"
+  }
+}

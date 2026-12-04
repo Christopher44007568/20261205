@@ -1,0 +1,21 @@
+{
+  "locale": "en-US",
+  "schema_version": "1.0.0",
+  "fallback_locale": "en-US",
+  "messages": {
+    "validation.required": "This field is required. Please fill it in before submitting.",
+    "validation.email": "Enter a valid email address, for example name@example.com.",
+    "validation.min_length": "Length must be at least {min} characters (currently {actual}).",
+    "validation.max_length": "Length must be at most {max} characters.",
+    "validation.pattern": "Invalid format. Expected pattern: {pattern}.",
+    "validation.number": "Enter a valid number.",
+    "validation.range": "Value must be between {min} and {max}.",
+    "validation.custom": "{message}",
+    "field.email": "Email",
+    "field.name": "Full name",
+    "field.age": "Age",
+    "diagnostic.unknown_code": "Unknown error code {code} (field: {field}; language: {locale}). Raw parameters: {params}",
+    "summary.errors": "The form has {count} error(s) that need attention.",
+    "focus.first_field": "Focus moved to the first invalid field: {field}"
+  }
+}
