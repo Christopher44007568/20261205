@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浮层层级调试器 Demo SPA</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app">
+    <nav class="topbar">
+      <strong>SPA 工作台</strong>
+      <div class="actions">
+        <button data-open="modal">打开弹窗</button>
+        <button data-open="drawer">打开抽屉</button>
+        <label>页面缩放
+          <select id="zoomSelect">
+            <option value="1">100%</option>
+            <option value="0.8">80%</option>
+            <option value="1.25">125%</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+
+    <main class="layout">
+      <section class="card" id="cardA">
+        <h2>卡片 A（滚动容器）</h2>
+        <div class="scroll-zone" id="scrollZone">
+          <p>滚动容器内的长内容…</p>
+          <button id="menuBtn">打开菜单</button>
+          <div class="menu" id="menu" hidden>
+            <button>菜单一</button>
+            <button>菜单二</button>
+            <button>菜单三</button>
+          </div>
+          <p class="tall">底部留白，用于验证滚动容器与裁剪。</p>
+        </div>
+      </section>
+
+      <section class="card clipped" id="cardB">
+        <h2>卡片 B（overflow:hidden 裁剪祖先）</h2>
+        <div class="escaped" id="escaped">
+          试图溢出的浮层（被祖先裁剪）
+        </div>
+        <button id="tipBtn">显示提示</button>
+        <div class="tooltip" id="tooltip" hidden>Tooltip 提示文字</div>
+      </section>
+
+      <section class="card" id="cardC">
+        <h2>卡片 C（层叠上下文练习）</h2>
+        <div class="stack-demo">
+          <div class="layer layer-one" id="layerOne">z-index:5 + transform</div>
+          <div class="layer layer-two" id="layerTwo">z-index:10</div>
+          <div class="layer layer-three" id="layerThree">opacity 上下文</div>
+        </div>
+        <div class="hidden-demo" id="hiddenDemo">display:none 的隐藏节点（关系保留）</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog">
+      <h3>模态弹窗</h3>
+      <p>弹窗内部还有一个下拉，用于嵌套层叠上下文分析。</p>
+      <select>
+        <option>选项甲</option>
+        <option>选项乙</option>
+      </select>
+      <div class="modal-actions">
+        <button data-close="modal">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer" hidden>
+    <h3>侧边抽屉</h3>
+    <p>fixed 定位形成独立层叠上下文。</p>
+    <button data-close="drawer">关闭抽屉</button>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+  <script type="module" src="debugger/main.js"></script>
+</body>
+</html>
