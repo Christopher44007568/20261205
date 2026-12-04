@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>活动卡片分享流程</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="card-title">
+      <p class="card__tag">本地活动卡片</p>
+      <h1 id="card-title">周末设计读书会</h1>
+      <p class="card__desc">围绕《设计中的设计》交流产品体验，周六下午三点，线上线下同步。</p>
+      <p class="card__meta">主办：用户体验小组 · 名额 20 人</p>
+      <button id="open-share" class="btn btn--primary" type="button"
+              aria-haspopup="dialog" aria-controls="share-dialog">
+        分享这张卡片
+      </button>
+    </section>
+
+    <dialog id="share-dialog" class="dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog__head">
+        <h2 id="dialog-title">分享活动</h2>
+        <button id="dialog-close" class="btn btn--ghost" value="close" type="submit"
+                aria-label="关闭分享面板">关闭</button>
+      </form>
+
+      <div class="dialog__body">
+        <section class="panel" aria-labelledby="editor-title">
+          <h3 id="editor-title">1. 选择分享内容</h3>
+          <label class="field">
+            <span>标题</span>
+            <input id="field-title" name="title" type="text" required />
+          </label>
+          <label class="field">
+            <span>摘要</span>
+            <textarea id="field-summary" name="summary" rows="3" required></textarea>
+          </label>
+          <label class="field">
+            <span>链接（可选）</span>
+            <input id="field-link" name="link" type="url" placeholder="https://..." />
+          </label>
+          <div class="row">
+            <button id="save-draft" class="btn" type="button">保存草稿</button>
+            <button id="save-checkpoint" class="btn" type="button">存检查点</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="construct-title">
+          <h3 id="construct-title">2. 分享载荷构造器</h3>
+          <p id="task-status" class="status" role="status">状态：未创建</p>
+          <p id="task-meta" class="muted"></p>
+          <div class="row">
+            <button id="construct-btn" class="btn btn--primary" type="button">构造并分享</button>
+            <button id="refresh-task" class="btn" type="button">刷新状态</button>
+          </div>
+          <pre id="payload-preview" class="preview" hidden></pre>
+        </section>
+
+        <section class="panel" aria-labelledby="fallback-title">
+          <h3 id="fallback-title">3. 替代方案</h3>
+          <p class="muted">浏览器不支持分享或取消系统分享时，可复制或下载同一份纯文本。</p>
+          <div class="row">
+            <button id="copy-btn" class="btn" type="button">复制摘要</button>
+            <button id="download-btn" class="btn" type="button">下载纯文本</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="history-title">
+          <h3 id="history-title">检查点与历史（仅查看）</h3>
+          <div class="row">
+            <button id="load-checkpoints" class="btn" type="button">查看检查点</button>
+            <button id="load-history" class="btn" type="button">查看历史</button>
+          </div>
+          <ul id="checkpoint-list" class="list"></ul>
+          <ul id="history-list" class="list"></ul>
+        </section>
+
+        <p id="notice" class="notice" role="alert" hidden></p>
+      </div>
+    </dialog>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
