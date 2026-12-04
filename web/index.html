@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>内容浏览 · 视图切换编排器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>本地内容浏览</h1>
+    <span id="transition-mode" class="mode-badge" aria-live="polite"></span>
+  </header>
+
+  <main id="app">
+    <section id="view-list" class="view" data-view="list" aria-label="列表视图">
+      <div id="card-list" class="card-list" role="list"></div>
+    </section>
+
+    <section id="view-detail" class="view" data-view="detail" aria-label="详情视图" hidden>
+      <button id="btn-back" class="nav-btn" type="button">← 返回列表</button>
+      <article class="panel">
+        <h2 id="detail-title"></h2>
+        <p id="detail-body"></p>
+        <p class="meta">状态:<span id="detail-status"></span> 更新于 <span id="detail-updated"></span></p>
+        <button id="btn-edit" class="nav-btn" type="button">编辑</button>
+      </article>
+    </section>
+
+    <section id="view-edit" class="view" data-view="edit" aria-label="编辑视图" hidden>
+      <button id="btn-back-edit" class="nav-btn" type="button">← 返回详情</button>
+      <article class="panel">
+        <label>标题 <input id="edit-title" type="text" /></label>
+        <label>正文 <textarea id="edit-body" rows="6"></textarea></label>
+        <button id="btn-save" class="nav-btn" type="button">保存并返回详情</button>
+      </article>
+    </section>
+  </main>
+
+  <div id="status-line" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
