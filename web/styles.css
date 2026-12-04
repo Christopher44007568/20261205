@@ -1,0 +1,172 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --ink: #1d2129;
+  --muted: #5b6472;
+  --accent: #2f6fed;
+  --warn: #b45309;
+  --line: #d8dde6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.page-header { padding: 1rem 1.5rem 0; }
+.page-sub { color: var(--muted); margin: 0.25rem 0 0; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1rem;
+  padding: 1rem 1.5rem 2rem;
+  align-items: start;
+}
+
+.settings-main { min-width: 0; }
+
+.setting-group {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+.setting-group legend { font-weight: 600; padding: 0 0.25rem; }
+.setting-group input, .setting-group select {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  max-width: 16rem;
+}
+
+.help-trigger {
+  justify-self: start;
+  border: 1px solid var(--accent);
+  background: #eef3fe;
+  color: var(--accent);
+  border-radius: 0.375rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+.help-trigger[aria-expanded="true"] { background: var(--accent); color: #fff; }
+
+/* 帮助面板：同一节点在侧栏与抽屉之间移动 */
+.help-sidebar { position: sticky; top: 1rem; }
+.help-sidebar:empty { display: none; }
+
+.help-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2rem);
+}
+.help-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.help-panel-title { font-weight: 600; flex: 1; margin: 0; }
+.version-badge {
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.1rem 0.5rem;
+}
+.help-close {
+  border: none;
+  background: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.help-search { padding: 0.75rem 1rem 0; }
+.help-search input {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+}
+.search-results { list-style: none; margin: 0.5rem 0 0; padding: 0; max-height: 10rem; overflow: auto; }
+.search-results li { padding: 0.3rem 0.25rem; border-bottom: 1px dashed var(--line); }
+.search-results button { border: none; background: none; color: var(--accent); cursor: pointer; padding: 0; text-align: left; }
+.search-hit-stale { color: var(--warn); font-size: 0.8rem; margin-left: 0.5rem; }
+
+.help-content { overflow-y: auto; padding: 0.75rem 1rem 1rem; }
+.help-section { margin: 0 0 0.75rem; }
+.help-section h3 { margin: 0 0 0.25rem; font-size: 0.95rem; }
+.help-section p { margin: 0; color: var(--ink); }
+.help-section[data-kind="restriction"] h3 { color: var(--warn); }
+.related-link { border: none; background: none; color: var(--accent); cursor: pointer; padding: 0; }
+
+.expander-toggle {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 0.375rem;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+}
+
+.conflict-banner {
+  background: #fdf3e3;
+  border: 1px solid #f0c886;
+  color: var(--warn);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.conflict-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.conflict-col { border: 1px solid var(--line); border-radius: 0.375rem; padding: 0.5rem 0.75rem; }
+.conflict-col h4 { margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--muted); }
+
+.help-error {
+  background: #fdecec;
+  border: 1px solid #f2b8b8;
+  color: #a12622;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* 移动抽屉 */
+.help-drawer { position: fixed; inset: 0; z-index: 40; }
+.drawer-backdrop { position: absolute; inset: 0; background: rgba(15, 20, 30, 0.45); }
+.drawer-slot {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 0.5rem;
+}
+.drawer-slot .help-panel { max-height: 80vh; border-radius: 0.75rem 0.75rem 0 0; }
+
+@media (max-width: 56rem) {
+  .layout { grid-template-columns: 1fr; }
+  .help-sidebar { display: none; }
+}
+@media (min-width: 56.01rem) {
+  .help-drawer { display: none; }
+}
+
+/* 打印模式：隐藏交互控件，仅保留说明正文 */
+@media print {
+  .help-trigger, .help-close, .help-search, .expander-toggle,
+  .drawer-backdrop, .help-drawer, .no-print { display: none !important; }
+  .layout { grid-template-columns: 1fr; }
+  .help-sidebar { display: block; position: static; }
+  .help-panel { max-height: none; border: none; }
+  .help-content { overflow: visible; }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>复杂设置 · 长说明渐进展开器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>复杂设置</h1>
+    <p class="page-sub">帮助内容与配置均在本地；长说明支持摘要、示例、限制、关联设置与本地搜索。</p>
+  </header>
+
+  <div class="layout">
+    <main id="settings-main" class="settings-main">
+      <form id="settings-form" autocomplete="off">
+        <fieldset class="setting-group" data-field="retention.window">
+          <legend>数据保留窗口</legend>
+          <label for="retention-value">保留时长（天）</label>
+          <input id="retention-value" name="retention.window" type="number" min="1" max="730" value="30">
+          <button type="button" class="help-trigger" data-field="retention.window"
+                  aria-expanded="false" aria-controls="help-panel">
+            查看长说明
+          </button>
+        </fieldset>
+
+        <fieldset class="setting-group" data-field="archive.policy">
+          <legend>归档策略</legend>
+          <label for="archive-policy">超窗数据处理</label>
+          <select id="archive-policy" name="archive.policy">
+            <option value="compress">压缩归档</option>
+            <option value="purge">立即清除</option>
+          </select>
+          <button type="button" class="help-trigger" data-field="archive.policy"
+                  aria-expanded="false" aria-controls="help-panel">
+            查看长说明
+          </button>
+        </fieldset>
+
+        <fieldset class="setting-group" data-field="export.format">
+          <legend>导出格式</legend>
+          <label for="export-format">序列化格式</label>
+          <select id="export-format" name="export.format">
+            <option value="jsonl">JSON Lines</option>
+            <option value="csv">CSV</option>
+          </select>
+          <button type="button" class="help-trigger" data-field="export.format"
+                  aria-expanded="false" aria-controls="help-panel">
+            查看长说明
+          </button>
+        </fieldset>
+
+        <fieldset class="setting-group" data-field="notify.threshold">
+          <legend>告警阈值</legend>
+          <label for="notify-threshold">每小时条数</label>
+          <input id="notify-threshold" name="notify.threshold" type="number" min="1" value="100">
+          <button type="button" class="help-trigger" data-field="notify.threshold"
+                  aria-expanded="false" aria-controls="help-panel">
+            查看长说明
+          </button>
+        </fieldset>
+      </form>
+    </main>
+
+    <!-- 桌面侧栏容器：面板节点在侧栏与抽屉之间移动，保证描述 id 唯一 -->
+    <aside id="help-sidebar" class="help-host help-sidebar" aria-label="帮助侧栏"></aside>
+  </div>
+
+  <!-- 移动抽屉容器 -->
+  <div id="help-drawer" class="help-host help-drawer" hidden>
+    <div class="drawer-backdrop" data-close-help></div>
+    <div class="drawer-slot" id="drawer-slot"></div>
+  </div>
+
+  <script src="help-panel.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
