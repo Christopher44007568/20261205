@@ -1,0 +1,102 @@
+:root {
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --border: #d8dde6;
+  --accent: #2563eb;
+  --text: #1f2937;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans", "Segoe UI", "Arial", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar h1 { font-size: 18px; margin: 0; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+button {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover { border-color: var(--accent); color: var(--accent); }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+}
+
+.bidi-editor {
+  min-height: 360px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 20px;
+  line-height: 2;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bidi-editor:focus { border-color: var(--accent); }
+
+.bidi-paragraph {
+  margin: 0 0 10px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  outline: none;
+}
+
+/* Isolates carry display direction only; no control chars enter the model. */
+.bidi-run { unicode-bidi: isolate; }
+
+.inspector {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 13px;
+}
+
+.inspector h2 { font-size: 15px; margin: 0 0 8px; }
+.inspector dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.inspector dt { color: #6b7280; }
+.inspector dd { margin: 0; font-weight: 600; }
+#stat-model {
+  max-height: 260px;
+  overflow: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

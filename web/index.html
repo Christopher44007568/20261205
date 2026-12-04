@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>混合方向文本编辑器</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1>混合方向文本编辑器</h1>
+    <div class="actions">
+      <button type="button" id="dir-ltr" title="段落方向覆盖为 LTR（Ctrl+Shift+→）">LTR 覆盖</button>
+      <button type="button" id="dir-rtl" title="段落方向覆盖为 RTL（Ctrl+Shift+←）">RTL 覆盖</button>
+      <button type="button" id="dir-auto" title="清除覆盖，按首强字符自动判断">自动方向</button>
+      <button type="button" id="undo">撤销</button>
+      <button type="button" id="redo">重做</button>
+      <button type="button" id="reload">重新载入测试段落</button>
+    </div>
+  </header>
+  <main>
+    <div id="editor" class="bidi-editor" contenteditable="true"
+         aria-label="混合方向文本编辑区"></div>
+    <aside class="inspector" aria-live="polite">
+      <h2>模型检查</h2>
+      <p>段落方向覆盖只影响显示，模型文本不包含任何 Bidi 控制符。</p>
+      <dl>
+        <dt>段落数</dt><dd id="stat-paragraphs">0</dd>
+        <dt>Bidi 隔离/控制符数量</dt><dd id="stat-controls">0</dd>
+        <dt>当前段落方向</dt><dd id="stat-dir">-</dd>
+      </dl>
+      <pre id="stat-model"></pre>
+    </aside>
+  </main>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
