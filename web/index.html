@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>键盘演示动作编排器</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 720px; }
+  fieldset { margin-bottom: 1rem; }
+  label { display: block; margin: .4rem 0; }
+  button { margin-right: .5rem; }
+  dialog { padding: 1rem 1.5rem; }
+  #log { background: #111; color: #9f9; padding: .75rem; min-height: 8rem;
+         font-family: monospace; white-space: pre-wrap; }
+  .rebinding { outline: 3px solid #e80; }
+  #status { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>键盘演示动作编排器</h1>
+<p id="status">状态：空闲</p>
+
+<fieldset>
+  <legend>编排控制</legend>
+  <button id="btn-record">开始录制</button>
+  <button id="btn-stop-record" disabled>停止录制</button>
+  <button id="btn-replay">回放</button>
+  <button id="btn-cancel-replay" disabled>取消回放</button>
+  <button id="btn-load-server">加载服务端当前版本</button>
+  <button id="btn-import">导入旧数据(v1)</button>
+</fieldset>
+
+<fieldset>
+  <legend>演示表单（可用 Tab / 快捷键操作）</legend>
+  <form id="demo-form">
+    <label>姓名 <input id="field-name" type="text" autocomplete="off"></label>
+    <label>邮箱 <input id="field-email" type="email" autocomplete="off"></label>
+    <button type="button" id="btn-help">打开帮助弹层 (Alt+H)</button>
+    <button type="submit" id="btn-submit" data-danger="true">真实提交（危险）</button>
+  </form>
+</fieldset>
+
+<dialog id="help-dialog">
+  <p>这是帮助弹层。按 Esc 或 Alt+H 关闭。</p>
+  <button id="btn-close-dialog">关闭</button>
+</dialog>
+
+<h2>已录制步骤</h2>
+<ol id="steps"></ol>
+<h2>日志</h2>
+<div id="log"></div>
+
+<script src="recorder.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
