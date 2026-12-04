@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS 媒体特性查询构建器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>CSS 媒体特性查询构建器</h1>
+    <div class="biz-bar">
+      <label for="biz-input">业务编号</label>
+      <input id="biz-input" type="text" value="BIZ-1001" spellcheck="false" />
+      <button id="load-btn" class="primary">取样例</button>
+      <button id="history-btn">修订历史</button>
+      <span id="sample-status" class="status-pill" role="status"></span>
+    </div>
+  </header>
+
+  <nav class="view-tabs" role="tablist">
+    <button class="tab active" data-view="builder" role="tab">构建器视图</button>
+    <button class="tab" data-view="matrix" role="tab">版本矩阵视图</button>
+  </nav>
+
+  <main>
+    <section id="view-builder" class="view active">
+      <div class="panel">
+        <h2>1. 媒体特性条件</h2>
+        <div id="condition-editor"></div>
+        <div id="conflict-banner" class="banner conflict hidden"></div>
+      </div>
+
+      <div class="panel">
+        <h2>2. 模拟与支持检测</h2>
+        <div id="simulation-panel"></div>
+      </div>
+
+      <div class="panel">
+        <h2>3. 最终查询与保存</h2>
+        <pre id="query-preview" class="query-box"></pre>
+        <div id="validation-msg" class="banner"></div>
+        <div class="actions">
+          <button id="validate-btn">保存前语法校验</button>
+          <button id="save-btn" class="primary" disabled>校验并前往矩阵确认</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-matrix" class="view">
+      <div class="panel">
+        <h2>组件版本实时命中矩阵</h2>
+        <p class="hint">矩阵与构建器共享同一份条件，点击任一变体可把其查询载入构建器（已确认锁定的选择不受影响）。</p>
+        <div id="component-matrix"></div>
+      </div>
+      <div class="panel">
+        <h2>已确认选择（锁定）</h2>
+        <div id="locked-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="history-drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h2>修订与历史响应</h2>
+      <button id="history-close">关闭</button>
+    </div>
+    <div id="history-content"></div>
+  </aside>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
