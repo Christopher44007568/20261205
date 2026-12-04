@@ -1,0 +1,11 @@
+{
+  "name": "font-flicker-detector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Font loading flicker detector with layout/readability diagnostics and incremental recomputation.",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "start": "go run ./cmd/server -addr :8080"
+  }
+}

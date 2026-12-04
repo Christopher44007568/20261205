@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字体加载闪烁检测器</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>字体加载闪烁检测器</h1>
+    <p>记录回退字体 → 最终字体的布局位移与可读性变化，区分缺字 / 缺失 / 超时三类诊断。</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="controls-heading">
+      <h2 id="controls-heading">检测控制</h2>
+      <div class="controls-grid">
+        <label>字体资源
+          <select id="font-choice">
+            <option value="dejavu-sans.ttf" data-family="DejaVu Sans">DejaVu Sans（拉丁齐全，CJK 缺字）</option>
+            <option value="dejavu-serif.ttf" data-family="DejaVu Serif">DejaVu Serif（衬线对照）</option>
+          </select>
+        </label>
+        <label>字体策略
+          <select id="strategy"></select>
+        </label>
+        <label>故障模拟
+          <select id="simulation"></select>
+        </label>
+        <label>超时阈值 (ms)
+          <input id="timeout-ms" type="number" value="1500" min="100" step="100">
+        </label>
+        <label>增量区域
+          <select id="region-filter"></select>
+        </label>
+        <label class="toggle">
+          <input id="incremental-toggle" type="checkbox">
+          仅重算受影响区域
+        </label>
+      </div>
+      <div class="button-row">
+        <button id="run-detection" class="primary">开始检测</button>
+        <button id="load-steps">刷新步骤追踪</button>
+        <button id="delete-font" class="danger">删除测试字体（保留记录）</button>
+      </div>
+      <div id="status" class="status idle">等待检测</div>
+    </section>
+
+    <section class="panel" aria-labelledby="samples-heading">
+      <h2 id="samples-heading">文字样本</h2>
+      <div id="region-latin" class="sample">The quick brown fox jumps over the lazy dog.</div>
+      <div id="region-cjk" class="sample">中文字体闪烁检测样例：文字位置与墨色变化。</div>
+      <div id="region-mixed" class="sample">Mixed 混排 Layout 位移 measurement sample。</div>
+    </section>
+
+    <section class="panel" aria-labelledby="table-heading">
+      <h2 id="table-heading">测量记录（布局与可读性分别统计）</h2>
+      <table id="measurements">
+        <thead>
+          <tr>
+            <th>区域</th><th>策略</th><th>诊断</th>
+            <th>最大位移</th><th>位移字形</th>
+            <th>缺字数</th><th>墨色变化</th><th>确认状态</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <h3>汇总</h3>
+      <pre id="rollup" class="code-block"></pre>
+    </section>
+
+    <section class="panel" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">步骤追踪（成功 / 失败均可追踪，重试不重复执行）</h2>
+      <table id="steps">
+        <thead>
+          <tr><th>运行</th><th>步骤</th><th>状态</th><th>尝试</th><th>耗时(ms)</th><th>错误码</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel" aria-labelledby="retry-heading">
+      <h2 id="retry-heading">Go 测试端点：超时重发</h2>
+      <div class="controls-grid">
+        <label>幂等 token
+          <input id="retry-token" type="text" placeholder="token-demo-001">
+        </label>
+        <label>超时窗口 (ms)
+          <input id="retry-timeout" type="number" value="400">
+        </label>
+      </div>
+      <div class="button-row">
+        <button id="run-retry-endpoint">调用超时重发端点</button>
+      </div>
+      <pre id="retry-output" class="code-block"></pre>
+    </section>
+
+    <section class="panel" aria-labelledby="deleted-heading">
+      <h2 id="deleted-heading">已删除字体（测量记录仍保留）</h2>
+      <pre id="deleted-output" class="code-block"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

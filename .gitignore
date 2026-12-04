@@ -1,0 +1,10 @@
+# runtime data
+data/
+
+# build output
+/tmp/
+*.out
+
+# editor / os
+.DS_Store
+*.swp
