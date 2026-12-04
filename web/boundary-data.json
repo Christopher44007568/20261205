@@ -1,0 +1,89 @@
+{
+  "flow": "本地格式实验流程",
+  "cases": [
+    {
+      "name": "跨日边界",
+      "note": "UTC 23:30 在 Asia/Shanghai 已是次日，验证切换时区后跨日日期正确变化",
+      "inputs": {
+        "date": "2026-12-05T23:30:00Z",
+        "number": 1234567.891,
+        "amount": 1234.5,
+        "currency": "USD"
+      },
+      "configs": [
+        {
+          "locale": "en-US",
+          "timeZone": "UTC"
+        },
+        {
+          "locale": "zh-CN",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "locale": "en-US",
+          "timeZone": "America/New_York"
+        }
+      ]
+    },
+    {
+      "name": "货币小数位",
+      "note": "JPY=0 位、USD=2 位、BHD=3 位小数，分别验证",
+      "inputs": {
+        "date": "2026-01-01T00:00:00Z",
+        "number": 0.5,
+        "amount": 1234.567,
+        "currency": "BHD"
+      },
+      "configs": [
+        {
+          "locale": "ar-BH",
+          "timeZone": "Asia/Bahrain"
+        },
+        {
+          "locale": "ja-JP",
+          "timeZone": "Asia/Tokyo"
+        }
+      ]
+    },
+    {
+      "name": "负数格式",
+      "note": "负金额在不同 locale 下的符号位置与括号记法",
+      "inputs": {
+        "date": "2026-06-15T12:00:00Z",
+        "number": -987654.321,
+        "amount": -1234.5,
+        "currency": "EUR"
+      },
+      "configs": [
+        {
+          "locale": "de-DE",
+          "timeZone": "Europe/Berlin"
+        },
+        {
+          "locale": "en-US",
+          "timeZone": "America/Chicago"
+        }
+      ]
+    },
+    {
+      "name": "不支持 locale 回退",
+      "note": "xx-INVALID 不受支持，应明确回退并标明来源，而不是抛错退出",
+      "inputs": {
+        "date": "2026-03-10T07:30:00Z",
+        "number": 42,
+        "amount": 9.99,
+        "currency": "JPY"
+      },
+      "configs": [
+        {
+          "locale": "xx-INVALID",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "locale": "zh-CN",
+          "timeZone": "Mars/Olympus_Mons"
+        }
+      ]
+    }
+  ]
+}

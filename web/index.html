@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>本地格式实验台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>本地格式实验台</h1>
+    <p>输入日期、数字与金额，比较多个 locale 与时区下的格式表现。</p>
+  </header>
+
+  <main>
+    <section id="inputs" aria-label="输入区">
+      <h2>输入</h2>
+      <div class="field">
+        <label for="dateInput">日期时间（ISO 8601）</label>
+        <input id="dateInput" type="text" placeholder="2026-12-05T23:30:00Z" />
+        <span class="field-error" data-error-for="dateInput"></span>
+      </div>
+      <div class="field">
+        <label for="numberInput">数字</label>
+        <input id="numberInput" type="text" placeholder="1234567.891" />
+        <span class="field-error" data-error-for="numberInput"></span>
+      </div>
+      <div class="field">
+        <label for="amountInput">金额</label>
+        <input id="amountInput" type="text" placeholder="-1234.5" />
+        <span class="field-error" data-error-for="amountInput"></span>
+      </div>
+      <div class="field">
+        <label for="currencyInput">货币代码（ISO 4217）</label>
+        <input id="currencyInput" type="text" placeholder="USD / JPY / BHD" />
+        <span class="field-error" data-error-for="currencyInput"></span>
+      </div>
+      <div class="actions">
+        <button id="applyBtn" type="button">应用输入</button>
+        <button id="loadBoundaryBtn" type="button">载入边界数据（Go 桩）</button>
+      </div>
+    </section>
+
+    <section id="configs" aria-label="配置区">
+      <h2>对比配置（locale + 时区）</h2>
+      <div class="field">
+        <label for="localeInput">locale</label>
+        <input id="localeInput" type="text" placeholder="zh-CN / en-US / xx-INVALID" />
+      </div>
+      <div class="field">
+        <label for="tzInput">时区（IANA）</label>
+        <input id="tzInput" type="text" placeholder="Asia/Shanghai" />
+        <span class="field-error" data-error-for="tzInput"></span>
+      </div>
+      <div class="actions">
+        <button id="addConfigBtn" type="button">添加配置</button>
+        <button id="snapshotBtn" type="button">保存当前对比到历史</button>
+        <button id="copySpecBtn" type="button">复制格式说明</button>
+      </div>
+      <ul id="configList" class="config-list"></ul>
+    </section>
+
+    <section id="preview" aria-label="预览区">
+      <h2>预览</h2>
+      <div id="previewGrid" class="preview-grid"></div>
+    </section>
+
+    <section id="history" aria-label="历史对比">
+      <h2>历史对比（切换配置后保留）</h2>
+      <div class="actions">
+        <button id="exportHistoryBtn" type="button">导出历史 JSON</button>
+        <button id="importHistoryBtn" type="button">导入历史 JSON</button>
+        <input id="importFile" type="file" accept="application/json" hidden />
+      </div>
+      <div id="historyList"></div>
+    </section>
+
+    <section id="errors" aria-label="错误区">
+      <h2>错误</h2>
+      <ul id="errorList"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
