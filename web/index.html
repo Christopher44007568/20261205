@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>本地化日期区间</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="dlr-app">
+      <header class="dlr-header">
+        <h1 id="app-title">本地化日期区间</h1>
+        <div class="dlr-header-actions">
+          <button type="button" id="history-open">历史记录</button>
+          <label class="dlr-legacy-toggle">
+            <input type="checkbox" id="legacy-foreign">
+            <span>foreign owner</span>
+          </label>
+          <button type="button" id="legacy-replay">重放旧操作</button>
+        </div>
+      </header>
+
+      <section class="dlr-workspace">
+        <div id="calendar-view" class="dlr-card" aria-label="calendar"></div>
+        <div id="form-view" class="dlr-card" aria-label="form"></div>
+      </section>
+    </main>
+
+    <aside id="history-drawer" class="dlr-drawer" aria-hidden="true"></aside>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

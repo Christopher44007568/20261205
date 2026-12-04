@@ -1,0 +1,8 @@
+{
+  "name": "localized-date-range-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
