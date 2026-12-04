@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>语言资源包校验器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>语言资源包校验器</h1>
+    <p class="subtitle">比较基准语言与多个 JSON 资源包：缺失键、多余键、重命名、变量差异、复数分类</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <h2>1. 选择资源包</h2>
+
+      <div class="field">
+        <label for="baseFile">基准语言资源包</label>
+        <input type="file" id="baseFile" accept=".json,application/json">
+        <div class="meta" id="baseMeta">尚未选择基准包</div>
+        <textarea id="baseContent" spellcheck="false"
+          placeholder="也可以直接粘贴基准 JSON 内容"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="pkgFiles">待校验资源包（可多选）</label>
+        <input type="file" id="pkgFiles" accept=".json,application/json" multiple>
+        <div class="meta" id="pkgMeta">尚未选择资源包</div>
+      </div>
+
+      <div class="actions">
+        <button id="runBtn" type="button">运行校验</button>
+        <button id="clearBtn" type="button" class="ghost">清空草稿</button>
+        <span id="draftState" class="draft-state" aria-live="polite"></span>
+      </div>
+
+      <div id="globalError" class="banner error" hidden></div>
+      <div id="globalStatus" class="banner info" hidden></div>
+    </section>
+
+    <section class="panel result-panel">
+      <h2>2. 校验结果</h2>
+      <div id="overall" class="overall" hidden></div>
+      <div id="results" class="results">
+        <p class="empty-hint">选择基准包和至少一个资源包后点击“运行校验”。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>语法错误只隔离该资源包 · 重命名与新增/删除分开显示 · 复数分类差异不自动修复</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

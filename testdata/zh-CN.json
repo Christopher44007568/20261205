@@ -1,0 +1,9 @@
+{
+  "app": {
+    "title": "本地化控制台",
+    "welcome": "欢迎，{name}"
+  },
+  "items": "{count, plural, other {# 项}}",
+  "new_section": "Settings",
+  "shared": "当前用户 {user}"
+}

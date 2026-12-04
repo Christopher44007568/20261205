@@ -1,0 +1,9 @@
+{
+  "app": {
+    "title": "Console de localisation",
+    "welcome": "Bienvenue, {name} ({role})"
+  },
+  "items": "{count, plural, one {# élément} many {# éléments} other {# éléments}}",
+  "old_section": "Paramètres",
+  "shared": "Connecté en tant que {user}"
+}

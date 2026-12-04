@@ -1,0 +1,9 @@
+{
+  "app": {
+    "title": "Консоль локализации",
+    "welcome": "Добро пожаловать, {name}"
+  },
+  "locale_specific_note": "Только для русского пакета",
+  "items": "{count, plural, one {# элемент} other {# элементов}}",
+  "shared": "Вход как {user}"
+}

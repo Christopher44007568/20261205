@@ -1,0 +1,9 @@
+{
+  "app": {
+    "title": "Localization Console",
+    "welcome": "Welcome, {name}"
+  },
+  "items": "{count, plural, one {# item} other {# items}}",
+  "old_section": "Settings",
+  "shared": "Signed in as {user}"
+}
