@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>响应式数据查看器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1>数据查看器</h1>
+    <div class="toolbar-controls">
+      <input id="filter" type="search" placeholder="筛选姓名 / 邮箱 / 角色…" aria-label="筛选记录">
+      <button id="clear-filter" type="button">恢复筛选</button>
+      <label class="simulate">
+        <input id="simulate-fail" type="checkbox"> 模拟适配故障
+      </label>
+      <button id="toggle-layout" type="button" aria-pressed="false">切换到卡片</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <main id="viewport" class="viewport">
+    <section id="table-view" aria-label="表格视图"></section>
+    <section id="card-view" aria-label="卡片视图" hidden></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
