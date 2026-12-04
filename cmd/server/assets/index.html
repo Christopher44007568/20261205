@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICU Message Workbench</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>ICU Message Workbench</h1>
+    <div class="toolbar">
+      <label>Default language
+        <select id="defaultSelect"></select>
+      </label>
+      <span id="versionBadge" class="version"></span>
+      <button id="importBtn" type="button">Import parameters</button>
+      <button id="duplicateBtn" type="button">Duplicate message</button>
+      <button id="saveBtn" type="button" class="primary">Save draft</button>
+    </div>
+    <div id="saveStatus" class="save-status" role="status"></div>
+  </header>
+
+  <main id="app" class="layout">
+    <aside class="panel keys-panel">
+      <h2>Message keys</h2>
+      <div id="keyList"></div>
+    </aside>
+
+    <section class="panel editor-panel">
+      <div class="panel-head">
+        <h2 id="activeKeyLabel"></h2>
+        <div id="localeTabs" class="tabs"></div>
+      </div>
+      <textarea id="editor" spellcheck="false"
+        placeholder="Write an ICU message, e.g. {count, plural, one {# item} other {# items}}"></textarea>
+      <div class="subhead"><h3>Validation</h3></div>
+      <div id="diagnostics" class="diagnostics"></div>
+    </section>
+
+    <section class="panel preview-panel">
+      <h2>Preview across languages</h2>
+      <div id="previews" class="previews"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "icu-message-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ICU MessageFormat editing workbench (Go API + vanilla JS editor)",
+  "scripts": {
+    "test": "node --test testdata/icu.node.test.js testdata/state.node.test.js",
+    "serve": "go run ./cmd/server"
+  }
+}

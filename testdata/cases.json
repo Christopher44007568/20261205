@@ -1,0 +1,137 @@
+{
+  "syntaxErrors": [
+    "hello {name",
+    "hello }",
+    "{count, plural, one {# item} other {# items}",
+    "{x, bogus, {a}}",
+    "{count, plural, bogus {x} other {y}}",
+    "it's {name"
+  ],
+  "validSyntax": [
+    "a '{b}' c",
+    "Hello {name}!",
+    "{count, plural, =0 {none} one {#} other {#}}",
+    "{g, select, male {he} other {they}}"
+  ],
+  "validation": [
+    {
+      "name": "missingAndExtra",
+      "source": "Hello {first} {last}",
+      "locale": "en",
+      "params": ["first", "unused"],
+      "wantKinds": ["missing_variable", "extra_variable"],
+      "valid": false
+    },
+    {
+      "name": "enPluralComplete",
+      "source": "{count, plural, one {# item} other {# items}}",
+      "locale": "en",
+      "params": ["count"],
+      "wantKinds": [],
+      "valid": true
+    },
+    {
+      "name": "enPluralMissingOne",
+      "source": "{count, plural, other {# items}}",
+      "locale": "en",
+      "params": ["count"],
+      "wantKinds": ["missing_plural_branch"],
+      "valid": false
+    },
+    {
+      "name": "ruPluralBranches",
+      "source": "{n, plural, one {#} few {#} many {#} other {#}}",
+      "locale": "ru",
+      "params": ["n"],
+      "wantKinds": [],
+      "valid": true
+    },
+    {
+      "name": "ruPluralIncomplete",
+      "source": "{n, plural, one {#} other {#}}",
+      "locale": "ru",
+      "params": ["n"],
+      "wantKinds": ["missing_plural_branch"],
+      "valid": false
+    },
+    {
+      "name": "zhOnlyOther",
+      "source": "{n, plural, other {# 条}}",
+      "locale": "zh-CN",
+      "params": ["n"],
+      "wantKinds": [],
+      "valid": true
+    },
+    {
+      "name": "nestedMissingVars",
+      "source": "{count, plural, one {{gender, select, male {his {toy}} other {their {toy}}}} other {{gender, select, male {his {toy}} other {their {toy}}}}}",
+      "locale": "en",
+      "params": ["count"],
+      "wantKinds": ["missing_variable"],
+      "valid": false
+    },
+    {
+      "name": "nestedValid",
+      "source": "{count, plural, one {{gender, select, male {his {toy}} other {their {toy}}}} other {{gender, select, male {his {toy}} other {their {toy}}}}}",
+      "locale": "en",
+      "params": ["count", "gender", "toy"],
+      "wantKinds": [],
+      "valid": true
+    },
+    {
+      "name": "selectMissingOther",
+      "source": "{g, select, male {he} female {she}}",
+      "locale": "en",
+      "params": ["g"],
+      "wantKinds": ["missing_select_branch"],
+      "valid": false
+    }
+  ],
+  "render": [
+    {
+      "name": "plural",
+      "source": "{count, plural, =0 {no items} one {# item} other {# items}}",
+      "locale": "en",
+      "cases": [
+        { "params": { "count": 0 }, "want": "no items" },
+        { "params": { "count": 1 }, "want": "1 item" },
+        { "params": { "count": 3 }, "want": "3 items" }
+      ]
+    },
+    {
+      "name": "offset",
+      "source": "{n, plural, offset:1 =0 {nobody} =1 {you} one {you and one other} other {you and # others}}",
+      "locale": "en",
+      "cases": [
+        { "params": { "n": 3 }, "want": "you and 2 others" },
+        { "params": { "n": 1 }, "want": "you" }
+      ]
+    },
+    {
+      "name": "russianPlural",
+      "source": "{n, plural, one {# книга} few {# книги} many {# книг} other {# книги}}",
+      "locale": "ru",
+      "cases": [
+        { "params": { "n": 1 }, "want": "1 книга" },
+        { "params": { "n": 3 }, "want": "3 книги" },
+        { "params": { "n": 11 }, "want": "11 книг" }
+      ]
+    },
+    {
+      "name": "missingKeepsPlaceholder",
+      "source": "hi {name}",
+      "locale": "en",
+      "cases": [
+        { "params": {}, "want": "hi {name}", "wantIssues": 1 }
+      ]
+    },
+    {
+      "name": "nestedSelect",
+      "source": "{n, plural, one {{g, select, male {he says} other {they say}} one} other {many}}",
+      "locale": "en",
+      "cases": [
+        { "params": { "n": 1, "g": "male" }, "want": "he says one" }
+      ]
+    }
+  ]
+}
