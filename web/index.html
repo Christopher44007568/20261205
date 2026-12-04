@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>长时间阅读 · 唤醒锁控制器</title>
+		<style>
+			:root { color-scheme: light dark; }
+			body {
+				font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+				margin: 0; display: grid; grid-template-columns: 1fr 360px; gap: 24px;
+				padding: 24px; max-width: 1180px; margin-inline: auto;
+			}
+			article { line-height: 1.9; font-size: 1.05rem; }
+			aside { display: flex; flex-direction: column; gap: 16px; }
+			.card {
+				border: 1px solid #8884; border-radius: 12px; padding: 16px;
+				background: #8881;
+			}
+			button {
+				border: 0; border-radius: 8px; padding: 8px 12px; margin: 2px;
+				cursor: pointer; font-size: 0.95rem;
+			}
+			button:disabled { opacity: 0.5; cursor: not-allowed; }
+			.mono { font-family: ui-monospace, monospace; }
+			#lock-state[data-state="active"] { color: #1a7f37; font-weight: 700; }
+			#lock-state[data-state="failed"] { color: #cf222e; font-weight: 700; }
+			#lock-state[data-state="paused"] { color: #9a6700; font-weight: 700; }
+			#reminder-banner, #batch-result {
+				border-radius: 8px; padding: 10px; white-space: pre-wrap;
+			}
+			#reminder-banner[data-kind="warning"] { background: #fff8c5; color: #7d5e00; }
+			#batch-result[data-kind="error"] { background: #ffebe9; color: #82071e; }
+			#batch-result[data-kind="ok"] { background: #dafbe1; color: #0a3622; }
+			textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; }
+			small { opacity: 0.75; }
+			@media (max-width: 900px) { body { grid-template-columns: 1fr; } }
+		</style>
+	</head>
+	<body>
+		<article>
+			<h1>长时间阅读示例文章</h1>
+			<p>
+				专注阅读时，屏幕常亮可以避免系统自动锁屏打断思路。本页通过 Screen Wake Lock API
+				申请屏幕常亮：点击「开始专注阅读」后申请常亮；暂停、切换标签页、最小化窗口或离开页面时
+				立即释放。若申请失败，页面会解释原因并自动降级为带提醒的计时阅读，绝不会把失败显示成已启用。
+			</p>
+			<p>
+				深度工作强调在无干扰的环境中长时间集中注意力于单一任务。阅读同样如此：环境光线、设备设置、
+				通知打扰都会影响沉浸感。唤醒锁只负责保持屏幕点亮，真正的专注仍然来自明确的目标与节奏。
+			</p>
+			<p>
+				当浏览器因为权限变化、省电模式或系统策略而收回唤醒锁时，控制器会立即把状态切换为失败并说明原因，
+				普通阅读计时和五分钟一次的提醒会继续工作。暂停后再次回到页面不会自动续锁，需要手动重新申请；
+				重复申请时旧句柄会先被释放，因此任何时刻最多只保留一个有效句柄。
+			</p>
+			<p>
+				右侧面板由 Go 数据服务提供。你可以模拟失败响应、独立取消进行中的请求，还可以恢复面板的旧版本：
+				恢复后开始新的界面世代，旧世代迟到的响应会被直接忽略，无法再改变当前界面。
+			</p>
+		</article>
+
+		<aside>
+			<section class="card">
+				<h2>唤醒锁控制</h2>
+				<p>状态：<span id="lock-state" data-state="idle">未启用</span></p>
+				<p>句柄：<span id="lock-handle">无句柄</span></p>
+				<p>原因：<small id="lock-reason">—</small></p>
+				<div>
+					<button id="btn-start" type="button">开始专注阅读</button>
+					<button id="btn-pause" type="button">暂停并释放</button>
+					<button id="btn-relock" type="button">手动重新申请</button>
+					<button id="btn-stop" type="button">结束阅读</button>
+				</div>
+			</section>
+
+			<section class="card">
+				<h2>阅读计时与提醒</h2>
+				<p>已读时长：<strong class="mono" id="reading-elapsed">00:00:00</strong></p>
+				<p>提醒次数：<span id="reminder-count">0</span>（每 5 分钟）</p>
+				<div id="reminder-banner" role="status" hidden></div>
+			</section>
+
+			<section class="card">
+				<h2>阅读唤醒锁面板（Go 数据服务）</h2>
+				<p>界面世代：<span id="panel-generation">0</span> · 忽略的过期响应：<span id="ignored-count">0</span></p>
+				<p id="panel-status">尚未加载</p>
+				<p>服务策略：<small id="panel-policy">—</small></p>
+				<div>
+					<button id="panel-refresh" type="button">正常加载</button>
+					<button id="panel-fail" type="button">模拟失败响应</button>
+					<button id="panel-cancel" type="button">独立取消请求</button>
+					<button id="panel-restore" type="button">恢复面板（新世代）</button>
+				</div>
+			</section>
+
+			<section class="card">
+				<h2>批量记录</h2>
+				<textarea id="batch-input" rows="8">{
+  "records": [
+    { "id": "read-1001", "action": "acquire", "duration": 600 },
+    { "id": "read-1001", "action": "release" }
+  ]
+}</textarea>
+				<small>同一 id 出现互斥动作会被整批拒绝（不会静默合并）；把第二行改成相同的 acquire 即可通过。</small>
+				<div><button id="batch-submit" type="button">提交批量记录</button></div>
+				<div id="batch-result" aria-live="polite"></div>
+			</section>
+		</aside>
+
+		<script type="module" src="/js/app.js"></script>
+	</body>
+</html>
