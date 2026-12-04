@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>翻译占位符语义检查器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>翻译占位符语义检查器</h1>
+    <div class="topbar-actions">
+      <label class="fixture-picker">
+        备选数据
+        <select id="fixtureSelect"></select>
+      </label>
+      <label class="fixture-picker">
+        源文版本
+        <select id="versionSelect"></select>
+      </label>
+      <button id="newSessionBtn" type="button">新建会话</button>
+      <button id="endSessionBtn" type="button" class="secondary">结束会话</button>
+      <button id="exportBtn" type="button" class="secondary">导出译文</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="editor-column">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>源文</h2>
+          <span id="sourceMeta" class="meta"></span>
+        </div>
+        <textarea id="sourceInput" spellcheck="false"></textarea>
+        <div class="token-map" id="sourceTokens"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>译文</h2>
+          <span id="translationMeta" class="meta"></span>
+        </div>
+        <textarea id="translationInput" spellcheck="false"></textarea>
+        <div class="token-map" id="translationTokens"></div>
+      </div>
+    </section>
+
+    <section class="report-column">
+      <div class="panel status-panel" id="statusPanel">
+        <div class="summary">
+          <div class="summary-total">
+            <span id="totalCount">–</span>
+            <small>剩余问题</small>
+          </div>
+          <div class="summary-cats">
+            <span class="chip chip-variable" id="countVariable">变量 0</span>
+            <span class="chip chip-tag" id="countTag">标签 0</span>
+            <span class="chip chip-punct" id="countPunct">标点 0</span>
+          </div>
+        </div>
+        <div class="revision-line">
+          <span id="revisionLabel">未创建会话</span>
+          <span id="requestState" class="request-state"></span>
+        </div>
+        <div id="errorBanner" class="error-banner hidden"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>问题定位</h2>
+        </div>
+        <div id="issueList" class="issue-list">
+          <p class="empty-hint">尚未检查</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>合法语序调整</h2>
+        </div>
+        <div id="orderList" class="order-list">
+          <p class="empty-hint">暂无</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
