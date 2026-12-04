@@ -1,0 +1,7 @@
+# runtime data and build artifacts
+/data/
+/*.db
+*.tmp
+formsim
+/formsim
+.DS_Store

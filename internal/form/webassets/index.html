@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>条件表单规则模拟器</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>条件表单规则模拟器</h1>
+    <div class="topbar-actions">
+      <label>过期回调策略
+        <select id="policy-select">
+          <option value="audit">留痕后丢弃</option>
+          <option value="discard">直接丢弃</option>
+        </select>
+      </label>
+      <button id="btn-open">打开模拟</button>
+      <button id="btn-close">关闭并保存</button>
+      <button id="btn-reopen" class="secondary">关闭后重新进入</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>表单（源对象）</h2>
+        <select id="form-select"></select>
+        <div class="row">
+          <button id="btn-analyze">静态分析</button>
+          <button id="btn-delete" class="danger">删除源对象</button>
+        </div>
+        <div id="delete-result" class="muted small"></div>
+      </section>
+
+      <section class="card">
+        <h2>分析结果</h2>
+        <div id="analysis-status" class="badge">未分析</div>
+        <ul id="diagnostics" class="list"></ul>
+        <h3>统一依赖图</h3>
+        <ul id="graph-edges" class="list small"></ul>
+      </section>
+
+      <section class="card">
+        <h2>不可达清单</h2>
+        <h3>静态（永久）</h3>
+        <ul id="unreachable-static" class="list small"></ul>
+        <h3>运行时（当前值）</h3>
+        <ul id="unreachable-runtime" class="list small"></ul>
+      </section>
+    </aside>
+
+    <section class="content">
+      <section class="card">
+        <h2>步骤导航</h2>
+        <div id="step-bar" class="steps"></div>
+        <div id="jump-info" class="muted small"></div>
+      </section>
+
+      <section class="card">
+        <h2>字段（修改即增量重算）</h2>
+        <div id="recomputed-badge" class="badge hidden">重算字段：-</div>
+        <div id="fields" class="fields"></div>
+      </section>
+
+      <section class="card">
+        <h2>过期回调演练</h2>
+        <div class="row wrap">
+          <button id="btn-callback-live" class="secondary">投递当前纪元回调</button>
+          <button id="btn-callback-stale" class="secondary">投递过期回调</button>
+        </div>
+        <ul id="callback-results" class="list small"></ul>
+      </section>
+
+      <section class="card">
+        <h2>历史变化路径</h2>
+        <div class="muted small">恢复原值会追加记录而非截断；专注位置保留在最近编辑字段。</div>
+        <ul id="history" class="list small"></ul>
+      </section>
+
+      <section class="card">
+        <h2>有序测试端点</h2>
+        <div class="row wrap">
+          <button id="btn-testrun">运行有序批量测试</button>
+          <span class="muted small">按请求次序返回，保留响应时间</span>
+        </div>
+        <pre id="testrun-output" class="output"></pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
