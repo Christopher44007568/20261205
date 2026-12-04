@@ -1,0 +1,12 @@
+# simulator runtime ledger and binaries
+/data/
+*.jsonl
+/simulator/simulator
+/hist-sim-bin
+
+# node
+node_modules/
+
+# editor / os
+.DS_Store
+*.swp

@@ -1,0 +1,11 @@
+{
+  "name": "history-snapshot-differ",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:dom": "node --test test/browser-dom.test.js",
+    "serve": "go run ./simulator -web web"
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>历史快照差异器</title>
+	<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+	<header class="app-header">
+		<h1>历史快照差异器</h1>
+		<p class="muted">
+			路由、查询参数、组件展开与本地筛选的并排差异核对。
+			所有快照仅保存在本浏览器（localStorage），损坏序列化不会被恢复成可用页面。
+		</p>
+		<div class="toolbar">
+			<button type="button" data-action="capture" class="primary">保存当前状态快照</button>
+			<button type="button" data-action="import-v1">导入 v1 旧版样例</button>
+			<button type="button" data-action="import-v2">导入 v2 旧版样例</button>
+			<button type="button" data-action="import-tampered">导入被篡改样例</button>
+			<button type="button" data-action="import-truncated">导入截断损坏样例</button>
+			<button type="button" data-action="clear-all">清空全部快照</button>
+		</div>
+		<div id="app-status" class="app-status" role="status"></div>
+	</header>
+
+	<main class="layout">
+		<section class="column">
+			<div id="live-panel" class="card"></div>
+			<div id="simulator-panel" class="card"></div>
+		</section>
+
+		<section class="column">
+			<div id="snapshot-list" class="card"></div>
+		</section>
+
+		<section class="column column-wide">
+			<div id="diff-view" class="card"></div>
+			<div id="restore-panel" class="card">
+				<p class="muted">在快照列表选择“部分恢复”后，这里会先展示差异计划，确认后才应用。</p>
+			</div>
+		</section>
+	</main>
+
+	<script type="module" src="js/app.js"></script>
+</body>
+</html>
