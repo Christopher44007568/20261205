@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多语言内容对照器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>多语言内容对照器</h1>
+    <div class="meta">
+      <span>Schema <b id="schemaVersion">-</b></span>
+      <span>会话 <b id="sessionId">-</b></span>
+      <span>版本 <b id="stateVersion">-</b></span>
+      <span>来源 <b id="lastSource">-</b></span>
+    </div>
+  </header>
+
+  <section class="entry-bar">
+    <div class="entry-group">
+      <h2>两个并发入口</h2>
+      <button id="entryA" class="entry active" data-source="entry-a">入口 A（主工作台）</button>
+      <button id="entryB" class="entry" data-source="entry-b">入口 B（并发操作）</button>
+      <button id="retryBtn">本地重试上次请求</button>
+    </div>
+    <div class="entry-group">
+      <h2>基准语言</h2>
+      <select id="baseSelect"></select>
+    </div>
+    <div class="entry-group">
+      <h2>检查点</h2>
+      <button id="checkpointBtn">保存检查点</button>
+      <select id="checkpointSelect"><option value="">选择检查点恢复…</option></select>
+    </div>
+  </section>
+
+  <section class="status-bar">
+    <div id="stats" class="stats"></div>
+    <div id="failedBranches" class="failed-branches" hidden></div>
+  </section>
+
+  <section class="rtl-bar">
+    <h2>RTL 独立排版</h2>
+    <div id="rtlControls"></div>
+  </section>
+
+  <main>
+    <table id="compareTable">
+      <thead><tr id="tableHead"></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </main>
+
+  <section class="history">
+    <h2>操作与来源历史</h2>
+    <ul id="historyList"></ul>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="render.js"></script>
+  <script src="events.js"></script>
+</body>
+</html>
