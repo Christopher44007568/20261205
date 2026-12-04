@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>滚动锁定协调器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>滚动锁定协调器</h1>
+    <p>多层弹窗与抽屉同时打开时，背景滚动锁定的申请、叠加与释放演示。</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>弹层控制</h2>
+      <div class="btn-row">
+        <button id="open-modal" type="button">打开弹窗</button>
+        <button id="open-drawer" type="button">打开抽屉</button>
+      </div>
+      <p class="hint">弹窗与抽屉各自独立申请滚动锁；按 Esc 只关闭最上层。</p>
+      <dl class="status">
+        <div><dt>当前锁定层数</dt><dd id="lock-count">0</dd></div>
+        <div><dt>body padding-right</dt><dd id="body-padding">(未补偿)</dd></div>
+        <div><dt>页面滚动位置</dt><dd id="scroll-pos">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <h2>协调轮次</h2>
+      <div class="btn-row">
+        <button id="bump-version" type="button">模拟后台新版本</button>
+        <select id="filter">
+          <option value="all">全部条目</option>
+          <option value="odd">仅奇数条目</option>
+          <option value="even">仅偶数条目</option>
+        </select>
+      </div>
+      <p class="hint">收到新版本时先释放上一轮资源，再开始新一轮协调。</p>
+      <p>当前版本：<strong id="version">-</strong></p>
+      <h3>待确认</h3>
+      <ul id="pending-list" class="item-list"></ul>
+      <h3>完成列表</h3>
+      <ul id="done-list" class="item-list done"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>已有草稿（不受协调器影响）</h2>
+      <ul id="draft-list" class="item-list"></ul>
+    </section>
+
+    <section class="panel filler">
+      <h2>占位内容（制造页面滚动）</h2>
+      <p id="filler-text"></p>
+    </section>
+  </main>
+
+  <div id="modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-box">
+      <h3>弹窗层</h3>
+      <p>本层持有独立的滚动锁。关闭本层不会解除抽屉层的锁定。</p>
+      <button id="close-modal" type="button">关闭弹窗</button>
+    </div>
+  </div>
+
+  <div id="drawer" class="drawer hidden" role="dialog" aria-modal="true">
+    <h3>抽屉层</h3>
+    <p>本层持有独立的滚动锁。关闭本层不会解除弹窗层的锁定。</p>
+    <button id="close-drawer" type="button">关闭抽屉</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
