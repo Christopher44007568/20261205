@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>语言感知搜索排序台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>语言感知搜索排序台</h1>
+    <p class="subtitle">本地多语言名录 · 大小写 / 重音 / locale 规则 · 无外部服务</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <label class="field">
+        <span>Locale</span>
+        <select id="locale-select"></select>
+      </label>
+      <label class="field grow">
+        <span>搜索（重音与大小写不敏感，按所选 locale 折叠）</span>
+        <span class="search-row">
+          <input id="search-input" type="search" placeholder="例如 muller、istanbul、ä、ss、ıs" autocomplete="off">
+          <button id="cancel-search" type="button">取消搜索</button>
+        </span>
+      </label>
+      <fieldset class="field sim">
+        <legend>接口模拟器（仅本地失败响应）</legend>
+        <label><input type="radio" name="sim" value="" checked> 正常</label>
+        <label><input type="radio" name="sim" value="failure"> 503 失败</label>
+        <label><input type="radio" name="sim" value="bad-locale"> 400 失败</label>
+      </fieldset>
+    </section>
+
+    <section id="status-banner" class="banner hidden" role="status"></section>
+
+    <section class="panel meta">
+      <div><strong>请求 locale：</strong><span id="req-locale"></span></div>
+      <div><strong>生效 locale：</strong><span id="eff-locale"></span></div>
+      <div><strong>回退规则：</strong><span id="fallback-rule"></span></div>
+      <div><strong>分组边界：</strong><span id="boundary-rule"></span></div>
+      <div><strong>命中：</strong><span id="match-count"></span></div>
+      <div><strong>已选对象：</strong><span id="selected-info"></span></div>
+    </section>
+
+    <section id="directory" class="directory" aria-live="polite"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
