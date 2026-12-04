@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>本地化快捷键提示器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>本地化快捷键提示器</h1>
+      <p class="sub" id="service-meta">连接后端中…</p>
+    </div>
+    <div class="scope-switch" role="group" aria-label="作用域切换">
+      <button data-scope="global" class="scope-btn">全局</button>
+      <button data-scope="page" class="scope-btn active">页面</button>
+      <button data-scope="dialog" class="scope-btn">弹窗</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>本地环境</h2>
+      <div class="grid">
+        <label>键盘布局
+          <select id="layout-select"></select>
+        </label>
+        <label>系统语言
+          <select id="language-select">
+            <option value="zh-CN">简体中文</option>
+            <option value="en-US">English</option>
+            <option value="de-DE">Deutsch</option>
+            <option value="fr-FR">Français</option>
+          </select>
+        </label>
+        <label class="check">输入法状态
+          <span class="switch-row">
+            <input type="checkbox" id="ime-toggle" />
+            <span id="ime-state">未激活</span>
+          </span>
+        </label>
+        <label>当前弹窗
+          <select id="dialog-select">
+            <option value="settings">设置弹窗</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint-line" id="recovery-line"></p>
+    </section>
+
+    <section class="panel">
+      <h2>物理键盘（高亮当前提示按键位置）</h2>
+      <div id="keyboard" class="keyboard" aria-label="物理键盘示意"></div>
+    </section>
+
+    <section class="panel">
+      <h2>按键提示</h2>
+      <div id="hints" class="hints"></div>
+    </section>
+
+    <section class="panel">
+      <h2>冲突检测（全局 / 页面 / 弹窗 三级）</h2>
+      <div id="conflicts" class="conflicts"></div>
+    </section>
+  </main>
+
+  <div id="dialog-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="设置弹窗">
+    <div class="dialog">
+      <h2>设置弹窗（作用域：弹窗）</h2>
+      <p>弹窗打开期间提示以弹窗级绑定为准；关闭后恢复页面级提示。</p>
+      <div id="dialog-hints" class="hints"></div>
+      <button id="close-dialog" class="primary">关闭弹窗，恢复页面级提示</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {"modifiers": ["Ctrl"], "key": "KeyR", "owner": "browser", "reasonKey": "reason.browser.reload"},
+  {"modifiers": ["Ctrl"], "key": "KeyW", "owner": "browser", "reasonKey": "reason.browser.closeTab"},
+  {"modifiers": ["Ctrl"], "key": "KeyN", "owner": "browser", "reasonKey": "reason.browser.newWindow"},
+  {"modifiers": ["Ctrl", "Shift"], "key": "KeyN", "owner": "browser", "reasonKey": "reason.browser.incognito"},
+  {"modifiers": ["Ctrl"], "key": "KeyT", "owner": "browser", "reasonKey": "reason.browser.newTab"},
+  {"modifiers": ["Ctrl"], "key": "KeyJ", "owner": "browser", "reasonKey": "reason.browser.downloads"},
+  {"modifiers": ["Ctrl"], "key": "KeyH", "owner": "browser", "reasonKey": "reason.browser.history"},
+  {"modifiers": ["Ctrl", "Shift"], "key": "KeyW", "owner": "browser", "reasonKey": "reason.browser.closeAll"},
+  {"modifiers": ["Meta"], "key": "Space", "owner": "system", "reasonKey": "reason.system.spotlight"},
+  {"modifiers": ["Meta"], "key": "KeyQ", "owner": "system", "reasonKey": "reason.system.quitApp"},
+  {"modifiers": ["Alt"], "key": "Tab", "owner": "system", "reasonKey": "reason.system.switchApp"},
+  {"modifiers": ["Meta"], "key": "KeyL", "owner": "system", "reasonKey": "reason.system.lock"}
+]

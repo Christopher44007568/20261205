@@ -1,0 +1,7 @@
+# 运行时本地状态（用户文案覆盖与界面偏好），不入库
+data/state.json
+data/state.json.tmp
+
+# 构建产物
+/bin/
+*.exe

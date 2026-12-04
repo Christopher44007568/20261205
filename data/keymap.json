@@ -1,0 +1,99 @@
+{
+  "version": "2026.12.0",
+  "bindings": {
+    "global": [
+      {
+        "id": "g.search",
+        "action": "search",
+        "modifiers": ["Ctrl"],
+        "key": "KeyF",
+        "description": "全局查找",
+        "hintOverrides": {"en-US": "Find anywhere", "de-DE": "Global suchen", "fr-FR": "Rechercher partout"}
+      },
+      {
+        "id": "g.quickOpen",
+        "action": "quickOpen",
+        "modifiers": ["Ctrl"],
+        "key": "KeyP",
+        "description": "快速打开",
+        "hintOverrides": {"en-US": "Quick open", "de-DE": "Schnell öffnen", "fr-FR": "Ouverture rapide"}
+      },
+      {
+        "id": "g.save",
+        "action": "save",
+        "modifiers": ["Ctrl"],
+        "key": "KeyS",
+        "description": "保存",
+        "hintOverrides": {"en-US": "Save", "de-DE": "Speichern", "fr-FR": "Enregistrer"}
+      },
+      {
+        "id": "g.refresh",
+        "action": "refresh",
+        "modifiers": ["Ctrl"],
+        "key": "KeyR",
+        "description": "刷新（浏览器占用示例）",
+        "hintOverrides": {"en-US": "Refresh (reserved demo)"}
+      },
+      {
+        "id": "g.closeTab",
+        "action": "closeTab",
+        "modifiers": ["Ctrl"],
+        "key": "KeyW",
+        "description": "关闭标签页（浏览器占用示例）",
+        "hintOverrides": {"en-US": "Close tab (reserved demo)"}
+      }
+    ],
+    "page": [
+      {
+        "id": "p.searchInPage",
+        "action": "searchInPage",
+        "modifiers": ["Ctrl"],
+        "key": "KeyF",
+        "description": "页面内查找（覆盖全局查找）",
+        "hintOverrides": {"en-US": "Find in page (overrides global)"}
+      },
+      {
+        "id": "p.duplicateLine",
+        "action": "duplicateLine",
+        "modifiers": ["Ctrl", "Shift"],
+        "key": "KeyD",
+        "description": "向下复制行",
+        "hintOverrides": {"en-US": "Duplicate line down"}
+      },
+      {
+        "id": "p.copyLine",
+        "action": "copyLine",
+        "modifiers": ["Ctrl", "Shift"],
+        "key": "KeyD",
+        "description": "复制当前行（与复制行同级冲突）",
+        "hintOverrides": {"en-US": "Copy current line (same-scope conflict)"}
+      },
+      {
+        "id": "p.insertAccent",
+        "action": "insertAccent",
+        "modifiers": ["Shift"],
+        "key": "KeyE",
+        "description": "插入重音符号（输入法激活时会被吞掉）",
+        "hintOverrides": {"en-US": "Insert accent (swallowed by IME when active)"}
+      }
+    ],
+    "dialog:settings": [
+      {
+        "id": "d.saveSettings",
+        "action": "saveSettings",
+        "modifiers": ["Ctrl"],
+        "key": "KeyS",
+        "description": "保存设置（弹窗内遮蔽页面保存）",
+        "hintOverrides": {"en-US": "Save settings (dialog shadowing)"}
+      },
+      {
+        "id": "d.resetForm",
+        "action": "resetForm",
+        "modifiers": ["Ctrl", "Alt"],
+        "key": "KeyR",
+        "description": "重置表单",
+        "hintOverrides": {"en-US": "Reset form"}
+      }
+    ]
+  }
+}

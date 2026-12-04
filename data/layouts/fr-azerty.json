@@ -1,0 +1,47 @@
+{
+  "id": "fr-azerty",
+  "name": "Français AZERTY",
+  "keys": [
+    {"code": "Backquote", "row": 1, "col": 0, "w": 1},
+    {"code": "Digit1", "row": 1, "col": 1, "w": 1},
+    {"code": "Digit2", "row": 1, "col": 2, "w": 1},
+    {"code": "Digit3", "row": 1, "col": 3, "w": 1},
+    {"code": "Digit4", "row": 1, "col": 4, "w": 1},
+    {"code": "KeyQ", "row": 2, "col": 0, "w": 1},
+    {"code": "KeyW", "row": 2, "col": 1, "w": 1},
+    {"code": "KeyE", "row": 2, "col": 2, "w": 1},
+    {"code": "KeyR", "row": 2, "col": 3, "w": 1},
+    {"code": "KeyS", "row": 2, "col": 4, "w": 1},
+    {"code": "KeyD", "row": 2, "col": 5, "w": 1},
+    {"code": "KeyF", "row": 2, "col": 6, "w": 1},
+    {"code": "KeyY", "row": 2, "col": 7, "w": 1},
+    {"code": "KeyP", "row": 2, "col": 9, "w": 1},
+    {"code": "KeyA", "row": 3, "col": 0, "w": 1},
+    {"code": "KeyZ", "row": 4, "col": 0, "w": 1},
+    {"code": "KeyX", "row": 4, "col": 1, "w": 1},
+    {"code": "KeyC", "row": 4, "col": 2, "w": 1},
+    {"code": "KeyV", "row": 4, "col": 3, "w": 1},
+    {"code": "Space", "row": 5, "col": 0, "w": 5}
+  ],
+  "labels": {
+    "Backquote": "²", "Digit1": "&", "Digit2": "é", "Digit3": "\"", "Digit4": "'",
+    "KeyQ": "a", "KeyW": "z", "KeyE": "e", "KeyR": "r", "KeyS": "s",
+    "KeyD": "d", "KeyF": "f", "KeyY": "y", "KeyA": "q", "KeyZ": "w",
+    "KeyX": "x", "KeyC": "c", "KeyV": "v", "KeyP": "p", "Space": "␣"
+  },
+  "shiftLabels": {
+    "Digit1": "1", "Digit2": "2", "Digit3": "3", "Digit4": "4",
+    "KeyQ": "A", "KeyW": "Z", "KeyE": "E", "KeyR": "R", "KeyS": "S",
+    "KeyD": "D", "KeyF": "F", "KeyY": "Y", "KeyA": "Q", "KeyZ": "W",
+    "KeyX": "X", "KeyC": "C", "KeyV": "V", "KeyP": "P"
+  },
+  "altLabels": {
+    "Digit1": "1", "Digit2": "~"
+  },
+  "logicalToPhysical": {
+    "KeyA": "KeyQ",
+    "KeyQ": "KeyA",
+    "KeyZ": "KeyW",
+    "KeyW": "KeyZ"
+  }
+}
