@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>正常滚动页面：对照组</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #fafbfd;
+      color: #232a36;
+      line-height: 1.7;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 24px 18px 60px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; margin-top: 28px; }
+    p { font-size: 15px; margin: 10px 0; }
+    .scroll-box {
+      margin-top: 16px;
+      height: 180px;
+      overflow: auto;
+      border: 1px solid #d3d9e5;
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+    }
+    .big-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #2f6fed;
+      color: #fff;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>正常滚动对照组</h1>
+    <p>这个页面故意做得很长。页面级纵向滚动属于正常行为，审计器不应把它报告为溢出问题。</p>
+    <h2>可滚动容器也是正常的</h2>
+    <div class="scroll-box" id="log-box" tabindex="0">
+      <p>日志行 01：容器设置了 overflow:auto，超出的内容通过滚动访问。</p>
+      <p>日志行 02：可滚动容器与 overflow:hidden 的固定高度容器判定不同。</p>
+      <p>日志行 03：审计器需要区分“可通过滚动到达”和“被裁切无法到达”。</p>
+      <p>日志行 04：只有内容被固定边界裁掉且无法滚动时才计为固定高度溢出。</p>
+      <p>日志行 05：键盘 Tab 在容器内移动焦点时，焦点不会越出视口。</p>
+      <p>日志行 06：按钮满足最小触控尺寸，不会产生触控目标告警。</p>
+      <p>日志行 07：文本自然换行，没有 nowrap 截断，也没有省略号裁切。</p>
+      <p>日志行 08：放大到 200% 后页面依然可以通过滚动完整阅读。</p>
+      <p>日志行 09：这是审计结果中期望为零问题的对照页面。</p>
+      <p>日志行 10：结束。</p>
+    </div>
+    <h2>更多自然流动的内容</h2>
+    <p>下面的段落只用于制造正常的文档长度。弹性布局与自动高度让内容随字体缩放自然增高，页面整体滚动即可覆盖全部信息。</p>
+    <p>响应式排版的关键是避免固定像素高度、避免裁切溢出，并保证交互控件具备足够大的命中区域。</p>
+    <p>当浏览器放大到 200% 时，CSS 像素布局会等比变大，视口里同时可见的内容变少，但只要没有固定边界裁切，信息仍然完整可达。</p>
+    <button class="big-btn" type="button" id="primary-action">符合尺寸的主按钮</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>卡片列表：截断与固定高度溢出</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f4f6fb;
+      color: #1f2733;
+      padding: 16px;
+    }
+    h1 { font-size: 22px; margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .card {
+      background: #fff;
+      border: 1px solid #d9deea;
+      border-radius: 10px;
+      padding: 12px;
+      /* Fixed height turns zoom growth into real overflow. */
+      height: 140px;
+      overflow: hidden;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      line-height: 1.3;
+      /* Single-line ellipsis: clamped text is intentional truncation, and
+         must be detected rather than treated as normal scrolling. */
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .actions { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .tiny-btn {
+      width: 24px;
+      height: 24px;
+      min-width: 0;
+      padding: 0;
+      border: 1px solid #8a93a6;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>卡片列表（截断 / 固定高度 / 小触控目标）</h1>
+  <div class="grid" id="card-grid">
+    <article class="card">
+      <h2>季度运营分析报告标题非常长以至于在窄屏和高缩放时被省略号截断的情况</h2>
+      <p>这张卡片使用固定高度与隐藏溢出，放大后段落文字会被容器裁掉，属于固定高度溢出，而不是正常页面滚动。</p>
+    </article>
+    <article class="card">
+      <h2>短标题</h2>
+      <p>正常卡片，文字较短，放大后仍可能因固定高度被裁切，需要测量证据确认。</p>
+    </article>
+    <article class="card">
+      <h2>另一个超长的产品需求评审会议纪要标题用于触发文字截断检测规则</h2>
+      <p>第二个固定高度卡片，底部按钮触控目标只有 24×24 像素。</p>
+    </article>
+  </div>
+  <div class="actions">
+    <button class="tiny-btn" type="button" aria-label="收藏">★</button>
+    <button class="tiny-btn" type="button" aria-label="分享">↗</button>
+    <button class="tiny-btn" type="button" aria-label="更多">⋯</button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "browser-zoom-auditor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "浏览器缩放审计器：本地页面在 125%/150%/200% 与窄屏下的布局审计",
+  "scripts": {
+    "test": "node --test web/js/engine.test.js web/js/runner.test.js",
+    "syntax": "node --check web/js/engine.js && node --check web/js/runner.js && node --check web/js/app.js"
+  }
+}

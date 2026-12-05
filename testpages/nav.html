@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>导航与表单：焦点越界与触控目标</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #eef2f8;
+      color: #1f2733;
+    }
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 56px;
+      background: #20304d;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      z-index: 10;
+    }
+    header .logo { font-weight: 700; margin-right: 8px; white-space: nowrap; }
+    .chip {
+      flex: 0 0 auto;
+      height: 28px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 999px;
+      background: #33507f;
+      color: #fff;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    main { padding: 70px 16px 40px; max-width: 720px; margin: 0 auto; }
+    form {
+      background: #fff;
+      border: 1px solid #d9deea;
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    label { font-size: 14px; display: grid; gap: 6px; }
+    input, select {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid #9aa4b8;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .row { display: flex; gap: 8px; }
+    .mini {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #8a93a6;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .offscreen-panel {
+      position: fixed;
+      top: 70px;
+      /* The panel starts outside the viewport; an element inside it is still
+         focusable, which produces keyboard focus escape. */
+      right: -220px;
+      width: 200px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #d9deea;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(16, 24, 40, .18);
+    }
+    .offscreen-panel a { display: block; margin-bottom: 8px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo">ZoomAudit</span>
+    <button class="chip" type="button">工作台</button>
+    <button class="chip" type="button">审计历史记录</button>
+    <button class="chip" type="button">问题清单与元素定位</button>
+    <button class="chip" type="button">测试视口管理</button>
+    <button class="chip" type="button">系统偏好设置入口</button>
+  </header>
+  <main>
+    <h1>导航与表单</h1>
+    <p>固定顶栏在窄屏放大后会横向溢出；右侧抽屉默认位于视口外，但其链接仍可通过 Tab 获得键盘焦点。</p>
+    <form>
+      <label>项目名称
+        <input type="text" value="浏览器缩放审计器">
+      </label>
+      <label>测试视口
+        <select>
+          <option>窄屏 375×800</option>
+          <option>桌面 1280×900</option>
+        </select>
+      </label>
+      <div class="row">
+        <button class="mini" type="button" aria-label="减少">−</button>
+        <button class="mini" type="button" aria-label="增加">＋</button>
+      </div>
+    </form>
+  </main>
+  <aside class="offscreen-panel" id="offscreen-panel" aria-label="快捷抽屉">
+    <a href="#settings" id="offscreen-link">视口外但可聚焦的链接（焦点越界）</a>
+    <a href="#top">另一个视口外链接</a>
+  </aside>
+</body>
+</html>

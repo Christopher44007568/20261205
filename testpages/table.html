@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据表格：横向滚动与混合问题</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f7fb;
+      color: #1f2733;
+      padding: 16px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 10px;
+      background: #fff;
+      border: 1px solid #d9deea;
+      border-radius: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-bottom: 12px;
+    }
+    .toolbar .title {
+      font-weight: 700;
+      /* The title can be clipped by the fixed-height toolbar. */
+    }
+    .icon-btn {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border: 1px solid #8a93a6;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid #d9deea;
+      border-radius: 10px;
+      background: #fff;
+    }
+    table { border-collapse: collapse; width: 760px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e6e9f1; text-align: left; font-size: 13px; }
+    th { background: #eef2fb; white-space: nowrap; }
+    td.long { white-space: nowrap; }
+    .note { margin-top: 12px; font-size: 13px; color: #556070; }
+  </style>
+</head>
+<body>
+  <div class="toolbar" id="toolbar">
+    <span class="title">审计结果明细表：本标题在窄屏高缩放时会被固定高度工具条裁切</span>
+    <button class="icon-btn" type="button" aria-label="筛选">⚑</button>
+    <button class="icon-btn" type="button" aria-label="排序">↕</button>
+    <button class="icon-btn" type="button" aria-label="导出">⇩</button>
+  </div>
+  <div class="table-wrap" id="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>页面</th><th>视口</th><th>缩放</th><th>问题类型</th>
+          <th>元素选择器</th><th>测量证据</th><th>状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>cards.html</td><td>375×800</td><td>200%</td><td>固定高度溢出</td>
+          <td class="long">article.card:nth-child(1) &gt; p</td>
+          <td class="long">scrollHeight=176 clientHeight=96 overflow=hidden</td><td>open</td>
+        </tr>
+        <tr>
+          <td>nav.html</td><td>375×800</td><td>150%</td><td>键盘焦点越界</td>
+          <td class="long">#offscreen-link</td>
+          <td class="long">focusRect.right=595 viewport.width=375</td><td>open</td>
+        </tr>
+        <tr>
+          <td>table.html</td><td>375×800</td><td>125%</td><td>触控目标过小</td>
+          <td class="long">.icon-btn</td>
+          <td class="long">26×26 css px, threshold=44</td><td>resolved</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">表格容器使用 overflow:auto，横向滚动是正常访问路径，不计为布局问题；工具条的隐藏裁切才是问题。</p>
+</body>
+</html>

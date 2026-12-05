@@ -1,0 +1,4 @@
+/zomaudit
+/data/
+*.tmp
+node_modules/

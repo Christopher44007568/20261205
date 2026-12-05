@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器缩放审计器</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>浏览器缩放审计器</strong>
+      <span id="engine-badge" class="badge">engine …</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-run" class="primary" type="button">开始审计</button>
+      <button id="btn-cancel" class="danger" type="button" disabled>取消任务</button>
+      <button id="btn-cleanup" type="button">清理已解决记录</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-left">
+      <h2>测试页面</h2>
+      <ul id="page-list" class="page-list"></ul>
+
+      <h2>审计矩阵</h2>
+      <div class="matrix-controls">
+        <fieldset>
+          <legend>测试视口</legend>
+          <div id="viewport-pickers"></div>
+        </fieldset>
+        <fieldset>
+          <legend>缩放比例</legend>
+          <div id="zoom-pickers"></div>
+        </fieldset>
+      </div>
+
+      <h2>页面源码（保存后仅重跑受影响组合）</h2>
+      <textarea id="page-editor" spellcheck="false" placeholder="选择左侧页面后可编辑"></textarea>
+      <div class="editor-actions">
+        <button id="btn-save-page" type="button">保存修改</button>
+        <span id="editor-meta" class="muted"></span>
+      </div>
+
+      <h2>任务进度</h2>
+      <div class="progress-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="progress-text" class="muted">尚未运行</p>
+      <ul id="run-log" class="run-log"></ul>
+    </section>
+
+    <section class="panel panel-center">
+      <div class="preview-head">
+        <h2>问题定位预览</h2>
+        <div class="preview-meta">
+          <span id="preview-context" class="muted">未选择问题</span>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <iframe id="preview-frame" title="测试页面预览" src="about:blank"></iframe>
+        <div id="focus-guard" class="focus-guard" hidden></div>
+      </div>
+    </section>
+
+    <section class="panel panel-right">
+      <h2>问题清单</h2>
+      <div class="filters">
+        <label>类型
+          <select id="filter-kind">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label>视口
+          <select id="filter-viewport">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label>状态
+          <select id="filter-status">
+            <option value="">全部</option>
+            <option value="open">未解决</option>
+            <option value="resolved">已解决</option>
+          </select>
+        </label>
+      </div>
+      <div id="finding-summary" class="finding-summary"></div>
+      <ul id="finding-list" class="finding-list"></ul>
+    </section>
+  </main>
+
+  <script src="/js/engine.js"></script>
+  <script src="/js/runner.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
