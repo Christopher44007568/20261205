@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concept Atlas · 跨语言锚点映射器</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="brand-copy">
+          <p class="kicker">DOCUMENT CONCEPT SYSTEM</p>
+          <h1>概念锚点 <span>/ Concept Atlas</span></h1>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div id="proxy-chip" class="proxy-chip loading" title="Go 请求代理状态">
+          <span class="status-dot"></span>
+          <span id="proxy-label">连接代理</span>
+          <span id="proxy-meta" class="proxy-meta">—</span>
+        </div>
+        <div id="language-switch" class="language-switch" role="tablist" aria-label="语言版本"></div>
+      </div>
+      <div class="topbar-actions">
+        <button id="preview-button" class="button button-ghost" type="button">
+          <span class="button-icon">◎</span> 定位预览
+        </button>
+        <button id="publish-button" class="button button-primary" type="button">
+          发布版本 <span id="publish-count" class="button-badge">—</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="rail rail-left">
+        <section class="panel language-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="overline">LANGUAGE GRAPH</p>
+              <h2>语言版本</h2>
+            </div>
+            <button id="reset-button" class="text-button" type="button">重置</button>
+          </div>
+          <div id="language-list" class="language-list"></div>
+          <div class="panel-foot">
+            标题可以不同，概念 ID 必须一致。
+          </div>
+        </section>
+
+        <section class="panel outline-panel">
+          <div class="panel-heading panel-heading-tight">
+            <h2>章节概念</h2>
+            <span id="outline-count" class="count-pill">—</span>
+          </div>
+          <div id="outline" class="outline"></div>
+        </section>
+
+        <section class="reading-card">
+          <p class="overline">CURRENT READING CONCEPT</p>
+          <div class="reading-card-row">
+            <span class="live-dot"></span>
+            <strong id="current-title">等待文档加载</strong>
+          </div>
+          <code id="current-concept" class="reading-anchor">—</code>
+          <p class="reading-hint">切换语言时按此概念恢复位置</p>
+        </section>
+      </aside>
+
+      <section class="doc-column" aria-label="文档预览">
+        <div class="doc-toolbar">
+          <div class="doc-breadcrumb">
+            <span id="doc-lang-label">简体中文</span>
+            <span class="breadcrumb-slash">/</span>
+            <span class="mono">docs</span>
+          </div>
+          <div class="doc-toolbar-note">
+            <span class="stable-icon">#</span>
+            锚点与标题解耦
+          </div>
+          <div id="doc-status" class="doc-status">载入中</div>
+        </div>
+        <div id="doc-scroll" class="doc-scroll">
+          <div id="doc-sheet" class="doc-sheet">
+            <div class="loading-state">
+              <span class="spinner"></span>
+              <p>正在通过 Go 请求代理读取模拟载荷…</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rail rail-right">
+        <section class="panel health-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="overline">ANCHOR HEALTH</p>
+              <h2>锚点健康</h2>
+            </div>
+            <span id="health-status" class="health-pill">检查中</span>
+          </div>
+          <div class="health-metrics">
+            <div><strong id="resolved-count">—</strong><span>已解析</span></div>
+            <div><strong id="pending-count">—</strong><span>待处理</span></div>
+            <div><strong id="dangling-count">—</strong><span>悬空</span></div>
+          </div>
+          <div class="health-bar" aria-hidden="true">
+            <span id="bar-resolved" class="bar-resolved"></span>
+            <span id="bar-pending" class="bar-pending"></span>
+            <span id="bar-dangling" class="bar-dangling"></span>
+          </div>
+          <p class="health-note">所有旧链接只按概念 ID 解析，禁止标题相似度兜底。</p>
+        </section>
+
+        <section class="panel links-panel">
+          <div class="panel-heading panel-heading-tight">
+            <h2>旧链接</h2>
+            <span id="link-count" class="count-pill">—</span>
+          </div>
+          <div class="filter-row" id="link-filters">
+            <button class="filter-chip active" data-filter="all" type="button">全部</button>
+            <button class="filter-chip" data-filter="dangling" type="button">悬空</button>
+            <button class="filter-chip" data-filter="pending" type="button">待处理</button>
+          </div>
+          <div id="link-list" class="link-list"></div>
+        </section>
+
+        <section id="issue-panel" class="panel issue-panel">
+          <div class="panel-heading panel-heading-tight">
+            <h2>发布校验</h2>
+            <span id="issue-count" class="count-pill">—</span>
+          </div>
+          <div id="issue-list" class="issue-list"></div>
+        </section>
+
+        <section class="publish-panel">
+          <div class="publish-state">
+            <span id="publish-dot" class="status-dot"></span>
+            <div>
+              <strong id="publish-title">尚未发布</strong>
+              <p id="publish-message">完成概念映射后可发布</p>
+            </div>
+          </div>
+          <button id="publish-panel-button" class="button button-primary button-full" type="button">
+            运行发布校验
+          </button>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="preview-dialog" class="modal">
+    <div class="modal-head">
+      <div>
+        <p class="overline">LANGUAGE POSITION PREVIEW</p>
+        <h2>切换语言后的定位结果</h2>
+      </div>
+      <button class="icon-button" data-close="preview-dialog" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="preview-current" class="preview-current"></div>
+      <p class="modal-help">同一个概念在不同语言中的标题可以不同，但锚点保持一致。选择语言即可按概念恢复阅读位置。</p>
+      <div id="preview-grid" class="preview-grid"></div>
+    </div>
+  </dialog>
+
+  <dialog id="repair-dialog" class="modal">
+    <div class="modal-head">
+      <div>
+        <p class="overline">LEGACY LINK REPAIR</p>
+        <h2>修复悬空锚点</h2>
+      </div>
+      <button class="icon-button" data-close="repair-dialog" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="repair-source" class="repair-source"></div>
+      <label class="field-label" for="repair-concept">映射到概念</label>
+      <select id="repair-concept" class="select-input"></select>
+      <p class="source-lock-note"><span>⌁</span> 原始 URL、来源与访问上下文将永久保留。</p>
+      <div class="modal-actions">
+        <button class="button button-ghost" data-close="repair-dialog" type="button">取消</button>
+        <button id="repair-submit" class="button button-primary" type="button">保留来源并修复</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="publish-dialog" class="modal modal-wide">
+    <div class="modal-head">
+      <div>
+        <p class="overline">RELEASE GATE</p>
+        <h2 id="publish-dialog-title">发布校验</h2>
+      </div>
+      <button class="icon-button" data-close="publish-dialog" type="button" aria-label="关闭">×</button>
+    </div>
+    <div id="publish-dialog-body" class="modal-body"></div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="modal modal-small">
+    <div class="modal-head">
+      <div>
+        <p class="overline">DESTRUCTIVE ACTION</p>
+        <h2 id="confirm-title">删除章节？</h2>
+      </div>
+      <button class="icon-button" data-close="confirm-dialog" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message" class="confirm-message"></p>
+      <div class="modal-actions">
+        <button class="button button-ghost" data-close="confirm-dialog" type="button">取消</button>
+        <button id="confirm-submit" class="button button-danger" type="button">确认删除</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
