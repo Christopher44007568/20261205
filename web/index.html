@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>本地工作区 · 统一状态中心</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5fe0'/%3E%3Cpath d='M16 7l7 9-7 9-7-9z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#searchInput">跳到搜索框</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <div class="brand-text">
+        <h1>本地工作区统一状态中心</h1>
+        <p class="brand-sub">空数据 · 加载失败 · 搜索无结果 · 无权限 —— 统一组件，各自不同的原因与下一步</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span id="serviceStatus" class="status-pill" data-state="connecting" role="status">本地服务连接中…</span>
+    </div>
+  </header>
+
+  <section class="simulator" id="simulatorPanel" aria-labelledby="simulatorTitle">
+    <div class="sim-head">
+      <div>
+        <h2 id="simulatorTitle"><span class="head-icon" aria-hidden="true"><svg class="svg-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>本地模拟器控制台</h2>
+        <p class="sim-desc">全部页面状态由这里切换（Go 服务端场景）。切换状态只改变响应分支，不会覆盖已成功加载的页面数据。</p>
+      </div>
+      <button type="button" id="simReset" class="btn btn-ghost btn-sm">重置全部场景</button>
+    </div>
+
+    <div class="sim-grid">
+      <div class="sim-group sim-group-global">
+        <span class="sim-label" id="globalScenarioLabel">全局场景（同时作用于三个工作区）</span>
+        <div class="segmented" role="group" aria-labelledby="globalScenarioLabel" id="globalScenarioButtons">
+          <button type="button" class="seg-btn" data-scope="all" data-scenario="normal" aria-pressed="true">正常数据</button>
+          <button type="button" class="seg-btn" data-scope="all" data-scenario="empty" aria-pressed="false">空数据</button>
+          <button type="button" class="seg-btn" data-scope="all" data-scenario="error" aria-pressed="false">加载失败</button>
+          <button type="button" class="seg-btn" data-scope="all" data-scenario="no-results" aria-pressed="false">搜索无结果</button>
+          <button type="button" class="seg-btn" data-scope="all" data-scenario="forbidden" aria-pressed="false">无权限</button>
+        </div>
+      </div>
+      <div class="sim-group sim-group-per" id="simPerWs"></div>
+      <div class="sim-group sim-group-guide">
+        <label class="sim-label" for="guideModeSelect">空状态行动引导 · Go 样例分支</label>
+        <select id="guideModeSelect" class="select">
+          <option value="normal">正常：返回引导 + 空结果样例</option>
+          <option value="empty">空结果：样例源反馈空结果（empty-result）</option>
+          <option value="error">错误：样例源反馈错误（service-error）</option>
+        </select>
+        <p class="sim-hint">引导结果始终附带 <code>source</code>、<code>version</code> 与 <code>failureBranch</code>，并支持并发修改冲突分支。</p>
+      </div>
+    </div>
+    <p class="sim-revision" id="simRevision" data-testid="sim-revision">模拟器版本：—</p>
+  </section>
+
+  <main class="layout">
+    <nav class="workspace-tabs" id="workspaceTabs" role="tablist" aria-label="本地工作区"></nav>
+
+    <section class="workspace-panel" id="workspacePanel" role="tabpanel" aria-labelledby="tab-projects" tabindex="-1">
+      <form id="queryForm" class="toolbar" role="search" aria-label="工作区搜索与筛选">
+        <div class="field field-search">
+          <label for="searchInput">关键词</label>
+          <input id="searchInput" name="q" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="搜索…" aria-describedby="searchHint">
+          <span id="searchHint" class="field-hint">回车或点击“查询”触发；重试会保留这里的输入</span>
+        </div>
+        <div class="field field-filter">
+          <label for="statusFilter">筛选</label>
+          <select id="statusFilter" name="status" class="select"></select>
+        </div>
+        <div class="toolbar-actions">
+          <button type="submit" id="searchBtn" class="btn btn-primary">查询</button>
+          <button type="button" id="refreshBtn" class="btn btn-secondary">刷新</button>
+        </div>
+      </form>
+
+      <div class="list-meta">
+        <span id="resultCount" class="result-count" aria-live="off"></span>
+        <span id="cacheInfo" class="cache-info" data-testid="cache-info"></span>
+      </div>
+
+      <div id="stateRegion" class="state-region" aria-busy="false"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Go 本地 HTTP 服务 · 多工作区统一状态演示 · 数据均为本地样例，无外部网络依赖</span>
+  </footer>
+
+  <div id="srAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="sr-announcer"></div>
+  <div id="srAlert" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true" data-testid="sr-alert"></div>
+
+  <div id="createDialog" class="modal" hidden>
+    <div class="modal-backdrop" data-close-dialog></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="createDialogTitle" aria-describedby="createDialogDesc">
+      <h2 id="createDialogTitle">创建第一条记录</h2>
+      <p id="createDialogDesc" class="modal-desc">提交后会写入 Go 本地服务的运行时数据，并把当前工作区从“空数据”场景恢复为正常列表。</p>
+      <form id="createForm" novalidate>
+        <div class="form-field">
+          <label for="createTitle">标题 <span class="req" aria-hidden="true">*</span></label>
+          <input id="createTitle" type="text" maxlength="80" required>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="createOwner">负责人</label>
+            <input id="createOwner" type="text" maxlength="40" placeholder="默认：当前用户">
+          </div>
+          <div class="form-field">
+            <label for="createStatus">初始状态</label>
+            <select id="createStatus" class="select"></select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="createSummary">说明</label>
+          <textarea id="createSummary" rows="3" maxlength="200" placeholder="可选"></textarea>
+        </div>
+        <p id="createFormError" class="form-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-dialog>取消</button>
+          <button type="submit" class="btn btn-primary" id="createSubmit">创建并刷新列表</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/a11y.js"></script>
+  <script src="/assets/state-view.js"></script>
+  <script src="/assets/guide-panel.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
