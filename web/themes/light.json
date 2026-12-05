@@ -1,0 +1,9 @@
+{
+  "id": "light",
+  "name": "Light production",
+  "surface": "#ffffff",
+  "text": "#111827",
+  "production": true,
+  "focusColor": "#1d4ed8",
+  "note": "read-only production theme; editor drafts never modify this file"
+}

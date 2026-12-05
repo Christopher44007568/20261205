@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>焦点可见性策略编辑器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>焦点可见性策略编辑器</h1>
+      <p class="subtitle">在鼠标、键盘、触摸与高对比度场景下检查真实控件的轮廓、遮挡与对比度</p>
+      <div id="session-banner" class="session-banner" role="status"></div>
+    </header>
+
+    <main class="layout">
+      <section class="panel editor-panel" aria-labelledby="editor-title">
+        <h2 id="editor-title">策略编辑（预览草稿，不修改生产主题）</h2>
+
+        <div class="row">
+          <label for="policy-name">策略名称</label>
+          <input id="policy-name" data-field="name" type="text" />
+        </div>
+
+        <div class="row scenario-row">
+          <span class="label">场景</span>
+          <div class="scenario-switch" role="group" aria-label="输入场景">
+            <button type="button" class="scenario-btn" data-scenario="keyboard" aria-pressed="true">键盘</button>
+            <button type="button" class="scenario-btn" data-scenario="mouse" aria-pressed="false">鼠标</button>
+            <button type="button" class="scenario-btn" data-scenario="touch" aria-pressed="false">触摸</button>
+            <button type="button" class="scenario-btn" data-scenario="highContrast" aria-pressed="false">高对比度</button>
+          </div>
+        </div>
+
+        <form id="ring-form" class="ring-form">
+          <div class="row">
+            <label for="ring-color">轮廓颜色</label>
+            <input id="ring-color" data-ring-field="color" type="color" />
+            <output id="ring-color-text" class="color-text"></output>
+          </div>
+          <div class="row">
+            <label for="ring-width">宽度 (1–12px)</label>
+            <input id="ring-width" data-ring-field="width" type="range" min="1" max="12" step="1" />
+            <output data-ring-output="width"></output>
+          </div>
+          <div class="row">
+            <label for="ring-offset">偏移 (-4–16px)</label>
+            <input id="ring-offset" data-ring-field="offset" type="range" min="-4" max="16" step="1" />
+            <output data-ring-output="offset"></output>
+          </div>
+          <div class="row">
+            <label for="ring-opacity">不透明度 (0–100%)</label>
+            <input id="ring-opacity" data-ring-field="opacity" type="range" min="0" max="100" step="1" />
+            <output data-ring-output="opacity"></output>
+          </div>
+          <div class="row">
+            <label for="ring-style">线型</label>
+            <select id="ring-style" data-ring-field="style">
+              <option value="solid">solid</option>
+              <option value="dashed">dashed</option>
+              <option value="dotted">dotted</option>
+              <option value="double">double</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="ring-contrast">最低对比度 (1–21)</label>
+            <input id="ring-contrast" data-ring-field="contrastMin" type="number" min="1" max="21" step="0.1" />
+          </div>
+        </form>
+
+        <div class="row forced-row">
+          <label>
+            <input id="forced-toggle" type="checkbox" />
+            模拟系统强制颜色（高对比度）变化
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="apply-btn" class="primary">应用到本地策略</button>
+          <button type="button" id="reset-btn">恢复启动时策略</button>
+          <button type="button" id="close-session-btn">关闭编辑事务</button>
+          <button type="button" id="reopen-session-btn" hidden>重新进入编辑器</button>
+        </div>
+
+        <div class="row import-row">
+          <label for="import-text">导入策略 JSON（失败保留旧策略）</label>
+          <textarea id="import-text" rows="5" spellcheck="false"></textarea>
+          <div class="actions">
+            <button type="button" id="import-btn">导入</button>
+            <button type="button" id="copy-export-btn">复制当前草稿</button>
+          </div>
+        </div>
+
+        <div id="status-message" class="status" role="alert" aria-live="polite"></div>
+        <div id="issue-list" class="issue-list" hidden></div>
+      </section>
+
+      <section class="panel playground-panel" aria-labelledby="playground-title">
+        <h2 id="playground-title">真实控件样例</h2>
+
+        <h3>原生控件</h3>
+        <div class="sample-grid">
+          <button type="button" id="native-button" data-focus-target data-label="原生按钮">原生按钮</button>
+          <a id="native-link" href="#playground-title" data-focus-target data-label="原生链接">原生链接</a>
+          <input id="native-input" data-focus-target data-label="文本输入框" placeholder="文本输入框" />
+          <select id="native-select" data-focus-target data-label="下拉选择">
+            <option>选项一</option>
+            <option>选项二</option>
+          </select>
+          <textarea id="native-textarea" data-focus-target data-label="多行文本" rows="2"></textarea>
+        </div>
+
+        <h3>嵌套元素与自定义组件</h3>
+        <div class="card" id="outer-card" data-focus-target tabindex="0" data-label="外层卡片（可聚焦）">
+          <p>外层卡片可聚焦，内部嵌套按钮仍必须可操作。</p>
+          <div class="nested">
+            <button type="button" id="nested-button" data-focus-target data-label="嵌套按钮">嵌套按钮</button>
+            <span
+              id="custom-chip"
+              class="chip"
+              role="button"
+              tabindex="0"
+              data-focus-target
+              data-label="自定义 chip 组件"
+            >自定义 chip（Enter/Space 触发）</span>
+          </div>
+        </div>
+
+        <h3>滚动容器中的遮挡与裁剪</h3>
+        <div id="scroll-box" class="scroll-box">
+          <button type="button" class="scroll-item" id="scroll-item-1" data-focus-target data-label="滚动项 1">滚动项 1</button>
+          <button type="button" class="scroll-item" id="scroll-item-2" data-focus-target data-label="滚动项 2">滚动项 2</button>
+          <button type="button" class="scroll-item" id="scroll-item-3" data-focus-target data-label="滚动项 3">滚动项 3</button>
+          <button type="button" class="scroll-item" id="scroll-item-4" data-focus-target data-label="滚动项 4">滚动项 4</button>
+          <button type="button" class="scroll-item" id="scroll-item-5" data-focus-target data-label="滚动项 5">滚动项 5</button>
+        </div>
+
+        <h3>覆盖层遮挡</h3>
+        <div class="overlay-demo">
+          <button type="button" id="underlay-button" data-focus-target data-label="被遮挡按钮">可能被浮层遮挡的按钮</button>
+          <div id="sticky-overlay" class="sticky-overlay">固定浮层（z-index: 20）</div>
+        </div>
+
+        <h3>隐藏组件（不得产生虚假对比度问题）</h3>
+        <button type="button" id="hidden-display" data-focus-target data-label="display:none 按钮" hidden>display:none</button>
+        <button type="button" id="hidden-visibility" data-focus-target data-label="visibility:hidden 按钮" class="visibility-hidden">visibility:hidden</button>
+      </section>
+
+      <section class="panel report-panel" aria-labelledby="report-title">
+        <h2 id="report-title">分析报告</h2>
+        <div id="report-summary" class="report-summary"></div>
+        <ul id="report-findings" class="findings"></ul>
+
+        <h3>本地只读生产主题</h3>
+        <ul id="theme-list" class="theme-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

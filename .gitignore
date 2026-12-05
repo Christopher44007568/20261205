@@ -1,0 +1,4 @@
+/data/
+/focuseditor
+*.tmp
+node_modules/

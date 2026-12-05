@@ -1,0 +1,9 @@
+{
+  "id": "hc",
+  "name": "High contrast production",
+  "surface": "#000000",
+  "text": "#ffffff",
+  "production": true,
+  "focusColor": "#ffff00",
+  "note": "read-only production theme; editor drafts never modify this file"
+}
