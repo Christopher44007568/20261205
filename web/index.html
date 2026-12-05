@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户语言偏好继承器</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">语</div>
+      <div class="brand-text">
+        <h1 data-i18n="app.title">用户语言偏好继承器</h1>
+        <p class="tagline" data-i18n="app.tagline">匿名会话 · 设备区域 · 本地账户 三源归并，冲突逐项确认</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="lang-switch">
+        <span data-i18n="lang.label">界面语言</span>
+        <select id="ui-lang" aria-label="UI language">
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-HK">繁體中文（香港）</option>
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="ja-JP">日本語</option>
+        </select>
+      </label>
+      <span id="health-badge" class="badge badge-muted">连接中…</span>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <main class="layout">
+    <section class="col-main">
+      <div class="card binding-card" id="binding-card" aria-live="polite"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 data-i18n="panel.sources">来源归并（保留来源）</h2>
+          <div class="card-actions">
+            <button class="btn" data-action="refresh" data-i18n="btn.refresh">刷新状态</button>
+            <button class="btn btn-primary" data-action="run" data-i18n="btn.run">重新归并（新建任务）</button>
+          </div>
+        </div>
+        <div id="sources-grid" class="sources-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 data-i18n="panel.conflicts">冲突字段逐项确认</h2>
+          <span id="conflict-count" class="count-pill"></span>
+        </div>
+        <div id="conflicts-list" class="conflict-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 data-i18n="panel.issues">逐项处理清单</h2>
+          <span id="issue-count" class="count-pill"></span>
+        </div>
+        <div id="issues-list" class="issue-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 data-i18n="panel.final">最终语言与写回</h2></div>
+        <div id="final-panel"></div>
+        <div class="card-actions">
+          <button class="btn btn-primary btn-lg" data-action="writeback" id="writeback-btn" data-i18n="btn.writeback">确认全部并写回后台</button>
+          <button class="btn" data-action="retry" id="retry-btn" data-i18n="btn.retry">写回后重试继承</button>
+        </div>
+        <div id="writeback-result"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 data-i18n="panel.migration">旧设置迁移（原子提交）</h2></div>
+        <div id="migration-panel"></div>
+        <div id="migration-result"></div>
+        <div class="card-actions">
+          <button class="btn" data-action="migrate" data-i18n="btn.migrate">执行迁移</button>
+          <button class="btn btn-warn" data-action="migrate-inject" data-i18n="btn.migrateInject">演练部分失败</button>
+          <button class="btn" data-action="migrate-retry" id="migrate-retry-btn" disabled data-i18n="btn.migrateRetry">重试失败迁移</button>
+          <button class="btn btn-ghost" data-action="reset" data-i18n="btn.reset">重置本地演示</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="col-side">
+      <div class="card">
+        <div class="card-head"><h2 data-i18n="panel.scenario">Go 测试端点 · 场景切换</h2></div>
+        <p class="hint" data-i18n="hint.scenario">测试端点 GET /api/v1/inherit/sample?scenario=&lt;场景&gt; 输出约定字段</p>
+        <div id="scenario-list" class="scenario-list"></div>
+        <div id="scenario-report"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 data-i18n="panel.tasks">任务与当前版本绑定</h2></div>
+        <div id="tasks-panel"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 data-i18n="panel.resources">本地多语言资源</h2></div>
+        <div id="resources-panel"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>lang-preference-inheritor · Go 标准库 · 本地 JSON 账户资料与多语言资源 · 无外部网络依赖</span>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

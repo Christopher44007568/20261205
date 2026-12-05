@@ -1,0 +1,16 @@
+{
+  "records": [
+    {
+      "source": "account",
+      "record_id": "acct-local-001",
+      "owner_id": "acct-local-001",
+      "locale": "zh-CN",
+      "fallback": [
+        "en-US",
+        "ja-JP"
+      ],
+      "updated_at": "2026-12-03T15:00:00+08:00",
+      "note": "本地账户资料"
+    }
+  ]
+}

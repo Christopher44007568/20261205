@@ -1,0 +1,43 @@
+{
+  "records": [
+    {
+      "id": "leg-mix-1",
+      "schema_version": 1,
+      "owner_id": "acct-local-001",
+      "lang": "zh_CN",
+      "updated_at": "2026-12-04T18:00:00+08:00",
+      "note": "旧版简体设置"
+    },
+    {
+      "id": "leg-mix-2",
+      "schema_version": 1,
+      "owner_id": "acct-local-001",
+      "lang": "zh_TW",
+      "updated_at": "2026-12-02T11:00:00+08:00"
+    },
+    {
+      "id": "leg-mix-3",
+      "schema_version": 1,
+      "owner_id": "acct-local-001",
+      "lang": "zz-ZZ",
+      "updated_at": "2026-11-28T10:00:00+08:00",
+      "note": "无法识别的旧代码"
+    },
+    {
+      "id": "leg-mix-4",
+      "schema_version": 1,
+      "owner_id": "acct-local-001",
+      "lang": "ja_JP",
+      "updated_at": "2026-11-27T10:00:00+08:00"
+    },
+    {
+      "id": "leg-mix-5",
+      "schema_version": 1,
+      "owner_id": "acct-local-001",
+      "lang": "en_US",
+      "updated_at": "2026-10-20T10:00:00+08:00",
+      "expires_at": "2026-11-15T00:00:00+08:00",
+      "note": "已过有效期的旧设置"
+    }
+  ]
+}

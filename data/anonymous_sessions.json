@@ -1,0 +1,14 @@
+{
+  "records": [
+    {
+      "source": "anonymous_session",
+      "record_id": "sess-mix-01",
+      "locale": "zh-TW",
+      "fallback": [
+        "en-GB",
+        "ja-JP"
+      ],
+      "updated_at": "2026-12-04T21:30:00+08:00"
+    }
+  ]
+}

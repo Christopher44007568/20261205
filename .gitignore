@@ -1,0 +1,9 @@
+/lang-preference-inheritor
+/server.log
+*.log
+node_modules/
+/test-results/
+/playwright-report/
+.DS_Store
+data/runtime-state.json
+/.tmp/
