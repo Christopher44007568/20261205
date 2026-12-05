@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "font-manifest/v1",
+  "manifestVersion": "local-fonts-20261205-v1",
+  "name": "本地字体清单",
+  "description": "字体文件位于 data/fonts；declaredScripts 只表示清单登记信息，覆盖结论必须来自 Go 对 cmap/glyph 表的实测。",
+  "fontRoot": "fonts",
+  "fonts": [
+    {
+      "id": "dejavu-sans",
+      "name": "DejaVu Sans",
+      "family": "DejaVu Sans",
+      "file": "DejaVuSans.ttf",
+      "format": "ttf",
+      "source": "system DejaVu Fonts",
+      "role": "sans-serif",
+      "declaredScripts": ["latin", "latin-ext", "cyrillic", "greek", "punctuation"]
+    },
+    {
+      "id": "dejavu-mono",
+      "name": "DejaVu Sans Mono",
+      "family": "DejaVu Sans Mono",
+      "file": "DejaVuSansMono.ttf",
+      "format": "ttf",
+      "source": "system DejaVu Fonts",
+      "role": "monospace",
+      "declaredScripts": ["latin", "latin-ext", "cyrillic", "greek", "punctuation"]
+    },
+    {
+      "id": "droid-fallback",
+      "name": "Droid Sans Fallback",
+      "family": "Droid Sans Fallback",
+      "file": "DroidSansFallbackFull.ttf",
+      "format": "ttf",
+      "source": "system Droid Sans Fallback",
+      "role": "fallback",
+      "declaredScripts": ["cjk", "kana", "hangul", "arabic", "devanagari", "symbols"]
+    },
+    {
+      "id": "noto-sans-sc",
+      "name": "Noto Sans SC",
+      "family": "Noto Sans SC",
+      "file": "NotoSansSC-Regular.otf",
+      "format": "otf",
+      "source": "local Noto Sans SC",
+      "role": "sans-serif",
+      "declaredScripts": ["simplified-chinese", "traditional-chinese", "latin", "punctuation"]
+    },
+    {
+      "id": "missing-demo",
+      "name": "缺失示例字体（加载失败保留条目）",
+      "family": "Missing Demo Regular",
+      "file": "not-present-font.ttf",
+      "format": "ttf",
+      "source": "deliberate load-failure fixture",
+      "role": "broken-fixture",
+      "declaredScripts": ["simplified-chinese"],
+      "note": "该文件故意不存在；检查器必须保留字体名称和路径，并把它标记为无法确认，而不是按名称猜测覆盖。"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字体回退检查器 · Font Fallback Checker</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">Aa</div>
+      <div>
+        <h1>字体回退检查器</h1>
+        <p>本地字体清单与测试字符串 · SFNT cmap 实测证据 · 换字体布局差异 · Go 版本化载荷</p>
+      </div>
+    </div>
+    <div class="header-pills">
+      <span class="pill pill-neutral" id="service-version">Go 数据服务 …</span>
+      <span class="pill pill-warn" id="persistence-pill">等待首次落盘</span>
+      <span class="pill pill-neutral" id="version-pill">request v1</span>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="全局操作">
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-primary" id="btn-reload">重新加载并重算全部</button>
+      <button type="button" class="btn btn-warn" id="btn-late-demo">演练迟到结果</button>
+      <button type="button" class="btn btn-ghost" id="btn-clear-late">清空迟到台账</button>
+    </div>
+    <div class="load-context" id="load-context">正在加载本地字体清单与测试字符串…</div>
+  </section>
+
+  <section class="summary-grid" id="summary" aria-label="总体风险摘要"></section>
+  <section class="notice" id="notice" role="status" hidden></section>
+
+  <main class="cards" id="cards" aria-label="按语言检查结果"></main>
+
+  <section class="late-panel" aria-label="迟到结果台账">
+    <div class="late-head">
+      <h2>迟到结果台账 <span class="count-badge" id="late-count">0</span></h2>
+      <p>旧世代或迟到响应不会覆盖当前语言；它们必须通过运行记录回读，证明已真实落盘后才进入完成台账。</p>
+    </div>
+    <div id="late-list" class="late-list">
+      <div class="empty-state">暂无迟到结果。可点击“演练迟到结果”观察 1.8 秒旧请求与当前请求的世代守卫。</div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <span>数据接口：<code>POST /api/v1/fallback/analyze</code> · <code>GET /api/v1/runs/{runId}</code></span>
+    <span>覆盖结论只来自字体二进制 cmap/hmtx；清单中的语言标签仅作候选元数据。</span>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

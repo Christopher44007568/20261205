@@ -1,0 +1,14 @@
+{
+  "name": "font-fallback-checker-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Font fallback checker frontend logic; no runtime dependencies.",
+  "scripts": {
+    "test": "node --test web/js/core.test.js web/js/views.test.js",
+    "test:e2e": "node scripts/e2e-check.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

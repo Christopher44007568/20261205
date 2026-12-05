@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "test-strings/v1",
+  "stringsVersion": "local-strings-20261205-v1",
+  "name": "多语言测试字符串",
+  "languages": [
+    {
+      "id": "en",
+      "label": "英语",
+      "nativeLabel": "English",
+      "script": "Latin",
+      "text": "The quick brown fox jumps over the lazy dog. 0123456789 — café résumé · layout width.",
+      "candidateIds": ["dejavu-sans", "dejavu-mono", "droid-fallback"]
+    },
+    {
+      "id": "zh-Hans",
+      "label": "简体中文",
+      "nativeLabel": "简体中文",
+      "script": "Han",
+      "text": "字体回退检查：用真实 cmap 证据确认候选字体，观察换字体后的宽度与行数。永璞咖啡 0123。",
+      "candidateIds": ["noto-sans-sc", "dejavu-sans", "droid-fallback"]
+    },
+    {
+      "id": "zh-Hant",
+      "label": "繁體中文",
+      "nativeLabel": "繁體中文",
+      "script": "Han",
+      "text": "字體回退檢查：並排展示候選字體、缺字證據與換字後排版差異。",
+      "candidateIds": ["noto-sans-sc", "droid-fallback", "dejavu-sans"]
+    },
+    {
+      "id": "ja",
+      "label": "日语",
+      "nativeLabel": "日本語",
+      "script": "Kana + Han",
+      "text": "フォントフォールバック検査：漢字・ひらがな・カタカナの実際の使用候補とレイアウト。",
+      "candidateIds": ["droid-fallback", "noto-sans-sc", "dejavu-sans"]
+    },
+    {
+      "id": "ko",
+      "label": "韩语",
+      "nativeLabel": "한국어",
+      "script": "Hangul",
+      "text": "글꼴 대체 검사: 한글과 영문 혼용 문장에서 실제 글리프 후보와 폭 변화를 확인합니다.",
+      "candidateIds": ["droid-fallback", "dejavu-sans", "noto-sans-sc"]
+    },
+    {
+      "id": "ar",
+      "label": "阿拉伯语",
+      "nativeLabel": "العربية",
+      "script": "Arabic",
+      "text": "مرحبا بالعالم؛ فحص استبدال الخط والأدلة الفعلية لتغطية الأحرف وتغيّر التخطيط.",
+      "candidateIds": ["dejavu-sans", "droid-fallback", "noto-sans-sc"]
+    },
+    {
+      "id": "hi",
+      "label": "印地语",
+      "nativeLabel": "हिन्दी",
+      "script": "Devanagari",
+      "text": "फ़ॉन्ट फ़ॉलबैक जाँच: नमस्ते दुनिया, अक्षर साक्ष्य और लेआउट में बदलाव देखें।",
+      "candidateIds": ["dejavu-sans", "droid-fallback", "noto-sans-sc"]
+    },
+    {
+      "id": "symbols",
+      "label": "符号与表情探针",
+      "nativeLabel": "Symbols & Emoji",
+      "script": "Symbols",
+      "text": "缺字探针 ★ ☆ ✓ ✗ ℡ ⺀ ⚠ 🈶 🦊 🔤",
+      "candidateIds": ["dejavu-sans", "droid-fallback", "noto-sans-sc"]
+    },
+    {
+      "id": "load-failure",
+      "label": "加载失败上下文",
+      "nativeLabel": "Load Failure Context",
+      "script": "Fixture",
+      "text": "加载失败时仍保留原字体名称与这段测试字符串：Font fallback context must remain visible.",
+      "candidateIds": ["missing-demo"]
+    }
+  ]
+}
