@@ -1,0 +1,10 @@
+{
+  "name": "multilang-address-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"internal/httpx/web/js/*.test.js\"",
+    "serve": "go run ./cmd/server"
+  }
+}

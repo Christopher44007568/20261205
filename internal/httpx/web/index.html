@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multilingual Address Format Editor</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Multilingual Address Format Editor</h1>
+      <p id="locale-note" class="locale-note">Locale …</p>
+    </header>
+
+    <div id="notice-bar" class="notice" role="status" aria-live="polite"></div>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="editor-title">
+        <h2 id="editor-title">Address Editor</h2>
+
+        <label class="region-picker" for="region-select">Target region</label>
+        <select id="region-select" aria-describedby="postal-hint"></select>
+
+        <div id="pending-banner" class="banner" hidden>
+          <p class="pending-text"></p>
+          <div class="banner-actions">
+            <button id="confirm-switch-btn" class="primary">Confirm switch</button>
+            <button id="cancel-switch-btn">Cancel switch</button>
+          </div>
+        </div>
+
+        <form id="address-form" onsubmit="return false">
+          <div id="form-fields" class="fields"></div>
+        </form>
+
+        <p id="postal-hint" class="postal-hint"></p>
+        <button id="submit-btn" class="primary">Confirm &amp; save address</button>
+      </section>
+
+      <aside class="panel" aria-labelledby="preview-title">
+        <h2 id="preview-title">Local Sample &amp; Preview</h2>
+
+        <div class="sample-controls">
+          <label for="seed-input">Seed</label>
+          <input id="seed-input" value="local-sample-0001" autocomplete="off" />
+          <button id="sample-btn">Load Go sample</button>
+          <button id="cancel-sample-btn" disabled>Cancel request</button>
+        </div>
+        <p id="sample-status" class="sample-status"></p>
+
+        <h3>Address preview</h3>
+        <pre id="preview-box" class="preview-box"></pre>
+
+        <h3>Data sources</h3>
+        <div id="source-panel" class="source-panel">
+          <p id="source-state"></p>
+          <button id="remove-source-btn">Remove simulator source</button>
+          <button id="restore-source-btn" disabled>Restore source</button>
+        </div>
+
+        <div id="holding-panel" hidden>
+          <h3>Recoverable fields</h3>
+          <ul id="holding-list" class="holding-list"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <section class="panel saved-panel" aria-labelledby="saved-title">
+      <h2 id="saved-title">Confirmed addresses (immutable)</h2>
+      <ul id="saved-list" class="saved-list"></ul>
+    </section>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
