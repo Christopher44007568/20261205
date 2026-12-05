@@ -1,0 +1,18 @@
+{
+  "name": "pointer-gesture-conflict-coordinator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "指针手势冲突协调器：横向滑动、纵向滚动与长按拖拽在嵌套区域间按方向和层级协商 Pointer Capture；Go 本机请求代理处理失败重试，含键盘/鼠标等价操作与关闭后回包代际门。",
+  "scripts": {
+    "serve": "go run ./cmd/server -addr 127.0.0.1:18040",
+    "build": "go build ./...",
+    "test:go": "go test ./...",
+    "test:kernel": "node --test test/gesture-kernel.test.mjs",
+    "test:e2e": "node test/verify.mjs",
+    "test": "go test ./... && node --test test/gesture-kernel.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

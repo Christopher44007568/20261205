@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>指针手势冲突协调器 · 横滑 / 纵滚 / 长按拖拽</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-title-group">
+        <h1>指针手势冲突协调器</h1>
+        <p class="app-subtitle">横向滑动 · 纵向滚动 · 长按拖拽 —— 嵌套区域按方向与层级协商 Pointer Capture，越过移动阈值才接管</p>
+      </div>
+      <div class="header-badges">
+        <span id="gesture-status" class="badge badge-idle" data-gesture-status>空闲</span>
+        <span id="session-pill" class="badge badge-session" data-session-pill>协调台未开启</span>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <section class="panel stage-panel" aria-labelledby="stage-title">
+        <div class="panel-head">
+          <h2 id="stage-title">触控手势舞台</h2>
+          <p class="panel-hint">在下方区域用触摸 / 鼠标操作；也可以用键盘与按钮完成等价操作。</p>
+        </div>
+
+        <div id="gesture-stage" class="gesture-stage" data-gesture-stage>
+          <div class="h-tab-shell">
+            <div id="tab-strip" class="h-tab-strip" data-gesture-region="h-tabs" data-axis="x"
+                 tabindex="0" role="tablist" aria-label="横向标签栏：左右滑动或方向键切换">
+              <button class="tab is-selected" role="tab" aria-selected="true" data-tab="all">全部</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="design">设计</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="frontend">前端</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="backend">后端</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="qa">测试</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="ops">运维</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="docs">文档</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="data">数据</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="algorithm">算法</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="experience">体验</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="security">安全</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="release">发布</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="monitor">监控</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="i18n">国际化</button>
+            </div>
+          </div>
+
+          <div class="scroll-frame">
+            <div id="vertical-scroller" class="v-scroller" data-gesture-region="v-scroll" data-axis="y"
+                 tabindex="0" role="region" aria-label="外层纵向滚动区：上下拖动滚动，方向键 PageUp PageDown 浏览">
+              <ul id="drag-list" class="drag-list" data-gesture-region="drag-list" data-axis="y"
+                  aria-label="任务列表：长按条目或拖动左侧手柄可排序；聚焦条目后按空格拾起"></ul>
+            </div>
+          </div>
+
+          <div class="negotiation-bar">
+            <div class="negotiation-readout" id="negotiation-readout" data-negotiation-readout aria-live="polite">
+              尚未发生手势协商：pointerdown 仅记录起点，位移超过 <strong>8px</strong> 后才仲裁。
+            </div>
+            <div class="routing-counters" id="routing-counters" data-routing-counters></div>
+          </div>
+        </div>
+
+        <div class="gesture-legend">
+          <article class="legend-card">
+            <h3>横向滑动</h3>
+            <p>在标签条或卡片内轮播上左右拖动；<kbd>←</kbd> <kbd>→</kbd> 与两侧按钮等价。</p>
+          </article>
+          <article class="legend-card">
+            <h3>纵向滚动</h3>
+            <p>在列表空白 / 标题区上下拖动；滚轮、<kbd>↑</kbd> <kbd>↓</kbd> <kbd>PageUp</kbd> <kbd>PageDown</kbd> 等价。</p>
+          </article>
+          <article class="legend-card">
+            <h3>长按拖拽</h3>
+            <p>按住条目约 <strong>420ms</strong> 再拖动，或直接拖左侧手柄；<kbd>空格</kbd> 拾起、方向键移动、<kbd>Enter</kbd> 放下、<kbd>Esc</kbd> 取消。</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="panel lab-panel" aria-labelledby="lab-title">
+        <div class="panel-head">
+          <h2 id="lab-title">指针手势冲突协调台</h2>
+          <p class="panel-hint">协调步骤经 Go 请求代理转发到本机故障注入上游，自动重试；不访问外部服务。</p>
+        </div>
+
+        <div class="session-row">
+          <span id="session-state" class="session-state" data-session-state>会话：未开启</span>
+          <span id="session-run" class="session-run" data-session-run></span>
+        </div>
+
+        <div class="lab-controls">
+          <button id="lab-start" class="btn btn-primary" type="button">开始协调</button>
+          <button id="lab-close" class="btn btn-warn" type="button" disabled>关闭协调器</button>
+          <button id="lab-reset" class="btn btn-ghost" type="button">重置</button>
+        </div>
+
+        <fieldset class="fault-box">
+          <legend>本地故障注入（代理重试演练）</legend>
+          <label class="fault-line">
+            上游前
+            <select id="fault-flaky" data-fault-flaky>
+              <option value="0">0 次失败</option>
+              <option value="1">1 次失败</option>
+              <option value="2" selected>2 次失败</option>
+              <option value="3">3 次失败</option>
+            </select>
+            次返回 503
+          </label>
+          <label class="fault-line">
+            <input type="checkbox" id="fault-force" data-fault-force />
+            让「方向仲裁」步骤永久失败（重试耗尽后关闭协调器）
+          </label>
+          <label class="fault-line">
+            上游延迟
+            <select id="fault-delay" data-fault-delay>
+              <option value="0">0ms</option>
+              <option value="120">120ms</option>
+              <option value="400">400ms</option>
+            </select>
+            <button id="lab-late" class="btn btn-small" type="button">发送迟到回包探针</button>
+          </label>
+        </fieldset>
+
+        <ol id="plan-steps" class="plan-steps" data-plan-steps></ol>
+
+        <div class="proxy-stats" id="proxy-stats" data-proxy-stats>
+          <span class="proxy-meta-empty">尚未发起代理请求</span>
+        </div>
+
+        <h3 class="log-title">协调日志</h3>
+        <ul id="coord-log" class="coord-log" data-coord-log aria-live="polite"></ul>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>Go 标准库同源服务 · 本机故障上游 + 重试代理 · 原生 Pointer Events 协调器</span>
+      <span id="build-tag" data-build-tag>uid5-0040</span>
+    </footer>
+  </div>
+  <div id="aria-announcer" class="sr-only" aria-live="assertive"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

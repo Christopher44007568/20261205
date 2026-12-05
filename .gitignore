@@ -1,0 +1,12 @@
+# Go
+/pgc-server
+/server
+*.test
+*.out
+
+# Node / Playwright
+node_modules/
+
+# OS / editor
+.DS_Store
+*.log
