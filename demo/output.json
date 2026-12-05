@@ -1,0 +1,191 @@
+{
+  "scenario": "阅读进度与返回点管理器可复现样例",
+  "bookId": "book-demo",
+  "clock": "2026-12-05T09:00:00Z",
+  "steps": [
+    {
+      "step": 1,
+      "title": "写入章节内容",
+      "detail": {
+        "blocks": 6,
+        "chapterId": "ch1",
+        "headings": [
+          "h1",
+          "h2"
+        ],
+        "title": "第一章 阅读的起点",
+        "version": 1
+      }
+    },
+    {
+      "step": 2,
+      "title": "写入章节内容",
+      "detail": {
+        "blocks": 3,
+        "chapterId": "ch2",
+        "headings": [
+          "h1"
+        ],
+        "title": "第二章 内容会变化",
+        "version": 1
+      }
+    },
+    {
+      "step": 3,
+      "title": "写入章节内容",
+      "detail": {
+        "blocks": 2,
+        "chapterId": "ch3",
+        "headings": [
+          "h1"
+        ],
+        "title": "第三章 最近章节",
+        "version": 1
+      }
+    },
+    {
+      "step": 4,
+      "title": "记录脚注/术语/搜索返回点与阅读进度",
+      "detail": {
+        "footnote": "pt-0001",
+        "note": "脚注记录段落，术语记录选区，搜索记录段落，三者均保存滚动位置",
+        "progressChapter": "ch1",
+        "search": "pt-0003",
+        "term": "pt-0002"
+      }
+    },
+    {
+      "step": 5,
+      "title": "章节内容变化后重新映射返回点与进度",
+      "detail": {
+        "affectedPoints": [
+          {
+            "block": "p1",
+            "id": "pt-0001",
+            "kind": "paragraph",
+            "reason": "原段落仍可定位",
+            "source": "footnote",
+            "status": "active"
+          },
+          {
+            "block": "p5",
+            "id": "pt-0002",
+            "kind": "selection",
+            "reason": "原段落已删除，选区引文在其他段落重新定位",
+            "source": "term",
+            "status": "remapped"
+          },
+          {
+            "block": "h2",
+            "id": "pt-0003",
+            "kind": "heading",
+            "reason": "目标位置在新版内容中无法定位，回退到最近章节标题",
+            "source": "search",
+            "status": "fallback"
+          }
+        ],
+        "chapter": "ch1",
+        "newVersion": 2,
+        "rule": "原块保留则精确定位；选区引文移动则重定位；无法定位则回退最近章节标题"
+      }
+    },
+    {
+      "step": 6,
+      "title": "章节整体删除：返回点落到最近章节标题并说明原因",
+      "detail": {
+        "deleted": "ch2",
+        "fallback": {
+          "pt-0004": {
+            "block": "h1",
+            "chapter": "ch3",
+            "reason": "原章节《第二章 内容会变化》已删除，目标无法定位，落到最近章节标题",
+            "status": "fallback"
+          }
+        },
+        "pointId": "pt-0004",
+        "rule": "按章节 order 选择最近存活章节，锚点改为该章首个标题，滚动位置归零"
+      }
+    },
+    {
+      "step": 7,
+      "title": "恢复提示对用户可见：冻结快照并保留差异来源",
+      "detail": {
+        "diffCount": {
+          "progress:ch1": 3,
+          "pt-0001": 2,
+          "pt-0002": 2,
+          "pt-0003": 2,
+          "pt-0004": 0
+        },
+        "itemCount": 5,
+        "preservation": "快照冻结后实体变化不改写内容，差异来源与未处理位置持续保留",
+        "snapshotId": "snap-0001",
+        "unresolved": [
+          "progress:ch1",
+          "pt-0001",
+          "pt-0002",
+          "pt-0003",
+          "pt-0004"
+        ],
+        "visibleAt": "2026-12-05T09:04:30Z"
+      }
+    },
+    {
+      "step": 8,
+      "title": "用户恢复一项并放弃一项",
+      "detail": {
+        "dismissedItem": "pt-0002",
+        "note": "放弃的返回点状态变为 dismissed，刷新页面不会重复恢复",
+        "restoredItem": "pt-0001",
+        "unresolved": [
+          "progress:ch1",
+          "pt-0003",
+          "pt-0004"
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "title": "关闭恢复提示，未处理位置仍保留",
+      "detail": {
+        "closed": true,
+        "snapshotId": "snap-0001",
+        "unresolved": [
+          "progress:ch1",
+          "pt-0003",
+          "pt-0004"
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "title": "刷新页面：已放弃位置不重复恢复",
+      "detail": {
+        "dismissedPoints": [
+          "pt-0002"
+        ],
+        "newSnapshot": "snap-0002",
+        "rule": "dismissed/consumed 项与已删除进度不会进入新的恢复提示",
+        "shownItems": [
+          "pt-0001",
+          "pt-0003",
+          "pt-0004",
+          "progress:ch1"
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "title": "用户清除失效返回点",
+      "detail": {
+        "clearedIds": [
+          "pt-0001",
+          "pt-0003",
+          "pt-0004"
+        ],
+        "invalidBefore": 3,
+        "remaining": 1
+      }
+    }
+  ]
+}
