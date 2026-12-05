@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>布局偏移观测台</title>
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>布局偏移观测台</h1>
+      <div class="meta">
+        <span id="schema-version">schema: -</span>
+        <span id="session-label">会话: -</span>
+        <span id="collector-state" class="state state-off">采集中: 关</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls" aria-label="观测控制">
+        <h2>观测控制</h2>
+        <div class="control-row">
+          <button id="btn-start">开始采集</button>
+          <button id="btn-stop" disabled>停止采集</button>
+          <button id="btn-rerun">重新执行观测</button>
+        </div>
+        <div class="control-row">
+          <button id="btn-before">设为「修改前」会话</button>
+          <button id="btn-after">设为「修改后」会话</button>
+        </div>
+        <div class="control-row">
+          <label>目标选择器 <input id="target-selector" type="text" placeholder="#banner" /></label>
+        </div>
+        <div class="control-row">
+          <button id="btn-fetch-samples">从 Go 代理拉取样例</button>
+          <button id="btn-compare">比较前后会话</button>
+        </div>
+        <div id="version-banner" class="banner hidden" role="alert"></div>
+      </section>
+
+      <section class="panel demo" aria-label="演示页面">
+        <h2>演示页面（可触发真实位移）</h2>
+        <div class="control-row">
+          <button data-demo="insertion">触发离散插入</button>
+          <button data-demo="font">触发字体替换</button>
+          <button data-demo="image">触发图片尺寸变化</button>
+          <button data-demo="unknown">触发未分类位移</button>
+        </div>
+        <div id="stage" class="stage">
+          <header id="demo-header"><h1 id="demo-title">标题文本</h1></header>
+          <section id="feed" data-layout-container>
+            <article id="banner" class="card">横幅卡片 #banner</article>
+            <article class="card">普通卡片</article>
+          </section>
+          <section id="gallery" data-layout-container>
+            <figure class="hero"><img id="hero-img" alt="演示图片" /></figure>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel filters" aria-label="筛选">
+        <h2>筛选（仅调整展示范围，不影响采集）</h2>
+        <div id="cause-filters" class="control-row"></div>
+        <div class="control-row">
+          <label>容器 <select id="container-filter"><option value="">全部容器</option></select></label>
+          <label>选择器 <input id="selector-filter" type="text" placeholder="包含文本" /></label>
+          <label>会话 <input id="session-filter" type="text" placeholder="会话 id" /></label>
+        </div>
+        <div class="control-row">
+          <button id="btn-apply-filters">应用筛选</button>
+          <button id="btn-reset-filters">重置</button>
+          <span id="filter-count" class="muted"></span>
+        </div>
+      </section>
+
+      <section class="panel records" aria-label="偏移记录">
+        <h2>偏移记录 <span id="record-count" class="muted"></span></h2>
+        <div class="control-row">
+          <button id="btn-pin-selected">固定选中元素</button>
+          <button id="btn-report">生成报告（引用证据）</button>
+          <button id="btn-clear" class="danger">清理记录</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>选择</th><th>时间</th><th>原因</th><th>目标</th><th>归属容器</th>
+                <th>Δx</th><th>Δy</th><th>分数</th><th>固定</th>
+              </tr>
+            </thead>
+            <tbody id="record-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel pins" aria-label="固定元素">
+        <h2>固定的问题元素（仅比较同类场景）</h2>
+        <ul id="pin-list" class="pin-list"></ul>
+      </section>
+
+      <section class="panel compare" aria-label="前后对比">
+        <h2>修改前后对比</h2>
+        <div id="compare-meta" class="muted">尚未比较</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>目标</th><th>原因</th><th>前次数</th><th>后次数</th><th>前分数</th><th>后分数</th><th>变化</th><th>状态</th></tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel reports" aria-label="报告">
+        <h2>报告与受保护证据</h2>
+        <ul id="report-list" class="report-list"></ul>
+      </section>
+    </main>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <h3 id="modal-title">确认</h3>
+        <p id="modal-body"></p>
+        <div class="control-row">
+          <button id="modal-confirm">确认继续</button>
+          <button id="modal-cancel">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
