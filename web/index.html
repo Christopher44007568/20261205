@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浏览器内演示控制器</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="toolbar">
+      <h1>演示控制器</h1>
+      <div class="toolbar-group" id="modeControls">
+        <span class="label">接口桩：</span>
+        <button type="button" data-mode="success" class="mode-btn">成功</button>
+        <button type="button" data-mode="offline" class="mode-btn">离线</button>
+        <button type="button" data-mode="timeout" class="mode-btn">超时</button>
+        <span id="stubStatus" class="stub-status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <section class="stage" id="stage" aria-label="幻灯片区域">
+      <article class="slide" id="slide" tabindex="0" aria-live="polite"></article>
+      <div class="slide-meta">
+        <span id="pageIndicator"></span>
+        <button type="button" id="restoreBtn" class="ghost-btn">恢复上次页</button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="演示控制">
+      <button type="button" id="prevBtn">← 上一页</button>
+      <button type="button" id="nextBtn">下一页 →</button>
+      <button type="button" id="fullscreenBtn">进入全屏</button>
+      <button type="button" id="notesBtn">显示演讲提示</button>
+      <button type="button" id="timerBtn">暂停计时</button>
+      <span class="timer" id="timerDisplay" aria-live="polite">00:00</span>
+    </section>
+
+    <aside class="notes-panel" id="notesPanel" hidden aria-label="演讲提示">
+      <h2>演讲提示</h2>
+      <p id="notesContent"></p>
+    </aside>
+
+    <section class="result-panel" id="resultPanel" aria-label="全屏演示结果区">
+      <h2>全屏演示结果区</h2>
+      <div class="result-summary" id="resultSummary">尚未执行</div>
+      <ol class="result-steps" id="resultSteps"></ol>
+      <div class="result-actions">
+        <button type="button" id="retryBtn" disabled>重试失败步骤</button>
+        <button type="button" id="resetRunBtn" class="ghost-btn">重新执行整轮</button>
+      </div>
+    </section>
+
+    <section class="sync-log" aria-label="状态同步日志">
+      <h2>状态同步日志</h2>
+      <ul id="syncLog"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
