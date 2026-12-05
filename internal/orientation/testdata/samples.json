@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.0",
+  "controller": "screen-orientation-response-controller",
+  "controllerName": "屏幕方向响应控制器",
+  "description": "屏幕方向适配器的受控样例。Go 控制器与浏览器适配器共用本夹具，保证横竖屏判定、来源标注与降级行为可重复验证。",
+  "samples": [
+    {
+      "id": "sample-portrait-api",
+      "name": "标准竖屏 · 方向 API",
+      "scenario": "portrait-api",
+      "summary": "方向 API 可用、系统未锁定，screen.orientation.type 报告 portrait-primary。",
+      "tags": ["portrait", "orientation-api", "happy-path"],
+      "removable": false,
+      "observation": {
+        "apiSupported": true,
+        "locked": false,
+        "orientation": { "type": "portrait-primary", "angle": 0 },
+        "viewport": { "width": 390, "height": 844 },
+        "sizeChanged": false
+      },
+      "expected": {
+        "direction": "portrait",
+        "source": "orientation-api",
+        "sourceReason": "",
+        "layoutMode": "portrait-stack",
+        "arrangement": "controls-top-canvas-middle-description-bottom",
+        "remeasureTrigger": "orientation"
+      }
+    },
+    {
+      "id": "sample-landscape-api",
+      "name": "标准横屏 · 方向 API",
+      "scenario": "landscape-api",
+      "summary": "设备旋转到横屏，方向 API 报告 landscape-primary，角度 90。",
+      "tags": ["landscape", "orientation-api", "happy-path"],
+      "removable": false,
+      "observation": {
+        "apiSupported": true,
+        "locked": false,
+        "orientation": { "type": "landscape-primary", "angle": 90 },
+        "viewport": { "width": 844, "height": 390 },
+        "sizeChanged": true
+      },
+      "expected": {
+        "direction": "landscape",
+        "source": "orientation-api",
+        "sourceReason": "",
+        "layoutMode": "landscape-split",
+        "arrangement": "controls-description-side-canvas-main",
+        "remeasureTrigger": "size-change"
+      }
+    },
+    {
+      "id": "sample-landscape-secondary-api",
+      "name": "反向横屏 · 方向 API",
+      "scenario": "landscape-secondary-api",
+      "summary": "反向横屏 landscape-secondary（角度 270），仍由方向 API 权威判定为横屏。",
+      "tags": ["landscape", "orientation-api", "reverse"],
+      "removable": false,
+      "observation": {
+        "apiSupported": true,
+        "locked": false,
+        "orientation": { "type": "landscape-secondary", "angle": 270 },
+        "viewport": { "width": 844, "height": 390 },
+        "sizeChanged": true
+      },
+      "expected": {
+        "direction": "landscape",
+        "source": "orientation-api",
+        "sourceReason": "",
+        "layoutMode": "landscape-split",
+        "arrangement": "controls-description-side-canvas-main",
+        "remeasureTrigger": "size-change"
+      }
+    },
+    {
+      "id": "sample-rotation-locked",
+      "name": "系统旋转锁定 · 尺寸候选",
+      "scenario": "rotation-locked",
+      "summary": "系统开启旋转锁定，方向 API 仍报告旧的 portrait-primary；适配器忽略锁定期间的 API 方向，改用尺寸变化候选判定为横屏，并明确标注来源为尺寸候选（旋转锁定）。",
+      "tags": ["landscape", "size-fallback", "rotation-locked", "degradation"],
+      "removable": false,
+      "observation": {
+        "apiSupported": true,
+        "locked": true,
+        "orientation": { "type": "portrait-primary", "angle": 0 },
+        "viewport": { "width": 844, "height": 390 },
+        "sizeChanged": true
+      },
+      "expected": {
+        "direction": "landscape",
+        "source": "size-fallback",
+        "sourceReason": "rotation-locked",
+        "layoutMode": "landscape-split",
+        "arrangement": "controls-description-side-canvas-main",
+        "remeasureTrigger": "size-change"
+      }
+    }
+    ,
+    {
+      "id": "sample-api-unsupported-portrait",
+      "name": "方向 API 不支持 · 竖屏尺寸候选",
+      "scenario": "api-unsupported-portrait",
+      "summary": "浏览器没有 screen.orientation / orientationchange，只能依据视口宽高比给出尺寸候选，标注来源为尺寸候选（API 不支持）。",
+      "tags": ["portrait", "size-fallback", "api-unsupported", "degradation"],
+      "removable": false,
+      "observation": {
+        "apiSupported": false,
+        "locked": false,
+        "orientation": { "type": "", "angle": 0 },
+        "viewport": { "width": 390, "height": 844 },
+        "sizeChanged": true
+      },
+      "expected": {
+        "direction": "portrait",
+        "source": "size-fallback",
+        "sourceReason": "api-unsupported",
+        "layoutMode": "portrait-stack",
+        "arrangement": "controls-top-canvas-middle-description-bottom",
+        "remeasureTrigger": "size-change"
+      }
+    },
+    {
+      "id": "sample-api-unsupported-landscape",
+      "name": "方向 API 不支持 · 横屏尺寸候选",
+      "scenario": "api-unsupported-landscape",
+      "summary": "旧浏览器或受限 WebView 不支持方向 API，视口为 844×390，尺寸候选判定横屏。",
+      "tags": ["landscape", "size-fallback", "api-unsupported", "degradation"],
+      "removable": false,
+      "observation": {
+        "apiSupported": false,
+        "locked": false,
+        "orientation": { "type": "", "angle": 0 },
+        "viewport": { "width": 844, "height": 390 },
+        "sizeChanged": true
+      },
+      "expected": {
+        "direction": "landscape",
+        "source": "size-fallback",
+        "sourceReason": "api-unsupported",
+        "layoutMode": "landscape-split",
+        "arrangement": "controls-description-side-canvas-main",
+        "remeasureTrigger": "size-change"
+      }
+    },
+    {
+      "id": "sample-resize-no-cross",
+      "name": "尺寸变化 · 未跨越方向阈值",
+      "scenario": "resize-without-crossing",
+      "summary": "桌面窗口从 400×820 调整为 360×780，宽高比仍为竖屏；方向不变，但必须重新测量画布与控件坐标，禁止沿用旧坐标。",
+      "tags": ["portrait", "orientation-api", "resize", "remeasure"],
+      "removable": false,
+      "observation": {
+        "apiSupported": true,
+        "locked": false,
+        "orientation": { "type": "portrait-primary", "angle": 0 },
+        "viewport": { "width": 360, "height": 780 },
+        "sizeChanged": true
+      },
+      "expected": {
+        "direction": "portrait",
+        "source": "orientation-api",
+        "sourceReason": "",
+        "layoutMode": "portrait-stack",
+        "arrangement": "controls-top-canvas-middle-description-bottom",
+        "remeasureTrigger": "size-change"
+      }
+    },
+    {
+      "id": "sample-removal-probe",
+      "name": "来源对象移除探针",
+      "scenario": "source-removal-probe",
+      "summary": "用于验证：移除该来源样例对象后，屏幕方向响应操作日志仍能还原输入版本与出错位置。",
+      "tags": ["portrait", "orientation-api", "provenance", "removal"],
+      "removable": true,
+      "observation": {
+        "apiSupported": true,
+        "locked": false,
+        "orientation": { "type": "portrait-primary", "angle": 0 },
+        "viewport": { "width": 390, "height": 844 },
+        "sizeChanged": false
+      },
+      "expected": {
+        "direction": "portrait",
+        "source": "orientation-api",
+        "sourceReason": "",
+        "layoutMode": "portrait-stack",
+        "arrangement": "controls-top-canvas-middle-description-bottom",
+        "remeasureTrigger": "orientation"
+      }
+    }
+  ]
+}

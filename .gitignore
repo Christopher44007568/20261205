@@ -1,0 +1,10 @@
+# 运行时数据（JSONL 操作日志等）
+/data/
+
+# 构建产物
+/orientation-controller
+*.test
+
+# 临时与系统文件
+*.tmp
+.DS_Store

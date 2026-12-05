@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>屏幕方向适配器 · 本地演示页</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div class="title-block">
+        <h1>屏幕方向适配器 <span class="tag">本地演示页</span></h1>
+        <p class="subtitle">横竖屏切换时重新安排控制区、画布与文字说明；Go「屏幕方向响应控制器」返回受控样例，可重复验证。</p>
+      </div>
+      <div class="header-status">
+        <span id="controller-status" class="pill pill-muted">控制器连接中…</span>
+        <span id="source-badge" class="source-badge" data-source="unknown">方向来源：检测中</span>
+      </div>
+    </header>
+
+    <main id="layout-root" class="layout-root" data-direction="portrait" data-busy="false">
+      <section class="panel panel-controls" id="control-panel" aria-labelledby="controls-title">
+        <h2 id="controls-title" class="panel-title"><span class="panel-index">①</span> 控制区</h2>
+
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">当前方向</span>
+            <strong id="direction-value" class="status-value">竖屏</strong>
+          </div>
+          <div class="status-item">
+            <span class="status-label">过渡状态</span>
+            <strong id="transition-value" class="status-value">空闲</strong>
+          </div>
+          <div class="status-item status-item-wide">
+            <span class="status-label">来源依据</span>
+            <span id="source-reason" class="status-text">等待首次测量</span>
+          </div>
+        </div>
+
+        <fieldset class="block">
+          <legend>受控样例（Go 控制器返回，点击回放）</legend>
+          <div id="sample-list" class="sample-list"><span class="muted">正在加载样例…</span></div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend>降级边界模拟（可重复验证）</legend>
+          <label class="check"><input type="checkbox" id="sim-api-unsupported"> 模拟浏览器不支持方向 API</label>
+          <label class="check"><input type="checkbox" id="sim-locked"> 模拟系统旋转锁定</label>
+          <div class="button-row">
+            <button type="button" id="btn-rotate-once" class="btn btn-primary">触发一次旋转切换</button>
+            <button type="button" id="btn-remeasure" class="btn">重新测量布局</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="block step-block">
+          <legend>演示流程（旋转期间保留步骤与输入）</legend>
+          <ol class="step-indicator" id="step-indicator">
+            <li data-step="1" class="active">1 填写说明</li>
+            <li data-step="2">2 画布标注</li>
+            <li data-step="3">3 确认布局</li>
+          </ol>
+          <label class="field-label" for="note-input">文字说明内容（旋转后必须保留）</label>
+          <textarea id="note-input" rows="3" placeholder="例如：这段文字在旋转过程中不应丢失…"></textarea>
+          <div class="button-row">
+            <button type="button" id="btn-step-prev" class="btn">上一步</button>
+            <button type="button" id="btn-step-next" class="btn btn-primary">下一步</button>
+            <span id="preserved-readout" class="preserved-readout">步骤 1 · 输入 0 字</span>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="panel panel-canvas" id="canvas-stage" aria-labelledby="canvas-title">
+        <h2 id="canvas-title" class="panel-title"><span class="panel-index">②</span> 画布</h2>
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="demo-canvas" aria-label="演示画布，点击放置标注点"></canvas>
+          <div id="rotate-overlay" class="rotate-overlay" hidden>
+            <div class="rotate-card">
+              <div class="spinner" aria-hidden="true"></div>
+              <p>方向切换中，重复操作已锁定…</p>
+            </div>
+          </div>
+        </div>
+        <div class="canvas-meta">
+          <span id="canvas-measure" class="mono">测量：—</span>
+          <button type="button" id="btn-clear-marks" class="btn btn-small">清除标注</button>
+        </div>
+        <p class="hint">点击画布放置标注；坐标在每次事件时按新鲜 <code>getBoundingClientRect()</code> 换算，旋转后按新尺寸重绘，不沿用旧坐标。</p>
+      </section>
+
+      <section class="panel panel-description" id="description-panel" aria-labelledby="desc-title">
+        <h2 id="desc-title" class="panel-title"><span class="panel-index">③</span> 文字说明</h2>
+        <p id="layout-explanation" class="layout-explanation">正在初始化布局…</p>
+        <div class="source-box" id="source-box">
+          <h3>方向来源与降级说明</h3>
+          <p id="source-explanation">—</p>
+          <p class="basis" id="source-basis"></p>
+        </div>
+        <div class="note-echo">
+          <h3>当前输入回显</h3>
+          <p id="note-echo" class="note-echo-text muted">（暂无输入）</p>
+        </div>
+        <ul class="fallback-list">
+          <li>API 可用且未锁定：以 <code>screen.orientation</code> 为权威来源。</li>
+          <li>API 不支持：视口尺寸为候选，来源标注 <code>api-unsupported</code>。</li>
+          <li>旋转锁定：忽略陈旧 API 方向，尺寸候选并标注 <code>rotation-locked</code>。</li>
+          <li>尺寸变化：方向即使不变也重新测量并刷新画布坐标。</li>
+        </ul>
+      </section>
+    </main>
+
+    <section class="lab" id="controller-lab" aria-labelledby="lab-title">
+      <header class="lab-header">
+        <h2 id="lab-title">屏幕方向响应控制器 · 实验台</h2>
+        <p>调用 Go 服务验证批量归档、确认决定不可推翻，以及移除来源对象后日志还原输入版本与出错位置。</p>
+      </header>
+      <div class="lab-actions">
+        <button type="button" id="lab-batch" class="btn">批量处理 4 条记录</button>
+        <button type="button" id="lab-confirm" class="btn">确认 rec-portrait-api</button>
+        <button type="button" id="lab-batch-again" class="btn">再次批量（归档/不可推翻）</button>
+        <button type="button" id="lab-error-remove" class="btn btn-warn">出错并移除来源样例</button>
+        <button type="button" id="lab-reconstruct" class="btn">还原日志</button>
+        <button type="button" id="lab-logs" class="btn">刷新操作日志</button>
+        <button type="button" id="lab-reset" class="btn btn-ghost">重置控制器</button>
+      </div>
+      <div class="lab-grid">
+        <pre id="lab-output" class="lab-output" aria-live="polite">点击上方按钮开始端到端验证…</pre>
+        <div class="log-panel">
+          <h3>操作日志（最近 12 条）</h3>
+          <div class="log-table-wrap">
+            <table class="log-table">
+              <thead>
+                <tr><th>#</th><th>动作</th><th>记录</th><th>输入版本</th><th>状态 / 出错位置</th></tr>
+              </thead>
+              <tbody id="log-tbody">
+                <tr><td colspan="5" class="muted">暂无日志</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>本地演示页 · 适配器仅作用于本页面 · 一键验证 <code>bash scripts/verify.sh</code></p>
+    </footer>
+  </div>
+  <script src="orientation-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
