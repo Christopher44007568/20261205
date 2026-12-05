@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>可选树表格 · 级联选择与键盘导航</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>可选树表格</h1>
+    <div class="badges">
+      <span id="version-badge" class="badge">版本 -</span>
+      <span id="cache-size" class="badge">导航器缓存条目：0</span>
+    </div>
+  </header>
+
+  <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+  <section class="toolbar" aria-label="过滤与批量操作">
+    <label class="filter-box">
+      过滤
+      <input id="filter-input" type="search" placeholder="输入名称过滤，焦点落到最近可见祖先"
+             autocomplete="off">
+    </label>
+    <div id="batch-bar" class="batch-bar">
+      <button id="btn-select-all" type="button">批量选中可见行</button>
+      <button id="btn-clear-all" type="button">批量取消可见行</button>
+      <button id="btn-undo-batch" type="button">撤销上次批量（恢复原集合）</button>
+    </div>
+  </section>
+
+  <div id="stage-banner" class="stage-banner" hidden>
+    <strong id="stage-version">本地暂存（未提交）</strong>
+    <span id="stage-list" class="muted"></span>
+    <span class="stage-note">暂存仅为本地草稿，不会冒充最终提交；提交时若有并发修改会被拒绝。</span>
+    <button id="btn-commit-stage" type="button" class="primary">提交暂存</button>
+    <button id="btn-discard-stage" type="button">丢弃暂存</button>
+    <button id="btn-stage" type="button">创建示例暂存</button>
+  </div>
+
+  <table id="tree-table" role="treegrid" aria-label="组织树"
+         aria-rowcount="0">
+    <thead>
+      <tr>
+        <th style="width:46%">名称 / 选择状态</th>
+        <th style="width:18%">类型</th>
+        <th style="width:36%">ID</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <section class="audit-panel" aria-label="调用审计">
+    <div class="audit-head">
+      <h2>调用审计（Go 服务按调用先后记录，成功与失败均记录）</h2>
+      <button id="btn-refresh-audit" type="button">刷新审计</button>
+    </div>
+    <table class="audit-table">
+      <thead>
+        <tr><th>#</th><th>操作</th><th>结果</th><th>HTTP</th>
+            <th>版本</th><th>请求 ID</th><th>详情</th></tr>
+      </thead>
+      <tbody id="audit-body"></tbody>
+    </table>
+  </section>
+
+  <footer class="help">
+    <p>键盘：↑↓ 纵向移动焦点；→ 展开分支，← 折叠/回到父级；Home/End 跳到首末行；空格或点击复选框切换选择。导航只移动焦点，不改变选择。</p>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

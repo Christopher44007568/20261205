@@ -1,0 +1,11 @@
+{
+  "name": "selectable-tree-table",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Selectable tree table: cascade selection, partial selection, keyboard navigation, staging and ordered audit.",
+  "scripts": {
+    "test": "node --test \"web/tests/**/*.test.js\"",
+    "start": "go run ./cmd/treetable"
+  }
+}
