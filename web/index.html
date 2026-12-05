@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f3f0e8">
+    <title>Locale 搜索匹配解释器</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#results-section">跳到搜索结果</a>
+    <div class="page-wash" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span>é</span>
+        </span>
+        <span class="brand-copy">
+          <strong>Locale Match</strong>
+          <small>搜索匹配解释器</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="stub-error-btn" class="quiet-button" type="button">
+          <span class="error-spark" aria-hidden="true">!</span>
+          接口桩错误
+        </button>
+        <div class="api-pill" title="所有请求仅访问本地 Go 服务">
+          <span id="api-dot" class="status-dot" aria-hidden="true"></span>
+          <span id="api-status">连接本地服务…</span>
+          <span id="revision-badge" class="revision-badge">R?</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="search-column" aria-labelledby="page-title">
+        <div class="hero">
+          <div class="eyebrow">
+            <span>LOCALE MATCH EXPLAINER</span>
+            <span id="version-label" class="version-label">v1.3</span>
+          </div>
+          <h1 id="page-title">每一次命中，<br><em>都有解释。</em></h1>
+          <p class="hero-copy">
+            分别查看重音折叠、大小写、词序、前缀和别名带来的贡献。
+            关闭任一因素即可重算，原始对象与稳定排序键始终不变。
+          </p>
+        </div>
+
+        <form id="search-form" class="search-card" novalidate>
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true"></span>
+            <label class="sr-only" for="query-input">搜索词</label>
+            <input
+              id="query-input"
+              name="query"
+              type="search"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="80"
+              enterkeyhint="search"
+              placeholder="例如：Cafe、York New、NYC"
+            >
+            <button id="clear-query" class="clear-query" type="button" aria-label="清空搜索词" hidden>×</button>
+          </div>
+          <div class="search-controls">
+            <label class="locale-control" for="locale-select">
+              <span class="control-label">搜索语言</span>
+              <span class="select-shell">
+                <select id="locale-select" name="locale"></select>
+              </span>
+            </label>
+            <button class="primary-button" type="submit">
+              <span class="button-glyph" aria-hidden="true">⌕</span>
+              解释匹配
+            </button>
+            <span id="save-status" class="save-status" role="status">已保存</span>
+          </div>
+          <div class="example-row">
+            <span class="control-label">快速示例</span>
+            <div id="examples" class="example-list"></div>
+          </div>
+        </form>
+
+        <section class="filter-section" aria-labelledby="filters-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="filters-title">匹配因素</h2>
+              <p>点击开关即可关掉该因素并重算；不会改动对象原文。</p>
+            </div>
+            <button id="reset-filters" class="text-button" type="button">全部开启</button>
+          </div>
+          <div id="factor-toggles" class="factor-grid" aria-label="匹配因素开关"></div>
+          <p class="priority-note">
+            多因素同时命中时，按
+            <span class="priority-inline">重音 → 大小写 → 词序 → 前缀 → 别名</span>
+            的固定优先级说明主因。
+          </p>
+        </section>
+
+        <section id="results-section" class="results-section" aria-labelledby="results-title">
+          <div class="section-heading results-heading">
+            <div class="result-title-line">
+              <h2 id="results-title">搜索结果</h2>
+              <span id="result-count" class="count-badge">0</span>
+              <span id="compare-badge" class="compare-badge" hidden></span>
+            </div>
+            <div class="sort-info">
+              <span class="sort-mark" aria-hidden="true">↕</span>
+              相关度 → 稳定 ID
+            </div>
+          </div>
+          <div id="search-meta" class="search-meta" aria-live="polite"></div>
+
+          <div id="error-banner" class="error-banner" role="alert" hidden>
+            <div class="error-copy">
+              <span id="error-code" class="error-code">ERROR</span>
+              <h3 id="error-title">接口桩生成了一个错误场景</h3>
+              <p id="error-message"></p>
+              <p id="error-candidate" class="error-candidate"></p>
+            </div>
+            <div class="error-actions">
+              <button id="retry-btn" class="retry-button" type="button">本地重试</button>
+              <button id="dismiss-error" class="icon-button" type="button" aria-label="关闭错误提示">×</button>
+            </div>
+          </div>
+
+          <div id="loading-state" class="loading-state" aria-hidden="true">
+            <div class="loading-line"></div>
+            <div class="loading-line short"></div>
+            <div class="loading-line"></div>
+          </div>
+          <ul id="results-list" class="results-list" aria-label="匹配结果"></ul>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-mark" aria-hidden="true">⌕</span>
+            <h3 id="empty-title">没有找到命中</h3>
+            <p id="empty-copy">换一个词，或重新开启被关闭的匹配因素。</p>
+          </div>
+        </section>
+      </section>
+
+      <aside id="inspector" class="inspector" aria-labelledby="inspector-title">
+        <div class="inspector-heading">
+          <div class="eyebrow inspector-eyebrow">
+            <span><span class="live-dot" aria-hidden="true"></span>当前解释</span>
+            <span id="explanation-saved" class="explanation-saved">已同步</span>
+          </div>
+          <h2 id="inspector-title">选择一个命中</h2>
+          <div id="inspector-badge-row" class="inspector-badge-row"></div>
+        </div>
+
+        <div class="priority-rail" aria-label="因素优先级">
+          <span class="rail-label">优先级</span>
+          <div id="priority-rail" class="rail-items"></div>
+        </div>
+
+        <div id="inspector-empty" class="inspector-empty">
+          <div class="inspector-illustration" aria-hidden="true">
+            <span>é</span><span>a</span><span>↔</span><span>NYC</span>
+          </div>
+          <h3>每个命中都值得说明</h3>
+          <p>从左侧选择一条结果，这里会按优先级展开五个因素各自的贡献、归一化对照和编辑备注。</p>
+        </div>
+
+        <div id="inspector-content" hidden>
+          <div class="matched-block">
+            <span class="mini-label">命中字段</span>
+            <div id="matched-value" class="matched-value"></div>
+            <div id="factor-summary" class="factor-summary"></div>
+          </div>
+
+          <div class="trace-block">
+            <span class="mini-label">归一化对照</span>
+            <div id="normalization-trace" class="normalization-trace"></div>
+          </div>
+
+          <div id="factor-detail-list" class="factor-detail-list" aria-label="因素贡献明细"></div>
+
+          <section class="editor-section" aria-labelledby="editor-title">
+            <div class="editor-heading">
+              <div>
+                <span class="mini-label">重音匹配解释</span>
+                <h3 id="editor-title">解释备注</h3>
+              </div>
+              <span id="draft-status" class="draft-status">空草稿</span>
+            </div>
+            <label class="sr-only" for="explanation-editor">当前命中的匹配解释备注</label>
+            <textarea
+              id="explanation-editor"
+              maxlength="5000"
+              rows="3"
+              placeholder="记录为什么这条结果可信，例如：查询 Cafe 与标题 Café 仅差重音。"
+            ></textarea>
+            <div class="editor-footer">
+              <span>自动保存在本机，刷新后恢复</span>
+              <button id="clear-draft" class="text-button small" type="button">清空备注</button>
+            </div>
+          </section>
+
+          <section class="merge-section" aria-labelledby="merge-title">
+            <div class="merge-heading">
+              <div>
+                <span class="mini-label">后台合并演示</span>
+                <h3 id="merge-title">编辑内容不被覆盖</h3>
+              </div>
+              <span id="merge-state" class="merge-state">待命</span>
+            </div>
+            <p class="merge-copy">
+              对象或匹配条件更新后，合并通知只更新源对象，不触碰当前解释草稿。
+            </p>
+            <div class="merge-actions">
+              <button id="merge-object-btn" class="secondary-button" type="button">模拟对象合并</button>
+              <button id="merge-condition-btn" class="secondary-button" type="button">模拟条件合并</button>
+            </div>
+            <div id="merge-log" class="merge-log" aria-live="polite"></div>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Go 标准库本地服务 · 无外部请求</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span>稳定 ID + 确定性排序</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span id="footer-state">状态仅保存在此浏览器</span>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-dot" class="toast-dot" aria-hidden="true"></span>
+      <span id="toast-message"></span>
+    </div>
+    <div id="aria-live" class="sr-only" aria-live="polite"></div>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

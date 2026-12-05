@@ -1,0 +1,10 @@
+{
+  "name": "locale-match-explainer",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "go run ./cmd/matcher -addr 127.0.0.1:8080 -web web",
+    "test": "node --test web/test/*.test.js"
+  }
+}
