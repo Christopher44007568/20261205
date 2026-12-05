@@ -1,0 +1,12 @@
+{
+  "name": "rtl-flow-designer-shell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Direction-aware LTR/RTL flow designer shell with a Go mock skeleton service",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "go run .",
+    "serve:cmd": "go run ./cmd/server"
+  }
+}

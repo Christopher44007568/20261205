@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr" data-direction="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RTL 流程设计器外壳 · Flow Designer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233559d9'/%3E%3Cpath d='M7 10h8a6 6 0 0 1 6 6h6' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='7' cy='10' r='2.5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" class="directional-icon"><path d="M4 8h9a6 6 0 0 1 6 6h7"/><path d="M20 8h8v6"/><circle cx="4" cy="8" r="2"/></svg>
+        </div>
+        <div class="brand-copy">
+          <span class="eyebrow">FLOW SHELL · LOCAL MOCK</span>
+          <h1>流程设计器外壳</h1>
+          <p class="tagline">LTR / RTL 方向感知画布 · 逻辑坐标不变 · 代码标识恒为 LTR</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="direction-switch" role="group" aria-label="文档方向">
+          <button type="button" class="seg-btn is-active" id="dir-ltr" data-direction="ltr" data-testid="direction-ltr" aria-pressed="true">
+            <span class="seg-dot"></span>LTR
+          </button>
+          <button type="button" class="seg-btn" id="dir-rtl" data-direction="rtl" data-testid="direction-rtl" aria-pressed="false">
+            <span class="seg-dot"></span>RTL
+          </button>
+        </div>
+        <button type="button" class="icon-btn" id="undo" data-testid="undo" title="撤销（Ctrl+Z）" aria-label="撤销">
+          <svg viewBox="0 0 24 24" class="directional-icon"><path d="M9 7H5v-4"/><path d="M5 7a9 9 0 1 1-1.8 3.8"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="redo" data-testid="redo" title="重做（Ctrl+Shift+Z）" aria-label="重做">
+          <svg viewBox="0 0 24 24" class="directional-icon"><path d="M15 7h4v-4"/><path d="M19 7a9 9 0 1 0 1.8 3.8"/></svg>
+        </button>
+        <div class="menu-wrap" id="canvas-menu-wrap">
+          <button type="button" class="ghost-btn" id="menu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="canvas-menu">
+            更多
+            <svg viewBox="0 0 16 16" class="chevron directional-icon" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="menu-popover" id="canvas-menu" role="menu" hidden>
+            <div class="menu-label">画布动作</div>
+            <button type="button" role="menuitem" data-action="reload">重新载入骨架</button>
+            <button type="button" role="menuitem" data-action="slow-reload">慢响应重载 <span class="menu-note">120ms</span></button>
+            <button type="button" role="menuitem" data-action="reset">重置布局</button>
+            <button type="button" role="menuitem" data-action="confirm">确认当前结论</button>
+            <button type="button" role="menuitem" data-action="sync">同步两个视图</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <section class="canvas-card" id="canvas-pane" aria-label="流程画布视图">
+        <div class="pane-head">
+          <div>
+            <span class="section-kicker">DOCUMENT CANVAS</span>
+            <h2>流程画布</h2>
+            <p class="pane-sub">节点使用逻辑坐标；RTL 只镜像视觉位置，不修改模型数据。</p>
+          </div>
+          <div class="pane-tools">
+            <div class="view-switch" role="tablist" aria-label="视图切换">
+              <button type="button" class="view-tab is-active" id="view-canvas" data-testid="view-canvas" role="tab" aria-selected="true">画布</button>
+              <button type="button" class="view-tab" id="view-structure" data-testid="view-structure" role="tab" aria-selected="false">结构</button>
+            </div>
+            <button type="button" class="solid-btn" id="confirm-view" data-testid="confirm-view">确认当前结论</button>
+            <button type="button" class="outline-btn" id="sync-views" data-testid="sync-views" disabled>同步两个视图</button>
+          </div>
+        </div>
+
+        <div class="canvas-view" id="canvas-view">
+          <div class="canvas-strip">
+            <span class="axis-chip"><span class="axis-arrow directional-icon">→</span> 逻辑右</span>
+            <span class="axis-chip"><span class="axis-arrow directional-icon">←</span> 逻辑左</span>
+            <span class="strip-sep"></span>
+            <span>拖动节点：鼠标方向会按当前文档方向换算为逻辑位移</span>
+            <span class="mock-pill" id="mock-pill" data-testid="mock-time">mock 等待中</span>
+          </div>
+          <div class="canvas-scroll" id="canvas-scroll">
+            <div class="stage" id="stage" data-direction="ltr" data-testid="flow-canvas" aria-label="可拖动的流程画布">
+              <svg class="edges-layer" id="edges-layer" viewBox="0 0 960 600" role="presentation"></svg>
+              <div class="nodes-layer" id="nodes-layer"></div>
+              <div class="stage-corner" aria-hidden="true">LOGICAL SPACE</div>
+            </div>
+          </div>
+          <div class="canvas-foot">
+            <span id="selection-summary">未选择节点</span>
+            <span class="foot-sep"></span>
+            <span>响应时间 <strong id="response-time">--</strong></span>
+            <span class="foot-spacer"></span>
+            <span class="ltr-note">英文状态 <span class="status-token" dir="ltr">ACTIVE</span> 始终按 LTR 隔离显示</span>
+          </div>
+        </div>
+
+        <div class="structure-view" id="structure-view" hidden>
+          <div class="structure-head">
+            <div>
+              <span class="section-kicker">LOGICAL OUTLINE</span>
+              <h3>结构视图</h3>
+            </div>
+            <p>数据顺序按逻辑坐标升序，不随 RTL 反转。</p>
+          </div>
+          <div class="structure-table-wrap">
+            <table class="structure-table">
+              <thead>
+                <tr><th>#</th><th>节点</th><th>逻辑 X</th><th>逻辑 Y</th><th>状态</th><th>标识符</th></tr>
+              </thead>
+              <tbody id="structure-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector" id="inspector" aria-label="节点检查器">
+        <section class="inspector-block node-inspector">
+          <div class="block-head">
+            <div>
+              <span class="section-kicker">INSPECTOR</span>
+              <h2>节点检查器</h2>
+            </div>
+            <div class="menu-wrap" id="node-menu-wrap">
+              <button type="button" class="mini-btn" id="node-menu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="node-menu">节点操作</button>
+              <div class="menu-popover compact" id="node-menu" role="menu" hidden>
+                <button type="button" role="menuitem" data-node-action="right">逻辑右移 +24</button>
+                <button type="button" role="menuitem" data-node-action="left">逻辑左移 −24</button>
+                <button type="button" role="menuitem" data-node-action="up">逻辑上移 24</button>
+                <button type="button" role="menuitem" data-node-action="down">逻辑下移 24</button>
+              </div>
+            </div>
+          </div>
+          <div class="empty-state" id="inspector-empty">
+            <span class="empty-orbit"></span>
+            <p>选择一个节点以查看逻辑坐标、状态和标识符。</p>
+          </div>
+          <div class="node-detail" id="node-detail" hidden>
+            <div class="node-title-row">
+              <span class="node-kind" id="detail-kind">PROCESS</span>
+              <span class="status-token" id="detail-status" dir="ltr">ACTIVE</span>
+            </div>
+            <h3 id="detail-label"></h3>
+            <p id="detail-description"></p>
+            <dl class="detail-grid">
+              <div><dt>节点 ID</dt><dd><code class="code-token" id="detail-id" dir="ltr"></code></dd></div>
+              <div><dt>代码标识</dt><dd><code class="code-token" id="detail-code" dir="ltr"></code></dd></div>
+              <div><dt>逻辑坐标</dt><dd><span id="detail-position"></span></dd></div>
+              <div><dt>视觉落点</dt><dd><span id="detail-visual"></span></dd></div>
+              <div><dt>连线</dt><dd><span id="detail-edges"></span></dd></div>
+              <div><dt>方向</dt><dd><span id="detail-direction"></span></dd></div>
+            </dl>
+            <div class="coordinate-nudge">
+              <button type="button" class="mini-btn" data-nudge="-24" aria-label="逻辑左移">−24</button>
+              <button type="button" class="mini-btn" data-nudge="24" aria-label="逻辑右移">+24</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="inspector-block sync-block">
+          <div class="block-head">
+            <div>
+              <span class="section-kicker">TWO-VIEW SYNC</span>
+              <h2>结论同步</h2>
+            </div>
+            <span class="sync-status" id="sync-status">待确认</span>
+          </div>
+          <p class="block-copy">两个视图各自确认结论。同步时旧结论只进入留档区，最近确认的结论成为唯一有效布局。</p>
+          <div class="sync-cards">
+            <div class="sync-card" id="sync-card-canvas">
+              <span class="sync-card-icon">C</span>
+              <div><strong>画布视图</strong><small id="sync-canvas-meta">尚未确认</small></div>
+            </div>
+            <div class="sync-card" id="sync-card-structure">
+              <span class="sync-card-icon">S</span>
+              <div><strong>结构视图</strong><small id="sync-structure-meta">尚未确认</small></div>
+            </div>
+          </div>
+          <div class="sync-winner" id="sync-winner" hidden>
+            <span>已确认结论</span>
+            <strong id="sync-winner-text"></strong>
+          </div>
+          <div class="archive-head">
+            <span>留档记录</span><span id="archive-count">0</span>
+          </div>
+          <ul class="archive-list" id="archive-list">
+            <li class="archive-empty">暂无旧结论</li>
+          </ul>
+        </section>
+
+        <section class="inspector-block service-block">
+          <div class="block-head">
+            <div>
+              <span class="section-kicker">LOCAL MOCK</span>
+              <h2>骨架服务</h2>
+            </div>
+            <span class="live-dot">local</span>
+          </div>
+          <dl class="service-grid">
+            <dt>schema</dt><dd><code class="code-token" id="service-schema" dir="ltr">--</code></dd>
+            <dt>requestId</dt><dd><code class="code-token" id="service-request" dir="ltr">--</code></dd>
+            <dt>responseTime</dt><dd><span id="service-time">--</span></dd>
+            <dt>节点 / 连线</dt><dd><span id="service-counts">--</span></dd>
+          </dl>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-foot">
+      <span>逻辑标识符保持水平：<code class="code-token" dir="ltr">EDGE_TRIAGE_REVIEW</code></span>
+      <span>方向切换 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></span>
+      <span>撤销 <kbd>Ctrl</kbd> + <kbd>Z</kbd></span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="direction-announcer" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
