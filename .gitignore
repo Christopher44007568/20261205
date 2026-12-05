@@ -1,0 +1,18 @@
+# Go build artifacts
+/grid-area-editor
+/grid-area-editor-*
+*.test
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/
+
+# Logs and local screenshots
+*.log
+/tmp-*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

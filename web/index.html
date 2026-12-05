@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSS Grid 区域编辑器 · Grid Area Editor</title>
+  <meta name="description" content="可视化拖拽编辑 CSS Grid 列宽、行高与区域跨度，实时生成 grid-template 配置，内置冲突检测、安全回退、撤销与 Go Grid 区域流程代理。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style id="generated-css-style"></style>
+  <style id="fallback-css-style"></style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主内容</a>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" focusable="false">
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2v28M22 2v28M2 12h28M2 22h28" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+          <rect x="4" y="4" width="8" height="6" rx="1.5" fill="currentColor" opacity="0.85"/>
+          <rect x="14" y="4" width="6" height="16" rx="1.5" fill="currentColor" opacity="0.5"/>
+          <rect x="4" y="14" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.65"/>
+        </svg>
+      </span>
+      <div>
+        <h1>CSS Grid 区域编辑器</h1>
+        <p class="subtitle">拖拽列标尺调列宽 · 行标尺调行高 · 区域边缘调跨度 · 实时生成 <code>grid-template</code></p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="capability-badge" class="cap-badge" data-capability="grid" role="status">CSS Grid 可用</span>
+      <label class="cap-select">
+        <span>能力模拟</span>
+        <select id="capability-mode" aria-label="浏览器能力模式">
+          <option value="auto">自动检测</option>
+          <option value="force-grid-unsupported">强制模拟不支持 Grid</option>
+        </select>
+      </label>
+      <button type="button" id="undo-btn" class="btn" aria-keyshortcuts="Control+z Meta+z" disabled>
+        <span aria-hidden="true">↶</span> 撤销 <kbd>Ctrl+Z</kbd>
+      </button>
+      <button type="button" id="redo-btn" class="btn btn-ghost" aria-keyshortcuts="Control+Shift+z Meta+Shift+z" disabled>
+        <span aria-hidden="true">↷</span> 重做
+      </button>
+      <button type="button" id="reset-btn" class="btn btn-ghost">恢复默认布局</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main">
+    <section id="editor-view" class="editor-view" aria-label="Grid 编辑工作区">
+      <div id="editor-workspace" class="workspace">
+        <section class="stage-card" aria-label="Grid 画布与标尺">
+          <div class="stage-toolbar">
+            <div class="stage-title">
+              <h2>编辑画布</h2>
+              <span id="layout-state-chip" class="state-chip state-committed" data-state="committed">正式布局</span>
+            </div>
+            <div class="stage-hint">拖动标尺手柄调整轨道；拖动区域右/下边缘调整跨度；点击区域选中</div>
+          </div>
+
+          <div id="draft-bar" class="draft-bar" hidden>
+            <strong id="draft-bar-title">拖动预览中</strong>
+            <span id="draft-bar-text">预览尚未覆盖正式布局，松开后若有效将提交为一次调整。</span>
+          </div>
+
+          <div id="pending-bar" class="pending-bar" hidden role="alert">
+            <strong>预览存在冲突，未写入正式布局</strong>
+            <span id="pending-bar-text">请查看下方实际冲突与回退配置，可应用回退或放弃预览。</span>
+            <span class="pending-actions">
+              <button type="button" id="pending-apply-fallback-btn" class="btn btn-primary btn-sm">应用回退配置</button>
+              <button type="button" id="cancel-draft-btn" class="btn btn-ghost btn-sm">放弃预览</button>
+            </span>
+          </div>
+
+          <div id="stage-scroll" class="stage-scroll">
+            <div id="stage-inner" class="stage-inner">
+              <div id="corner" class="corner" aria-hidden="true"></div>
+              <div id="col-ruler" class="ruler ruler-cols" role="group" aria-label="列宽标尺，拖动手柄调整列宽"></div>
+              <div id="row-ruler" class="ruler ruler-rows" role="group" aria-label="行高标尺，拖动手柄调整行高"></div>
+              <div id="grid-canvas" class="grid-canvas" aria-label="Grid 区域预览画布"></div>
+            </div>
+          </div>
+
+          <div id="grid-hidden-placeholder" class="grid-hidden-placeholder" hidden>
+            <div class="placeholder-icon" aria-hidden="true">▦</div>
+            <h3>Grid 区域已隐藏</h3>
+            <p>编辑画布当前不可见。恢复可见后，下一轮数据进入前会先暂存当前选择。</p>
+            <button type="button" id="restore-grid-btn" class="btn btn-primary">恢复 Grid 区域</button>
+          </div>
+        </section>
+
+        <aside class="side-panel" aria-label="配置面板">
+          <section class="panel css-panel" aria-labelledby="css-panel-title">
+            <div class="panel-head">
+              <h2 id="css-panel-title">生成的 grid-template</h2>
+              <div class="css-tabs" role="tablist" aria-label="CSS 视图">
+                <button type="button" id="css-mode-line" class="tab is-active" role="tab" aria-selected="true">线位 CSS</button>
+                <button type="button" id="css-mode-areas" class="tab" role="tab" aria-selected="false">命名区域</button>
+                <button type="button" id="copy-css-btn" class="btn btn-ghost btn-sm">复制</button>
+              </div>
+            </div>
+            <p class="panel-note">代码与画布由同一份序列化结果生成；拖动预览时此处同步显示预览 CSS。</p>
+            <pre class="code-block"><code id="css-code" data-testid="css-output"></code></pre>
+            <p id="copy-css-status" class="copy-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="panel inspector-panel" aria-labelledby="inspector-title">
+            <div class="panel-head">
+              <h2 id="inspector-title">区域检查器</h2>
+              <span id="selection-readout" class="selection-readout">未选择</span>
+            </div>
+            <div id="area-list" class="area-list" role="listbox" aria-label="区域列表"></div>
+            <div id="inspector" class="inspector" hidden>
+              <div class="inspector-name">
+                <span id="inspector-swatch" class="area-swatch" aria-hidden="true"></span>
+                <strong id="inspector-name">—</strong>
+                <code id="inspector-id"></code>
+              </div>
+              <div class="span-grid">
+                <label>列起 <input type="number" id="area-col-start" min="1" step="1" /></label>
+                <label>列止 <input type="number" id="area-col-end" min="1" step="1" /></label>
+                <label>行起 <input type="number" id="area-row-start" min="1" step="1" /></label>
+                <label>行止 <input type="number" id="area-row-end" min="1" step="1" /></label>
+                <label>最小宽 <input type="number" id="area-min-width" min="0" step="4" unit="px" /></label>
+                <label>最小高 <input type="number" id="area-min-height" min="0" step="4" unit="px" /></label>
+              </div>
+              <div class="span-steppers">
+                <button type="button" class="btn btn-ghost btn-sm" data-span-step="colStart-">列起 −</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-span-step="colStart+">列起 +</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-span-step="colEnd-">列止 −</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-span-step="colEnd+">列止 +</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-span-step="rowStart-">行起 −</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-span-step="rowStart+">行起 +</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-span-step="rowEnd-">行止 −</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-span-step="rowEnd+">行止 +</button>
+              </div>
+              <p class="panel-note">也可以直接拖动画布中区域的右边缘（调列跨度）与下边缘（调行跨度），吸附到网格线。</p>
+            </div>
+            <p id="inspector-empty" class="panel-note">点击画布中的区域或上方列表以选择；撤销会同时恢复行列尺寸与选择。</p>
+          </section>
+
+          <section class="panel conflict-panel" id="conflict-panel" aria-labelledby="conflict-title">
+            <div class="panel-head">
+              <h2 id="conflict-title">冲突与回退</h2>
+              <span id="conflict-count" class="conflict-count" data-conflict-count="0">0 个冲突</span>
+            </div>
+            <div id="conflict-empty" class="conflict-empty" data-conflict-state="clean">
+              <span aria-hidden="true">✓</span> 当前布局无重叠、最小尺寸与跨度均满足。
+            </div>
+            <ul id="conflict-list" class="conflict-list" aria-live="assertive"></ul>
+            <div id="fallback-block" class="fallback-block" hidden>
+              <h3>回退配置 <code id="fallback-strategy" class="fallback-strategy"></code></h3>
+              <p id="fallback-reason" class="panel-note"></p>
+              <pre class="code-block code-block-sm"><code id="fallback-css" data-testid="fallback-css"></code></pre>
+              <div class="fallback-preview-wrap">
+                <div id="fallback-grid" class="fallback-grid" data-testid="fallback-preview" aria-label="回退配置预览"></div>
+              </div>
+              <button type="button" id="apply-fallback-btn" class="btn btn-primary btn-block">应用回退配置（可撤销）</button>
+            </div>
+          </section>
+
+          <section class="panel lab-panel" aria-labelledby="lab-title">
+            <div class="panel-head"><h2 id="lab-title">冲突演练</h2></div>
+            <div class="lab-actions">
+              <button type="button" id="demo-overlap-btn" class="btn btn-warn">制造区域重叠</button>
+              <button type="button" id="demo-min-size-btn" class="btn btn-warn">制造最小尺寸不足</button>
+            </div>
+            <p class="panel-note">演练按钮会把冲突写入当前布局并显示实际冲突与回退；可用撤销恢复。拖动过程本身只产生预览。</p>
+          </section>
+        </aside>
+      </div>
+
+      <section id="static-fallback" class="static-fallback" hidden aria-labelledby="static-title">
+        <div class="static-banner" id="static-banner" role="status">
+          <h2 id="static-title">当前环境不支持 CSS Grid，已启用清晰静态方案</h2>
+          <p id="static-reason"></p>
+          <div class="static-actions">
+            <button type="button" id="static-back-btn" class="btn btn-primary">返回自动检测 / 可视化编辑器</button>
+            <button type="button" id="static-copy-btn" class="btn">复制静态 CSS</button>
+          </div>
+        </div>
+        <div class="static-grid-doc">
+          <div class="static-regions" id="static-regions" data-testid="static-regions"></div>
+          <div class="static-tracks-card">
+            <h3>轨道配置表</h3>
+            <table id="static-tracks" data-testid="static-tracks"></table>
+          </div>
+          <div class="static-css-card">
+            <h3>可直接使用的 grid-template CSS</h3>
+            <pre class="code-block"><code id="static-css" data-testid="static-css"></code></pre>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="flow-panel" class="flow-panel" aria-labelledby="flow-title">
+      <div class="flow-head">
+        <div>
+          <h2 id="flow-title">Grid 区域流程 · Go 请求代理</h2>
+          <p class="panel-note">前端只调用同源 Go 代理 <code>/api/grid-flow/*</code>；代理转发轮次数据，故障时返回带元数据的失败响应。</p>
+        </div>
+        <div class="flow-head-actions">
+          <button type="button" id="toggle-grid-visibility-btn" class="btn">隐藏 Grid 区域</button>
+          <button type="button" id="load-round-btn" class="btn btn-primary" data-testid="load-round-btn">加载新一轮数据</button>
+        </div>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-card">
+          <h3>轮次与代理状态</h3>
+          <dl class="flow-meta-grid">
+            <div><dt>当前轮次</dt><dd id="flow-round-label" data-testid="flow-round">尚未载入</dd></div>
+            <div><dt>流程标识</dt><dd><code>grid-region-flow</code></dd></div>
+            <div><dt>代理状态</dt><dd><span id="flow-status-dot" class="status-dot" data-status="idle"></span><span id="flow-status-text">空闲</span></dd></div>
+            <div><dt>代理故障模式</dt><dd id="failure-mode-label" data-testid="failure-mode">none（正常）</dd></div>
+          </dl>
+          <div class="failure-controls">
+            <label>注入失败响应
+              <select id="fail-mode" aria-label="Go 代理失败模式">
+                <option value="none">none · 正常</option>
+                <option value="proxy-500">proxy-500 · 代理内部错误</option>
+                <option value="bad-gateway">bad-gateway · 502 上游网关</option>
+                <option value="unavailable">unavailable · 503 不可用</option>
+                <option value="timeout">timeout · 504 超时</option>
+                <option value="conflict">conflict · 409 轮次冲突</option>
+              </select>
+            </label>
+            <button type="button" id="set-failure-btn" class="btn btn-warn btn-sm">设置 Go 代理故障</button>
+            <button type="button" id="clear-failure-btn" class="btn btn-ghost btn-sm">清除故障</button>
+          </div>
+          <div id="flow-error" class="flow-error" hidden role="alert" data-testid="flow-error">
+            <h4>Go 代理失败响应</h4>
+            <p><strong id="flow-error-code" data-testid="flow-error-code"></strong></p>
+            <p id="flow-error-message" data-testid="flow-error-message"></p>
+            <pre id="flow-error-meta" class="code-block code-block-sm" data-testid="flow-error-meta"></pre>
+            <button type="button" id="retry-round-btn" class="btn btn-primary btn-sm">重试本轮</button>
+          </div>
+          <div id="flow-meta" class="flow-meta" data-testid="flow-meta" aria-live="polite"></div>
+        </div>
+
+        <div class="flow-card stash-card">
+          <h3>选择暂存（Grid 区域恢复可见后、新一轮进入前）</h3>
+          <div id="selection-stash" class="selection-stash" data-testid="selection-stash" data-has-stash="false">
+            <p id="stash-empty" class="panel-note">暂无暂存选择。隐藏并恢复 Grid 区域后，载入新一轮前会自动暂存当前选择。</p>
+            <div id="stash-content" hidden>
+              <p>已暂存区域：<strong id="stash-area-name" data-testid="stash-area-name">—</strong>
+                <code id="stash-area-id"></code></p>
+              <p class="panel-note" id="stash-meta"></p>
+              <p class="panel-note">暂存时间：<time id="stash-time"></time></p>
+            </div>
+          </div>
+          <button type="button" id="stash-now-btn" class="btn btn-ghost btn-sm">立即暂存当前选择</button>
+        </div>
+
+        <div class="flow-card log-card">
+          <h3>流程日志</h3>
+          <ol id="flow-log" class="flow-log" data-testid="flow-log" aria-live="polite"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>纯原生前端 + Go 标准库代理 · 拖拽 / 键盘均可操作 · 所有冲突均给出实际数据与可应用回退 · 撤销恢复行列尺寸与选择</p>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
