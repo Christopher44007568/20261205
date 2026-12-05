@@ -1,0 +1,114 @@
+:root {
+  --blocking: #b3261e;
+  --suggestion: #8a6d00;
+  --warning: #555;
+  --border: #c9c9c9;
+  --focus: #0b57d0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  margin: 0;
+  color: #1b1b1b;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 { font-size: 1.1rem; margin: 0; }
+.toolbar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(360px, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.error-center, .form-area {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.group { margin-bottom: 1rem; }
+.group h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.group-blocking h3 { color: var(--blocking); }
+.group-suggestion h3 { color: var(--suggestion); }
+.group-warning h3 { color: var(--warning); }
+
+ul.issue-list { list-style: none; margin: 0; padding: 0; }
+
+.issue {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.issue.selected { outline: 3px solid var(--focus); }
+.issue .msg { margin: 0 0 0.4rem; }
+.issue .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.ignore-reason { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
+.ignore-reason input { flex: 1; }
+
+.ignored-list { font-size: 0.9rem; color: #444; }
+
+.stale-notice {
+  border: 1px dashed var(--warning);
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin-bottom: 0.75rem;
+  background: #fafafa;
+}
+
+.stale-notice .issue { opacity: 0.75; pointer-events: none; }
+
+.section-toggle {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+
+.section-toggle::before {
+  content: "▸ ";
+}
+.section-toggle[aria-expanded="true"]::before {
+  content: "▾ ";
+}
+
+.field { margin-bottom: 0.9rem; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.field input, .field select { width: 100%; max-width: 320px; padding: 0.35rem; }
+
+.field.invalid input, .field.invalid select { border: 2px solid var(--blocking); }
+.field-msg { min-height: 1.2em; margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--blocking); }
+
+.field.jump-target input, .field.jump-target select {
+  outline: 3px solid var(--focus);
+}
+
+.actions { margin-top: 1rem; }
+#submitStatus { color: var(--blocking); min-height: 1.2em; }
+#centerStatus { min-height: 1.2em; }

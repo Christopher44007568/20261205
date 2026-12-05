@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>无障碍错误恢复中心</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>无障碍错误恢复中心</h1>
+    <div class="toolbar">
+      <label for="objectSelect">当前对象</label>
+      <select id="objectSelect"></select>
+      <label for="severityFilter">筛选</label>
+      <select id="severityFilter">
+        <option value="all">全部问题</option>
+        <option value="blocking">仅阻止提交</option>
+        <option value="suggestion">仅建议修复</option>
+        <option value="warning">仅可忽略警告</option>
+      </select>
+      <button id="validateBtn" type="button">校验</button>
+      <button id="slowValidateBtn" type="button">慢速校验（模拟迟到结果）</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="errorCenter" class="error-center" aria-label="错误恢复中心">
+      <h2>错误恢复中心</h2>
+      <p id="centerStatus" role="status" aria-live="polite"></p>
+      <div id="staleNotice" class="stale-notice" hidden>
+        <strong>收到迟到结果：</strong>以下为旧记录快照，只读，不影响当前操作。
+        <div id="staleSnapshot" aria-label="旧记录快照（只读）"></div>
+      </div>
+      <div id="issueGroups"></div>
+      <div class="actions">
+        <button id="submitBtn" type="button">提交</button>
+        <p id="submitStatus" role="alert" aria-live="assertive"></p>
+      </div>
+    </section>
+
+    <form id="mainForm" class="form-area" novalidate>
+      <section class="form-section" data-section="basic">
+        <h3>
+          <button type="button" class="section-toggle" aria-expanded="true"
+                  aria-controls="panel-basic" data-section-toggle="basic">
+            基本信息
+          </button>
+        </h3>
+        <div id="panel-basic" class="section-panel">
+          <div class="field" data-field="title">
+            <label for="f-title">标题</label>
+            <input id="f-title" name="title" type="text" maxlength="40">
+            <p class="field-msg" id="msg-title" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field="amount">
+            <label for="f-amount">金额</label>
+            <input id="f-amount" name="amount" type="number" min="0" max="10000">
+            <p class="field-msg" id="msg-amount" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" data-section="contact">
+        <h3>
+          <button type="button" class="section-toggle" aria-expanded="false"
+                  aria-controls="panel-contact" data-section-toggle="contact">
+            联系方式
+          </button>
+        </h3>
+        <div id="panel-contact" class="section-panel" hidden>
+          <div class="field" data-field="email">
+            <label for="f-email">邮箱</label>
+            <input id="f-email" name="email" type="email">
+            <p class="field-msg" id="msg-email" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field="phone">
+            <label for="f-phone">电话</label>
+            <input id="f-phone" name="phone" type="text">
+            <p class="field-msg" id="msg-phone" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" data-section="schedule">
+        <h3>
+          <button type="button" class="section-toggle" aria-expanded="false"
+                  aria-controls="panel-schedule" data-section-toggle="schedule">
+            计划安排
+          </button>
+        </h3>
+        <div id="panel-schedule" class="section-panel" hidden>
+          <div class="field" data-field="due">
+            <label for="f-due">截止日期</label>
+            <input id="f-due" name="due" type="date">
+            <p class="field-msg" id="msg-due" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field="priority">
+            <label for="f-priority">优先级</label>
+            <select id="f-priority" name="priority">
+              <option value="">（未选择）</option>
+              <option value="low">low</option>
+              <option value="mid">mid</option>
+              <option value="high">high</option>
+            </select>
+            <p class="field-msg" id="msg-priority" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
