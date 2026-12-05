@@ -1,0 +1,155 @@
+{
+  "format": "pseudoloc-golden-cases",
+  "algorithmVersion": "pseudoloc-v1",
+  "engineVersionJs": "pseudo-engine-js/1.0.0",
+  "generatedBy": "scripts/gen-golden.mjs",
+  "cases": [
+    {
+      "name": "plain-r1",
+      "source": "新建文档",
+      "ratio": 1,
+      "golden": "新建文档",
+      "fingerprint": "0deb62ec"
+    },
+    {
+      "name": "plain-r125",
+      "source": "新建文档",
+      "ratio": 1.25,
+      "golden": "新公建文档",
+      "fingerprint": "0deb62ec"
+    },
+    {
+      "name": "plain-r15",
+      "source": "新建文档",
+      "ratio": 1.5,
+      "golden": "新公建他文档",
+      "fingerprint": "0deb62ec"
+    },
+    {
+      "name": "plain-r2",
+      "source": "新建文档",
+      "ratio": 2,
+      "golden": "新公建他文发档还",
+      "fingerprint": "0deb62ec"
+    },
+    {
+      "name": "save-shortcut-r15",
+      "source": "保存（Ctrl+S）",
+      "ratio": 1.5,
+      "golden": "保起存为（Ctrl+S）长",
+      "fingerprint": "e9e58041"
+    },
+    {
+      "name": "save-shortcut-r2",
+      "source": "保存（Ctrl+S）",
+      "ratio": 2,
+      "golden": "保起存为（长Ctrl+S）么",
+      "fingerprint": "e9e58041"
+    },
+    {
+      "name": "two-shortcuts-r2",
+      "source": "保存（Ctrl+S）后关闭（Ctrl+W）",
+      "ratio": 2,
+      "golden": "保去存好（外Ctrl+S）将后后关又闭两（主Ctrl+W）着",
+      "fingerprint": "8f3c9da4"
+    },
+    {
+      "name": "crossplatform-shortcut-r2",
+      "source": "在 macOS 上使用 Ctrl/Cmd+S 保存",
+      "ratio": 2,
+      "golden": "在长 么m三a些c如O于S不 文上起使还用开 与Ctrl/Cmd+S 开保事存得",
+      "fingerprint": "9a439d02"
+    },
+    {
+      "name": "variables-r2",
+      "source": "欢迎回来，{userName}！你有 {count} 条未读消息。",
+      "ratio": 2,
+      "golden": "欢老迎不回分来十，个{userName}！见你她有而 所{count} 一条和未将读度消小息无。分",
+      "fingerprint": "9bc24913"
+    },
+    {
+      "name": "mustache-r2",
+      "source": "项目 {{projectName}} 已有 {{count}} 条变更",
+      "ratio": 2,
+      "golden": "项作目同 学{{projectName}} 于已长有老 主{{count}} 上条此变事更而",
+      "fingerprint": "ed770053"
+    },
+    {
+      "name": "printf-r2",
+      "source": "已完成 %1$d / %2$d 项（%3$.0f%%）",
+      "ratio": 2,
+      "golden": "已外完背成然 身%1$d 进/都 分%2$d 我项高（生%3$.0f%%）动",
+      "fingerprint": "f19077be"
+    },
+    {
+      "name": "html-link-r2",
+      "source": "查看<a href=\"https://example.com/help\">帮助中心</a>了解更多",
+      "ratio": 2,
+      "golden": "查动看在<a href=\"https://example.com/help\">帮助中心</a>了就解当更一多都",
+      "fingerprint": "94f93b01"
+    },
+    {
+      "name": "md-link-r15",
+      "source": "阅读[伪本地化指南](https://example.com/pseudo)获取帮助",
+      "ratio": 1.5,
+      "golden": "阅她读[伪本地化指南](https://example.com/pseudo)获这取自帮助",
+      "fingerprint": "028e32db"
+    },
+    {
+      "name": "url-r2",
+      "source": "状态页 https://status.example.com/health 可访问",
+      "ratio": 2,
+      "golden": "状是态长页都 看https://status.example.com/health 后可与访三问他",
+      "fingerprint": "f6063a81"
+    },
+    {
+      "name": "glyph-shortcut-r15",
+      "source": "复制 ⌘C 或 Ctrl+C",
+      "ratio": 1.5,
+      "golden": "复子制地 ⌘C 用或不 Ctrl+C",
+      "fingerprint": "c538b4e4"
+    },
+    {
+      "name": "fkeys-r2",
+      "source": "刷新 F5 或按 Esc 取消",
+      "ratio": 2,
+      "golden": "刷事新学 用F5 那或见按三 些Esc 着取有消个",
+      "fingerprint": "b2778eb0"
+    },
+    {
+      "name": "punct-key-r2",
+      "source": "打开设置（Ctrl+,）",
+      "ratio": 2,
+      "golden": "打家开法设下置道（法Ctrl+,）而",
+      "fingerprint": "18112287"
+    },
+    {
+      "name": "icu-brace-r2",
+      "source": "{n, plural, one {# 个文件} other {# 个文件}}",
+      "ratio": 2,
+      "golden": "{n, plural, one {# 个文件} other {# 个文件}}",
+      "fingerprint": "67d75f75"
+    },
+    {
+      "name": "mixed-r3",
+      "source": "欢迎 {userName}，点<a href=\"https://example.com\">这里</a>或按 Ctrl+Enter 提交",
+      "ratio": 3,
+      "golden": "欢前要迎过时 些心{userName}，背现点长行<a href=\"https://example.com\">这里</a>或了想按本样 子能Ctrl+Enter 下行提于现交头有",
+      "fingerprint": "4cd8ae42"
+    },
+    {
+      "name": "long-notice-r3",
+      "source": "伪本地化预览会把界面字符串按所选膨胀比例确定性地拉长，用来提前发现按钮、菜单、标签页和对话框中被截断或换行异常的控件；所有变量、链接地址与键盘快捷键都保持原样。",
+      "ratio": 3,
+      "golden": "伪了在本有法地方然化但度预两了览人之会么心把为地界上那面而中字然从符日出串出面按了会所无民选从些膨没家胀见去比起可例当意确她又定开说性进不地她只拉他同长而已，会又用两出来里文提在能前些家发可得现样公按还一钮能去、本多菜前法单个去、可些标下大签于也页去本和十发对就知话无天框那行中自为被想就截两然断当都或高个换分的行为发异会发常将人的天下控面去件道方；经方所面还有想你变想那量好上、但下链所人接去看地之子址上你与是出键法将盘与下快法现捷道为键外国都见意保是但持那在原从没样但公。家为",
+      "fingerprint": "0bf266a1"
+    },
+    {
+      "name": "extreme-r8",
+      "source": "极端长度下仍要定位被截断的控件",
+      "ratio": 8,
+      "golden": "极大生道过面高方端经都高有些人以长会样心子着样老度公上去在出进此下分到自事身此上仍当民同那国度自要天与里长么头会定同来外大当人心位三小你说事个那被些度不之来头法截又没出长现个都断些用会如时当那的事这不要以发经控本着地一见年当件天天进能事成此",
+      "fingerprint": "256df487"
+    }
+  ]
+}

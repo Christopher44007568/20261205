@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f56d6'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E4%BC%AA%3C/text%3E%3C/svg%3E">
+  <title>伪本地化预览工具 · Pseudo-Localization Preview</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-pseudo="on" data-ratio="1.5">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">伪</span>
+      <div class="brand-text">
+        <h1>伪本地化预览工具</h1>
+        <p class="brand-sub">不同膨胀比例的伪译文预览 · 保护变量、链接与键盘快捷键 · 极端长度截断定位</p>
+      </div>
+    </div>
+    <div class="version-badge" id="versionBadge" title="Go 数据服务响应版本（供页面比较）">
+      <span class="svc-dot" id="svcDot" aria-hidden="true"></span>
+      <span id="svcVersion">数据服务连接中…</span>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="伪本地化控制">
+    <label class="switch" for="pseudoToggle">
+      <input type="checkbox" id="pseudoToggle" checked>
+      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+      <span class="switch-label">伪本地化</span>
+    </label>
+
+    <div class="ratio-box">
+      <span class="control-label" id="ratioLabel">膨胀比例</span>
+      <div class="seg" id="ratioSeg" role="group" aria-labelledby="ratioLabel">
+        <button type="button" class="seg-btn" data-ratio="1">1.0×</button>
+        <button type="button" class="seg-btn" data-ratio="1.25">1.25×</button>
+        <button type="button" class="seg-btn" data-ratio="1.5">1.5×</button>
+        <button type="button" class="seg-btn" data-ratio="2">2.0×</button>
+        <button type="button" class="seg-btn" data-ratio="3">3.0×</button>
+        <button type="button" class="seg-btn" data-ratio="4">4.0×</button>
+        <button type="button" class="seg-btn" data-ratio="8">8.0×</button>
+      </div>
+      <input type="range" id="ratioRange" min="1" max="8" step="0.25" value="1.5" aria-label="自定义膨胀比例">
+      <output class="ratio-out" id="ratioOut" for="ratioRange">1.50×</output>
+    </div>
+
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="stabilityBtn">稳定性自检</button>
+      <button type="button" class="btn btn-ghost" id="clearBtn">清理伪本地化</button>
+    </div>
+  </section>
+
+  <main class="workgrid">
+    <section class="panel catalog-panel" aria-labelledby="catalogTitle">
+      <header class="panel-head">
+        <h2 id="catalogTitle">界面字符串</h2>
+        <span class="count-pill" id="catalogCount">0 条</span>
+      </header>
+      <p class="panel-note">同一中文原文按内容哈希确定性生成；重复预览、刷新或重放结果一致。彩色片段为受保护内容。</p>
+      <div class="catalog-list" id="catalogList"></div>
+    </section>
+
+    <section class="center-col">
+      <section class="panel mock-panel" aria-labelledby="mockTitle">
+        <header class="panel-head">
+          <h2 id="mockTitle">布局预览（模拟本地应用）</h2>
+          <div class="audit-summary">
+            <span class="trunc-badge" id="truncCount">0</span>
+            <span class="trunc-label">个控件截断</span>
+            <label class="filter-check">
+              <input type="checkbox" id="truncFilter"> 只看截断
+            </label>
+          </div>
+        </header>
+        <div class="mock-window" id="mockWindow">
+          <div class="mock-titlebar">
+            <span class="traffic lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mock-title-text">本地界面 · 膨胀布局检查台</span>
+          </div>
+          <div class="mock-menubar" id="mockMenu" aria-label="菜单栏"></div>
+          <div class="mock-toolbar" id="mockToolbar" aria-label="工具栏"></div>
+          <div class="mock-body">
+            <aside class="mock-sidebar" id="mockSidebar" aria-label="侧边导航"></aside>
+            <div class="mock-main">
+              <div class="mock-tabs" id="mockTabs" role="tablist" aria-label="标签页"></div>
+              <div class="mock-dialog" id="mockDialog" role="dialog" aria-label="示例对话框"></div>
+            </div>
+          </div>
+          <footer class="mock-statusbar" id="mockStatus"></footer>
+        </div>
+      </section>
+
+      <section class="panel audit-panel" aria-labelledby="auditTitle">
+        <header class="panel-head">
+          <h2 id="auditTitle">截断控件定位</h2>
+          <span class="panel-hint">极端长度下仍可通过列表定位并高亮被截断的控件</span>
+        </header>
+        <ul class="audit-list" id="auditList" aria-live="polite"></ul>
+        <p class="audit-empty" id="auditEmpty">当前比例下没有检测到截断控件。</p>
+      </section>
+    </section>
+
+    <aside class="side-col">
+      <section class="panel staging-panel" aria-labelledby="stagingTitle">
+        <header class="panel-head">
+          <h2 id="stagingTitle">导入与本地暂存</h2>
+          <span class="badge badge-staging" id="stagingBadge">本地暂存 · 未提交</span>
+        </header>
+        <div class="io-actions">
+          <button type="button" class="btn btn-primary" id="importBtn">导入旧数据 JSON</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+          <button type="button" class="btn" id="replayBtn">重放暂存</button>
+          <button type="button" class="btn btn-ghost" id="exportBtn">导出当前数据</button>
+          <button type="button" class="btn btn-ghost btn-danger-ghost" id="clearStagingBtn">清空暂存</button>
+        </div>
+        <div class="import-report" id="importReport" role="status" hidden></div>
+        <ul class="staging-list" id="stagingList"></ul>
+        <div class="commit-bar">
+          <p class="commit-hint">导入 / 重放的旧数据只进入浏览器本地暂存，任何“已提交”声明都不会冒充最终提交；只有显式提交才写入 Go 数据服务的版本历史。</p>
+          <button type="button" class="btn btn-primary btn-block" id="commitBtn">提交暂存到数据服务</button>
+          <p class="commit-base" id="commitBase">基准数据版本：v0</p>
+        </div>
+      </section>
+
+      <section class="panel version-panel" aria-labelledby="versionTitle">
+        <header class="panel-head">
+          <h2 id="versionTitle">响应版本与页面比较</h2>
+        </header>
+        <dl class="version-meta" id="versionMeta"></dl>
+        <div class="parity-row">
+          <button type="button" class="btn btn-ghost" id="parityBtn">客户端 / 服务端引擎比对</button>
+          <span class="parity-result" id="parityResult"></span>
+        </div>
+        <div class="compare-row">
+          <label class="compare-field">A
+            <select id="compareA" aria-label="比较版本 A"></select>
+          </label>
+          <span class="compare-vs">vs</span>
+          <label class="compare-field">B
+            <select id="compareB" aria-label="比较版本 B"></select>
+          </label>
+          <button type="button" class="btn btn-ghost" id="compareBtn">比较</button>
+        </div>
+        <div class="compare-diff" id="compareDiff" hidden></div>
+        <ul class="commit-list" id="commitList"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "pseudo-localization-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pseudo-localization preview tool with protected variables, links and shortcuts (Go data service + vanilla JS)",
+  "scripts": {
+    "test": "node --test testdata/engine.node.test.js testdata/state.node.test.js testdata/truncation.node.test.js",
+    "golden": "node scripts/gen-golden.mjs",
+    "serve": "go run ./cmd/server",
+    "smoke": "bash scripts/smoke.sh"
+  }
+}
