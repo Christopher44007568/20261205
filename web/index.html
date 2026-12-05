@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-preview-dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موجّه النماذج ثنائي الاتجاه · Bidi Form Layout</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>موجّه النماذج ثنائي الاتجاه</h1>
+    <span class="sub">Mixed-Direction Form Layout</span>
+  </div>
+  <div class="controls">
+    <label class="ctl">
+      <span>السجل / Record</span>
+      <select id="recordSelect" aria-label="business record"></select>
+    </label>
+    <div class="ctl dir-group" role="group" aria-label="document direction">
+      <button type="button" id="dirLtr" class="dir-btn" data-dir="ltr">LTR</button>
+      <button type="button" id="dirRtl" class="dir-btn is-active" data-dir="rtl">RTL</button>
+    </div>
+    <button type="button" id="previewBtn" class="ghost">خروج المعاينة · Exit preview</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel form-panel" aria-label="form">
+    <div class="panel-head">
+      <h2 id="formTitle">—</h2>
+      <span id="formMeta" class="meta"></span>
+    </div>
+    <form id="bidiForm" novalidate>
+      <div id="fields"></div>
+      <div class="form-actions">
+        <button type="button" id="validateBtn" class="primary">تحقق / Validate</button>
+        <button type="button" id="saveBtn" class="ghost">حفظ / Save</button>
+        <span id="saveStatus" class="meta" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <aside class="panel diff-panel" aria-label="diff">
+    <div class="panel-head">
+      <h2>فروق السجلات</h2>
+      <span class="sub">Record diff · source &amp; todo coords</span>
+    </div>
+    <div class="diff-controls">
+      <label class="ctl"><span>من / From</span><select id="diffFrom"></select></label>
+      <label class="ctl"><span>إلى / To</span><select id="diffTo"></select></label>
+      <button type="button" id="diffBtn" class="ghost">قارن / Compare</button>
+    </div>
+    <ul id="diffList" class="diff-list"></ul>
+  </aside>
+</main>
+
+<script src="/js/app.js" defer></script>
+</body>
+</html>

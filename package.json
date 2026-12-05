@@ -1,0 +1,12 @@
+{
+  "name": "bidiform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mixed-direction (LTR/RTL) form layout with a Go local service",
+  "scripts": {
+  "test:browser": "node test/browser_harness.mjs"
+  },
+  "devDependencies": {
+  "jsdom": "^26.0.0"
+  }
+}
