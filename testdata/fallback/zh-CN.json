@@ -1,0 +1,86 @@
+{
+  "schema": "langpack-fallback/v1",
+  "lang": "zh-CN",
+  "revision": 1,
+  "generatedAt": "2026-12-05T01:00:00Z",
+  "modules": {
+    "common": {
+      "revision": 1,
+      "strings": {
+        "common.appName": "动态语言包加载器",
+        "common.tagline": "按需加载 · 同一清单版本 · 原子切换 · 失败可重试",
+        "common.language": "界面语言",
+        "common.manifestVersion": "清单版本",
+        "common.reloadCurrent": "重新加载当前语言",
+        "common.commitLabel": "最近原子提交",
+        "common.demoCardTitle": "界面预览（原子渲染区）",
+        "common.draftLabel": "页面草稿：切换语言、切换版本或重试都不会清空",
+        "common.draftPlaceholder": "在这里输入草稿，然后切换语言验证内容保留…",
+        "common.draftClear": "清空草稿",
+        "common.draftChars": "草稿长度：{n} 字符",
+        "common.loadReports": "按需加载报表模块",
+        "common.tableTitle": "模块加载状态",
+        "common.colModule": "模块",
+        "common.colResource": "具体资源名",
+        "common.colVersion": "版本",
+        "common.colStatus": "状态",
+        "common.colSource": "来源",
+        "common.colTries": "尝试",
+        "common.colAction": "操作",
+        "common.retryAll": "重试全部失败模块（仅请求失败模块）",
+        "common.retryOne": "仅重试该模块",
+        "common.pendingHint": "依赖未解决或缺少来源时，加载保持“待处理”，不会提交残缺快照。",
+        "common.mockTitle": "Go Mock 服务器控制台",
+        "common.injectEditorFault": "注入故障：zh-CN/editor 失败 1 次",
+        "common.injectPanelMissing": "注入缺失：zh-CN/panel 持续 404",
+        "common.mockReset": "重置 Mock（故障与请求日志）",
+        "common.refreshServerLog": "刷新服务端请求日志",
+        "common.serverLogTitle": "服务端请求记录（版本响应头可重复核对）",
+        "common.unmergedTitle": "恢复回退时保护较新的未合并内容",
+        "common.protectedNote": "本地未合并译文带修订号；回退合并时修订号更新的条目优先保留，旧回退/旧服务端内容不得覆盖它。",
+        "common.addUnmerged": "注入较新未合并译文（editor.save）",
+        "common.discardUnmerged": "丢弃全部本地未合并内容",
+        "common.unmergedEmpty": "暂无本地未合并内容",
+        "common.eventTitle": "加载事件时间线",
+        "common.noEvents": "暂无事件",
+        "common.statusPending": "待处理",
+        "common.statusLoading": "加载中",
+        "common.statusReady": "已就绪",
+        "common.statusCached": "缓存命中",
+        "common.statusDegraded": "本地回退",
+        "common.statusFailed": "失败",
+        "common.statusUnknown": "未知状态",
+        "common.sourceServer": "Mock 服务器响应",
+        "common.sourceCache": "版本缓存",
+        "common.sourceFallback": "本地内置回退",
+        "common.sourceUnknown": "未知",
+        "common.protectedBadge": "已保护 {n} 条较新未合并内容"
+      }
+    },
+    "editor": {
+      "revision": 1,
+      "strings": {
+        "editor.heading": "编辑动态语言包文案",
+        "editor.note": "editor 模块依赖 common；切换清单版本后文案随同一版本整体更新。",
+        "editor.save": "保存文稿",
+        "editor.autosave": "自动保存已开启"
+      }
+    },
+    "panel": {
+      "revision": 1,
+      "strings": {
+        "panel.heading": "模块清单概览",
+        "panel.body": "下表逐模块展示资源名、版本、状态与来源；失败模块可单独重试。",
+        "panel.refresh": "刷新面板"
+      }
+    },
+    "reports": {
+      "revision": 1,
+      "strings": {
+        "reports.heading": "按需加载的报表模块",
+        "reports.body": "该模块只在点击“按需加载报表模块”后才发起请求，首次切换语言不会加载它。",
+        "reports.metric": "文案条目 128 · 语言 3 · 清单版本 2026.12.05-v2"
+      }
+    }
+  }
+}

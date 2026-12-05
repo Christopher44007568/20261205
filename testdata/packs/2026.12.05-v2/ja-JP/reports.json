@@ -1,0 +1,14 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v2/ja-JP/reports.json",
+  "lang": "ja-JP",
+  "module": "reports",
+  "manifestVersion": "2026.12.05-v2",
+  "revision": 2,
+  "generatedAt": "2026-12-05T02:00:00Z",
+  "strings": {
+    "reports.heading": "オンデマンドのレポートモジュール",
+    "reports.body": "このモジュールは「レポートをオンデマンド読み込み」クリック後にだけ要求され、言語切替では初回読み込みされません。",
+    "reports.metric": "エントリ 128 · 言語 3 · マニフェスト 2026.12.05-v2"
+  }
+}

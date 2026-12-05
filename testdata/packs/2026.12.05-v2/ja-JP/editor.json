@@ -1,0 +1,15 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v2/ja-JP/editor.json",
+  "lang": "ja-JP",
+  "module": "editor",
+  "manifestVersion": "2026.12.05-v2",
+  "revision": 2,
+  "generatedAt": "2026-12-05T02:00:00Z",
+  "strings": {
+    "editor.heading": "動的言語パック文案を編集（v2）",
+    "editor.note": "v2：editor 文案はマニフェスト 2026.12.05-v2 として一括更新されました。",
+    "editor.save": "文書をクラウドへ保存",
+    "editor.autosave": "自動保存オン（v2 新規文案）"
+  }
+}

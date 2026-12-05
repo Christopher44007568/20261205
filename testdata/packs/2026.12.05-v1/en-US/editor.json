@@ -1,0 +1,15 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v1/en-US/editor.json",
+  "lang": "en-US",
+  "module": "editor",
+  "manifestVersion": "2026.12.05-v1",
+  "revision": 1,
+  "generatedAt": "2026-12-05T01:00:00Z",
+  "strings": {
+    "editor.heading": "Edit dynamic language pack copy",
+    "editor.note": "The editor module depends on common; wording updates as one pinned manifest version.",
+    "editor.save": "Save document",
+    "editor.autosave": "Autosave is on"
+  }
+}

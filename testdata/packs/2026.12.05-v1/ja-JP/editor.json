@@ -1,0 +1,15 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v1/ja-JP/editor.json",
+  "lang": "ja-JP",
+  "module": "editor",
+  "manifestVersion": "2026.12.05-v1",
+  "revision": 1,
+  "generatedAt": "2026-12-05T01:00:00Z",
+  "strings": {
+    "editor.heading": "動的言語パックの文案を編集",
+    "editor.note": "editor モジュールは common に依存し、マニフェスト版切替で同一版として更新されます。",
+    "editor.save": "文書を保存",
+    "editor.autosave": "自動保存オン"
+  }
+}

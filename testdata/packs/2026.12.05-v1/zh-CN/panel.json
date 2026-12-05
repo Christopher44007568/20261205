@@ -1,0 +1,14 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v1/zh-CN/panel.json",
+  "lang": "zh-CN",
+  "module": "panel",
+  "manifestVersion": "2026.12.05-v1",
+  "revision": 1,
+  "generatedAt": "2026-12-05T01:00:00Z",
+  "strings": {
+    "panel.heading": "模块清单概览",
+    "panel.body": "下表逐模块展示资源名、版本、状态与来源；失败模块可单独重试。",
+    "panel.refresh": "刷新面板"
+  }
+}

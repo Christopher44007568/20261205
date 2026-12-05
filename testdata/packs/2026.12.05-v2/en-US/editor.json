@@ -1,0 +1,15 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v2/en-US/editor.json",
+  "lang": "en-US",
+  "module": "editor",
+  "manifestVersion": "2026.12.05-v2",
+  "revision": 2,
+  "generatedAt": "2026-12-05T02:00:00Z",
+  "strings": {
+    "editor.heading": "Edit dynamic pack copy (v2)",
+    "editor.note": "v2: editor copy refreshed together with manifest 2026.12.05-v2.",
+    "editor.save": "Save document to cloud",
+    "editor.autosave": "Autosave on (new in v2)"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v2/zh-CN/editor.json",
+  "lang": "zh-CN",
+  "module": "editor",
+  "manifestVersion": "2026.12.05-v2",
+  "revision": 2,
+  "generatedAt": "2026-12-05T02:00:00Z",
+  "strings": {
+    "editor.heading": "编辑动态语言包文案（v2）",
+    "editor.note": "v2：editor 模块文案已随清单 2026.12.05-v2 整体刷新。",
+    "editor.save": "保存文稿到云端",
+    "editor.autosave": "自动保存已开启（v2 新文案）"
+  }
+}

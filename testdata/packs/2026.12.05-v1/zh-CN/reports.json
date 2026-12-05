@@ -1,0 +1,14 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v1/zh-CN/reports.json",
+  "lang": "zh-CN",
+  "module": "reports",
+  "manifestVersion": "2026.12.05-v1",
+  "revision": 1,
+  "generatedAt": "2026-12-05T01:00:00Z",
+  "strings": {
+    "reports.heading": "按需加载的报表模块",
+    "reports.body": "该模块只在点击“按需加载报表模块”后才发起请求，首次切换语言不会加载它。",
+    "reports.metric": "文案条目 128 · 语言 3 · 清单版本 2026.12.05-v2"
+  }
+}

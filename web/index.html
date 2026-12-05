@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="common.appName">动态语言包加载器</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">LP</div>
+      <div class="brand-text">
+        <h1 data-i18n="common.appName">动态语言包加载器</h1>
+        <p class="tagline" data-i18n="common.tagline">按需加载 · 同一清单版本 · 原子切换 · 失败可重试</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="field">
+        <label for="langSelect" data-i18n="common.language">界面语言</label>
+        <select id="langSelect" aria-label="language"></select>
+      </div>
+      <div class="field">
+        <label for="versionSelect" data-i18n="common.manifestVersion">清单版本</label>
+        <select id="versionSelect">
+          <option value="2026.12.05-v2">2026.12.05-v2</option>
+          <option value="2026.12.05-v1">2026.12.05-v1</option>
+        </select>
+      </div>
+      <button id="reloadBtn" class="btn" type="button" data-i18n="common.reloadCurrent">重新加载当前语言</button>
+      <div class="commit-badge" id="commitBadge">
+        <span data-i18n="common.commitLabel">最近原子提交</span>
+        <code id="commitInfo">—</code>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card preview-card" aria-labelledby="previewTitle">
+      <h2 class="card-title" id="previewTitle" data-i18n="common.demoCardTitle">界面预览（原子渲染区）</h2>
+      <div class="demo-surface" id="demoSurface">
+        <h3 data-i18n="editor.heading">编辑动态语言包文案（v2）</h3>
+        <p class="muted" data-i18n="editor.note">v2：editor 模块文案已随清单 2026.12.05-v2 整体刷新。</p>
+        <p class="autosave" data-i18n="editor.autosave">自动保存已开启（v2 新文案）</p>
+        <div class="row wrap">
+          <button id="saveBtn" class="btn primary" type="button">
+            <span data-i18n="editor.save">保存文稿到云端</span>
+          </button>
+          <button id="loadReportsBtn" class="btn" type="button" data-i18n="common.loadReports">按需加载报表模块</button>
+        </div>
+
+        <div class="draft-block">
+          <label for="draft" data-i18n="common.draftLabel">页面草稿：切换语言、切换版本或重试都不会清空</label>
+          <textarea id="draft" rows="4" spellcheck="false"
+            data-i18n-ph="common.draftPlaceholder"
+            placeholder="在这里输入草稿，然后切换语言验证内容保留…"></textarea>
+          <div class="row between">
+            <span id="draftCount" class="muted"></span>
+            <button id="clearDraftBtn" class="btn ghost" type="button" data-i18n="common.draftClear">清空草稿</button>
+          </div>
+        </div>
+
+        <div id="reportsCard" class="reports-card hidden">
+          <h4 data-i18n="reports.heading">按需加载的报表模块</h4>
+          <p data-i18n="reports.body">该模块只在点击“按需加载报表模块”后才发起请求。</p>
+          <p class="metric" data-i18n="reports.metric">文案条目 128 · 语言 3 · 清单版本 2026.12.05-v2</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card modules-card" aria-labelledby="modulesTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="modulesTitle" data-i18n="common.tableTitle">模块加载状态</h2>
+        <button id="retryAllBtn" class="btn primary" type="button" data-i18n="common.retryAll">重试全部失败模块（仅请求失败模块）</button>
+      </div>
+      <div class="table-wrap">
+        <table class="module-table">
+          <thead>
+            <tr>
+              <th data-i18n="common.colModule">模块</th>
+              <th data-i18n="common.colResource">具体资源名</th>
+              <th data-i18n="common.colVersion">版本</th>
+              <th data-i18n="common.colStatus">状态</th>
+              <th data-i18n="common.colSource">来源</th>
+              <th data-i18n="common.colTries">尝试</th>
+              <th data-i18n="common.colAction">操作</th>
+            </tr>
+          </thead>
+          <tbody id="moduleTbody"></tbody>
+        </table>
+      </div>
+      <p class="hint" data-i18n="common.pendingHint">依赖未解决或缺少来源时，加载保持“待处理”，不会提交残缺快照。</p>
+      <div id="protectedBar" class="protected-bar hidden" role="status"></div>
+    </section>
+
+    <section class="card mock-card" aria-labelledby="mockTitle">
+      <h2 class="card-title" id="mockTitle" data-i18n="common.mockTitle">Go Mock 服务器控制台</h2>
+      <div class="row wrap">
+        <button id="faultEditorBtn" class="btn warn" type="button" data-i18n="common.injectEditorFault">注入故障：zh-CN/editor 失败 1 次</button>
+        <button id="faultPanelBtn" class="btn warn" type="button" data-i18n="common.injectPanelMissing">注入缺失：zh-CN/panel 持续 404</button>
+        <button id="mockResetBtn" class="btn" type="button" data-i18n="common.mockReset">重置 Mock（故障与请求日志）</button>
+        <button id="refreshServerLogBtn" class="btn" type="button" data-i18n="common.refreshServerLog">刷新服务端请求日志</button>
+      </div>
+      <h3 class="sub-title" data-i18n="common.serverLogTitle">服务端请求记录（版本响应头可重复核对）</h3>
+      <pre id="serverLog" class="log" aria-live="polite">点击“刷新服务端请求日志”查看 Go mock 记录…</pre>
+    </section>
+
+    <section class="card unmerged-card" aria-labelledby="unmergedTitle">
+      <h2 class="card-title" id="unmergedTitle" data-i18n="common.unmergedTitle">恢复回退时保护较新的未合并内容</h2>
+      <p class="hint" data-i18n="common.protectedNote">本地未合并译文带修订号；回退合并时修订号更新的条目优先保留。</p>
+      <div class="row wrap">
+        <button id="addUnmergedBtn" class="btn primary" type="button" data-i18n="common.addUnmerged">注入较新未合并译文（editor.save）</button>
+        <button id="discardUnmergedBtn" class="btn ghost" type="button" data-i18n="common.discardUnmerged">丢弃全部本地未合并内容</button>
+      </div>
+      <ul id="unmergedList" class="unmerged-list"></ul>
+    </section>
+
+    <section class="card events-card" aria-labelledby="eventsTitle">
+      <h2 class="card-title" id="eventsTitle" data-i18n="common.eventTitle">加载事件时间线</h2>
+      <ol id="eventLog" class="event-log" aria-live="polite"></ol>
+      <p id="noEvents" class="muted" data-i18n="common.noEvents">暂无事件</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Dynamic Language Pack Loader · Go mock server with version envelopes · vanilla ESM, no build step</span>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

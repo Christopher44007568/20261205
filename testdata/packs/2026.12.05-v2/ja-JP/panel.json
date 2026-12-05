@@ -1,0 +1,14 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v2/ja-JP/panel.json",
+  "lang": "ja-JP",
+  "module": "panel",
+  "manifestVersion": "2026.12.05-v2",
+  "revision": 2,
+  "generatedAt": "2026-12-05T02:00:00Z",
+  "strings": {
+    "panel.heading": "モジュール概要",
+    "panel.body": "以下の表にモジュールごとのリソース・版・状態・ソースを表示します。失敗モジュールは個別に再試行できます。",
+    "panel.refresh": "パネル更新"
+  }
+}

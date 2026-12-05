@@ -1,0 +1,14 @@
+{
+  "schema": "langpack-module/v1",
+  "resource": "langpack/2026.12.05-v2/en-US/reports.json",
+  "lang": "en-US",
+  "module": "reports",
+  "manifestVersion": "2026.12.05-v2",
+  "revision": 2,
+  "generatedAt": "2026-12-05T02:00:00Z",
+  "strings": {
+    "reports.heading": "On-demand reports module",
+    "reports.body": "This module is requested only after clicking “Load reports on demand”; language switches do not fetch it first.",
+    "reports.metric": "Entries 128 · Languages 3 · Manifest 2026.12.05-v2"
+  }
+}
