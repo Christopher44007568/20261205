@@ -1,0 +1,18 @@
+# Go build artifacts
+/cco-server
+/cco-server-*
+*.test
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/
+
+# Logs and local screenshots
+*.log
+/tmp-*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

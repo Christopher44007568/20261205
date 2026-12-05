@@ -1,0 +1,17 @@
+{
+  "name": "container-card-orchestrator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "多层父容器卡片编排器：按容器宽度在紧凑/标准/多列间切换，稳定卡片身份保持选择与键盘焦点，Go 提供页面结构对齐的模拟响应。",
+  "scripts": {
+    "serve": "go run ./cmd/server -addr 127.0.0.1:18041",
+    "build": "go build ./...",
+    "test:go": "go test ./...",
+    "test:kernel": "node --test test/layout-core.test.mjs",
+    "test:e2e": "node test/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

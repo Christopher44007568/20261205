@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多层容器卡片编排器</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Container Query Card Orchestrator</p>
+      <h1>多层父容器卡片编排器</h1>
+      <p class="lede">每个编排器只测量自己的容器宽度，在紧凑、标准、多列之间切换；迟到字体、图片、缩放与密度变化都按稳定卡片身份重测和恢复。</p>
+    </div>
+    <div class="header-badges" aria-label="实现约束">
+      <span class="badge">无全局断点</span>
+      <span class="badge">ResizeObserver</span>
+      <span class="badge">稳定 ID</span>
+      <span class="badge">Go 模拟响应</span>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="control-panel" aria-labelledby="controls-title">
+      <h2 id="controls-title">编排目标与实验控制</h2>
+      <div class="control-grid">
+        <fieldset class="control-group target-group">
+          <legend>编排目标</legend>
+          <div class="segmented" role="tablist" aria-label="卡片目标">
+            <button type="button" class="segmented__button" data-target="projects" role="tab" aria-selected="true">项目卡片</button>
+            <button type="button" class="segmented__button" data-target="materials" role="tab" aria-selected="false">素材卡片</button>
+            <button type="button" class="segmented__button" data-target="teams" role="tab" aria-selected="false">团队卡片</button>
+          </div>
+          <p id="target-description" class="control-hint">Go 处理器返回与页面槽位对齐的 12 条模拟记录。</p>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>用户密度</legend>
+          <div class="segmented" id="density-control" aria-label="卡片密度">
+            <button type="button" class="segmented__button" data-density="spacious" aria-pressed="false">宽松</button>
+            <button type="button" class="segmented__button is-active" data-density="comfortable" aria-pressed="true">舒适</button>
+            <button type="button" class="segmented__button" data-density="dense" aria-pressed="false">密集</button>
+          </div>
+          <p class="control-hint">密度只改变间距、字号和圆角，不改变业务选择。</p>
+        </fieldset>
+
+        <fieldset class="control-group width-group">
+          <legend>外层容器宽度 <output id="width-output" for="width-range">960px</output></legend>
+          <input id="width-range" type="range" min="360" max="1080" step="4" value="960" aria-describedby="width-hint">
+          <div class="range-labels"><span>360 紧凑</span><span>560 / 920 本地阈值</span><span>1080 多列</span></div>
+          <p id="width-hint" class="control-hint">拖动的是多层父容器；阈值由编排器读取内容宽度，不监听视口断点。</p>
+        </fieldset>
+
+        <fieldset class="control-group experiment-group">
+          <legend>迟到与竞态实验</legend>
+          <div class="button-row">
+            <button id="late-images" type="button" class="btn">注入 900ms 迟到图片</button>
+            <button id="late-font" type="button" class="btn">重新等待字体测量</button>
+            <button id="slow-responses" type="button" class="btn" aria-pressed="false">慢响应：关</button>
+            <button id="refresh-target" type="button" class="btn btn--primary">显式刷新当前目标</button>
+          </div>
+          <p id="experiment-status" class="control-hint" role="status">图片始终保留 16:9 槽位；快速切换目标时旧快照锁定，只有最新代际写入。</p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="lab-layout">
+      <article class="orchestration-lab panel">
+        <header class="lab-header">
+          <div>
+            <h2>多层容器实验台</h2>
+            <p>测量链：滚动视口 → 外层父容器 → 内层父容器 → 编排器网格。</p>
+          </div>
+          <div class="live-state" aria-live="polite">
+            <span id="layout-badge" class="state-pill" data-layout="measuring">测量中</span>
+            <span id="width-badge" class="state-pill state-pill--muted">0px</span>
+            <span id="column-badge" class="state-pill state-pill--muted">1 列</span>
+          </div>
+        </header>
+
+        <div id="card-scroll" class="card-scroller" data-card-scroller tabindex="0" aria-label="卡片滚动区域">
+          <div id="outer-container" class="outer-container" data-measure-layer data-layer-name="outer">
+            <div class="layer-tag">外层父容器 <strong id="outer-width">—</strong></div>
+            <div id="inner-container" class="inner-container" data-measure-layer data-layer-name="inner">
+              <div class="layer-tag">内层父容器 <strong id="inner-width">—</strong></div>
+
+              <section id="primary-orchestrator" class="orchestrator" data-orchestrator="primary" data-layout="measuring" data-density="comfortable">
+                <div class="orchestrator__meta">
+                  <div>
+                    <h3 id="target-title">项目卡片</h3>
+                    <p id="target-summary">正在请求 Go 模拟记录…</p>
+                  </div>
+                  <dl class="metric-strip">
+                    <div><dt>记录</dt><dd id="record-count">0</dd></div>
+                    <div><dt>测量次数</dt><dd id="measure-count">0</dd></div>
+                    <div><dt>当前选择</dt><dd id="selected-id">—</dd></div>
+                    <div><dt>键盘焦点</dt><dd id="focused-id">—</dd></div>
+                  </dl>
+                </div>
+
+                <div id="card-grid" class="card-grid" data-card-grid="primary" role="listbox" aria-label="容器查询卡片" aria-multiselectable="false"></div>
+                <p id="load-error" class="load-error" hidden></p>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <footer class="lab-footer">
+          <div id="event-log" class="event-log" aria-live="polite" aria-label="编排事件"></div>
+          <p class="keyboard-help">键盘：Tab 进入卡片后，<kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 移动，<kbd>Home</kbd><kbd>End</kbd> 首尾，<kbd>Enter</kbd>/<kbd>Space</kbd> 选择。</p>
+        </footer>
+      </article>
+
+      <aside class="side-column">
+        <section class="panel identity-panel" aria-labelledby="identity-title">
+          <h2 id="identity-title">身份与恢复</h2>
+          <dl class="identity-list">
+            <div><dt>稳定身份属性</dt><dd><code>data-card-id</code></dd></div>
+            <div><dt>业务选择</dt><dd id="identity-selected">未选择</dd></div>
+            <div><dt>活动焦点卡片</dt><dd id="identity-focus">无</dd></div>
+            <div><dt>最近滚动锚点</dt><dd id="anchor-id">—</dd></div>
+            <div><dt>布局代际</dt><dd id="layout-generation">0</dd></div>
+            <div><dt>最新请求</dt><dd id="request-id">—</dd></div>
+            <div><dt>响应快照</dt><dd id="record-lock">—</dd></div>
+          </dl>
+          <button id="restore-selected-focus" type="button" class="btn btn--wide">按稳定 ID 恢复焦点</button>
+        </section>
+
+        <section class="panel checks-panel" aria-labelledby="checks-title">
+          <h2 id="checks-title">需求落点</h2>
+          <ul class="check-list">
+            <li data-check="nested"><span class="check-dot"></span>多层父容器分别测量</li>
+            <li data-check="modes"><span class="check-dot"></span>紧凑 / 标准 / 多列按宽度切换</li>
+            <li data-check="no-global"><span class="check-dot"></span>无 <code>@media</code> 全局断点</li>
+            <li data-check="remeasure"><span class="check-dot"></span>尺寸、字体、图片后重测</li>
+            <li data-check="identity"><span class="check-dot"></span>选择与焦点映射同一 ID</li>
+            <li data-check="anchor"><span class="check-dot"></span>多列转紧凑恢复最近项</li>
+            <li data-check="race"><span class="check-dot"></span>快速切目标锁定旧记录</li>
+          </ul>
+        </section>
+
+        <section class="panel secondary-panel" aria-labelledby="secondary-title">
+          <h2 id="secondary-title">内层独立编排实例</h2>
+          <p class="control-hint">同一响应的子集在更窄侧栏中拥有独立宽度、布局和焦点映射。</p>
+          <div id="secondary-orchestrator" class="orchestrator orchestrator--secondary" data-orchestrator="secondary" data-layout="measuring" data-density="comfortable">
+            <div id="secondary-grid" class="card-grid card-grid--secondary" data-card-grid="secondary" role="listbox" aria-label="内层独立卡片"></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
