@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>术语冲突裁决台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>术语冲突裁决台</h1>
+      <p class="subtitle">多模块定义并列 · 候选译法带证据 · 裁决不静默下发 · 失败不伪装成功</p>
+    </div>
+    <div id="pipeline" class="pipeline" title="裁决流水线步骤"></div>
+  </header>
+
+  <main class="layout">
+    <section class="list-pane">
+      <div class="filters">
+        <input id="filter-keyword" type="search" placeholder="搜索源术语，如 order" />
+        <select id="filter-domain"><option value="">全部领域</option></select>
+        <select id="filter-language"><option value="">全部语言</option></select>
+        <select id="filter-status">
+          <option value="">全部状态</option>
+          <option value="pending">待裁决</option>
+          <option value="decided">已裁决</option>
+          <option value="review">待复核</option>
+          <option value="withdrawn">已撤回</option>
+          <option value="failed">流程失败</option>
+        </select>
+        <button id="btn-refresh" type="button">刷新</button>
+      </div>
+      <div id="conflict-list" class="conflict-list" aria-live="polite"></div>
+    </section>
+
+    <section id="detail-pane" class="detail-pane">
+      <div class="empty-hint">从左侧选择一个术语冲突查看并列定义、候选译法与裁决记录。</div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+  <script src="app.js"></script>
+</body>
+</html>
