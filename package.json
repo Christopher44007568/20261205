@@ -1,0 +1,13 @@
+{
+  "name": "language-negotiation-sim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "浏览器语言协商模拟器：Go HTTP 服务 + 原生前端 + JS 镜像测试",
+  "scripts": {
+    "test": "node --test",
+    "test:mirror": "node --test",
+    "test:go": "go test ./...",
+    "start": "go run ./cmd/server"
+  }
+}

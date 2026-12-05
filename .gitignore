@@ -1,0 +1,5 @@
+/negotiator
+/negotiator-*
+*.test
+node_modules/
+/.restore-worktrees/

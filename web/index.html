@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浏览器语言协商模拟器 · Language Negotiation Simulator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🌐</span>
+    <div>
+      <h1>浏览器语言协商模拟器</h1>
+      <p class="subtitle">Accept-Language 逐级回退 · 权重与重复规范化 · 手动覆盖撤销 · 版本并列核查（Go 本地 HTTP 服务）</p>
+    </div>
+  </div>
+  <div class="service-status" id="serviceStatus" title="Go 后端连接状态">
+    <span class="dot" id="serviceDot"></span><span id="serviceText">连接 Go 服务…</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="col controls" aria-label="输入控制">
+    <div class="card">
+      <div class="card-h"><h2>① 用户偏好列表</h2><span class="hint">标签;q=权重，逗号/换行分隔</span></div>
+      <textarea id="prefText" rows="5" spellcheck="false"
+        placeholder="zh-CN;q=0.9, zh-TW;q=0.8, en;q=0.7"></textarea>
+      <div class="row wrap gap">
+        <button class="btn ghost" data-scenario="region" type="button">场景：地区变体逐级回退</button>
+        <button class="btn ghost" data-scenario="normalize" type="button">场景：无效权重与重复</button>
+        <button class="btn ghost" data-scenario="default" type="button">默认示例</button>
+        <button class="btn ghost" id="clearPref" type="button">清空</button>
+      </div>
+      <p class="hint" id="prefHint"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>② 本地可用语言集合</h2><span class="hint">切换预设或勾选即重新计算</span></div>
+      <div class="preset-row" id="presetRow"></div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+      <div class="row gap">
+        <input id="customTag" class="input" placeholder="自定义可用标签，如 zh-Hant-TW" maxlength="64">
+        <button class="btn" id="addCustom" type="button">添加标签</button>
+      </div>
+      <div class="tag-chip-row" id="availableChips"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>③ 协商版本</h2><span class="hint">结果始终按版本区分</span></div>
+      <div class="version-list" id="versionList" role="radiogroup" aria-label="协商版本"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>④ 用户手动覆盖</h2><span class="hint">覆盖优先于浏览器偏好，可随时撤销</span></div>
+      <div class="row gap">
+        <select id="overrideSelect" class="input" aria-label="手动覆盖语言"></select>
+        <button class="btn primary" id="applyOverride" type="button">应用覆盖</button>
+        <button class="btn warn" id="revokeOverride" type="button">撤销覆盖</button>
+      </div>
+      <div id="overrideState" class="override-state"></div>
+    </div>
+
+    <div class="card fault-card">
+      <div class="card-h"><h2>⑤ Go 服务失败响应演练</h2></div>
+      <label class="switch-row"><input type="checkbox" id="faultEnabled">
+        <span>对下一次协商请求注入失败响应</span></label>
+      <select id="faultMode" class="input" aria-label="故障模式">
+        <option value="500">HTTP 500 内部错误</option>
+        <option value="503">HTTP 503 服务不可用</option>
+        <option value="504">HTTP 504 响应超时</option>
+      </select>
+      <div id="faultBanner" class="fault-banner hidden" role="alert"></div>
+      <div class="row gap">
+        <button class="btn" id="retryBtn" type="button">重试请求</button>
+        <button class="btn ghost" id="faultOffRetry" type="button">关闭故障并重试</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="col results" aria-label="协商结果">
+    <div class="card result-hero" id="resultHero" aria-live="polite">
+      <div class="hero-top">
+        <span class="badge version" id="resVersion">—</span>
+        <span class="badge source" id="resSource">—</span>
+        <span class="badge parity" id="mirrorParity" title="浏览器 JS 镜像独立计算与 Go 结果的比对"></span>
+      </div>
+      <div class="hero-selected" id="resSelected">等待协商…</div>
+      <div class="hero-name" id="resName"></div>
+      <div class="hero-meta" id="resMeta"></div>
+      <div id="resWarnings" class="warning-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>偏好规范化报告</h2><span class="hint" id="reportSummary"></span></div>
+      <div id="reportBody"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>逐级回退轨迹</h2><span class="hint">精确 → 地区/脚本 → 主语言 → 默认</span></div>
+      <div id="chainViz" class="chain-viz"></div>
+      <div class="table-wrap">
+        <table class="trace-table">
+          <thead><tr><th>#</th><th>偏好原文</th><th>q</th><th>候选标记</th><th>层级</th><th>判定与原因</th></tr></thead>
+          <tbody id="traceBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>后台刷新 · 冲突版本并列核查</h2>
+        <button class="btn primary" id="refreshBtn" type="button">后台刷新全部版本</button>
+      </div>
+      <div id="refreshProgress" class="refresh-progress hidden">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <ul class="step-list" id="stepList"></ul>
+      </div>
+      <div id="matrixBody"><p class="muted">点击「后台刷新全部版本」，Go 服务将并行/顺序跑过 v1、v2-region、v2-normalize、v2，完成后并列展示冲突版本与逐项轨迹。</p></div>
+    </div>
+
+    <div class="card console-card">
+      <div class="card-h"><h2>版本核查台 · 两处并行改动与旧版本恢复</h2>
+        <button class="btn ghost" id="gitReload" type="button">刷新 Git 状态</button>
+      </div>
+      <div id="gitBody"><div class="loading">读取 Git 场景…</div></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal hidden" id="diffModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-dialog wide">
+    <div class="modal-h"><h3 id="diffTitle">提交比对</h3><button class="icon-btn" id="diffClose" type="button" aria-label="关闭">✕</button></div>
+    <div class="modal-body" id="diffBody"></div>
+    <div class="modal-f" id="diffFooter"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <span><code>POST /api/negotiate</code> 版本 v1 / v2-region / v2-normalize / v2，支持 fault 失败注入</span>
+  <span><code>/api/git/overview</code> · <code>/api/git/compare</code> · <code>/api/git/restore</code> · <code>POST /api/refresh</code></span>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
