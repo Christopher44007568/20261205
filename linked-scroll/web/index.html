@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>分区联动滚动控制器</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">分区联动滚动控制器</div>
+
+    <label class="control">
+      左文档
+      <select id="left-doc"></select>
+    </label>
+    <label class="control">
+      右文档
+      <select id="right-doc"></select>
+    </label>
+
+    <label class="control">
+      同步策略
+      <select id="strategy">
+        <option value="chapter">按章节</option>
+        <option value="paragraph">按段落</option>
+        <option value="offset">偏移比例</option>
+      </select>
+    </label>
+
+    <button id="pause-btn" type="button" class="primary">暂停联动</button>
+
+    <form id="search-form" class="control search">
+      <select id="search-side" title="搜索侧">
+        <option value="left">左</option>
+        <option value="right">右</option>
+      </select>
+      <input id="search-query" type="search" placeholder="搜索当前侧文档…" required />
+      <button type="submit">搜索</button>
+    </form>
+
+    <span id="epoch-badge" class="badge">纪元 1</span>
+  </header>
+
+  <main class="split">
+    <section class="pane" id="left-pane">
+      <div class="pane-head">
+        <h2 id="left-title">左文档</h2>
+        <span class="pane-meta" id="left-meta"></span>
+      </div>
+      <div class="doc-scroll" id="left-scroll" data-side="left"></div>
+    </section>
+
+    <section class="pane" id="right-pane">
+      <div class="pane-head">
+        <h2 id="right-title">右文档</h2>
+        <span class="pane-meta" id="right-meta"></span>
+      </div>
+      <div class="doc-scroll" id="right-scroll" data-side="right"></div>
+    </section>
+  </main>
+
+  <aside class="inspector">
+    <div class="inspector-head">
+      <h3>轨迹与跳过原因</h3>
+      <button id="refresh-traces" type="button">刷新</button>
+    </div>
+    <div id="search-status" class="search-status">未发起搜索</div>
+    <ol id="trace-list" class="trace-list"></ol>
+  </aside>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
