@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10241d">
+  <title>语言代码迁移中心 · LinguaShift</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#migration-workbench">跳到迁移向导</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+          <rect x="3" y="3" width="22" height="22" rx="7" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M8 10.5h8M12 7.5v3M9.5 14.5c2.8 3.4 5.5 3.7 8.5 1.2M15 11.5c1.4 4.2 3.2 6.1 5.2 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="brand-copy">
+        <span class="brand-name">LinguaShift</span>
+        <span class="brand-caption">语言代码迁移中心</span>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="service-pill" id="service-status">
+        <span class="status-dot" id="service-dot" aria-hidden="true"></span>
+        <span id="service-text">本地 Go 服务连接中…</span>
+      </span>
+      <span class="revision-pill">revision <strong id="header-revision">0</strong></span>
+      <span class="phase-pill" id="phase-pill">旧代码运行中</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">LOCALIZATION GOVERNANCE · LEGACY MIGRATION</p>
+        <h1>把旧语言标识<br><em>安全地带到新代码。</em></h1>
+        <p class="hero-lede">旧 locale、地区别名、资源文件名与已保存偏好分别映射。先列出无法自动迁移的项目，再以单一事务写入新代码。</p>
+        <div class="hero-chips">
+          <span>4 类映射</span>
+          <span>取消零改动</span>
+          <span>失败整批回滚</span>
+          <span>旧入口守卫</span>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="迁移概览">
+        <div class="hero-stat">
+          <span class="hero-stat-label">记录总数</span>
+          <strong id="hero-total">—</strong>
+          <span class="hero-stat-foot">4 个独立类别</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">自动映射</span>
+          <strong id="hero-auto">—</strong>
+          <span class="hero-stat-foot">无需人工介入</span>
+        </div>
+        <div class="hero-stat warn">
+          <span class="hero-stat-label">需人工指定</span>
+          <strong id="hero-manual">—</strong>
+          <span class="hero-stat-foot" id="hero-manual-foot">执行前必须处理</span>
+        </div>
+        <div class="hero-stat phase">
+          <span class="hero-stat-label">当前阶段</span>
+          <strong id="hero-phase">扫描</strong>
+          <span class="hero-stat-foot">revision <span id="hero-revision">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace" id="migration-workbench">
+      <nav class="step-rail" aria-label="迁移步骤">
+        <button class="step is-active" type="button" data-step="1">
+          <span class="step-index">01</span>
+          <span class="step-copy"><strong>现状扫描</strong><small>读取四类旧值</small></span>
+          <span class="step-count" id="step-count-1">24</span>
+        </button>
+        <button class="step" type="button" data-step="2">
+          <span class="step-index">02</span>
+          <span class="step-copy"><strong>映射预检</strong><small>列出不可迁移项</small></span>
+          <span class="step-count warn" id="step-count-2">6</span>
+        </button>
+        <button class="step" type="button" data-step="3">
+          <span class="step-index">03</span>
+          <span class="step-copy"><strong>原子执行</strong><small>全部成功才提交</small></span>
+          <span class="step-count" id="step-count-3">0</span>
+        </button>
+        <button class="step" type="button" data-step="4">
+          <span class="step-index">04</span>
+          <span class="step-copy"><strong>完成确认</strong><small>锁定新代码</small></span>
+          <span class="step-count" id="step-count-4">—</span>
+        </button>
+        <div class="step-rail-foot">
+          <span class="lock-glyph" aria-hidden="true">⌘</span>
+          <p>响应按运行序号归档。迟到的迁移响应不会覆盖已确认结果。</p>
+        </div>
+      </nav>
+
+      <section class="wizard-card" aria-live="polite">
+        <header class="wizard-head">
+          <div>
+            <p class="wizard-kicker" id="wizard-kicker">STEP 01 · INVENTORY</p>
+            <h2 id="wizard-title">扫描遗留语言代码</h2>
+            <p class="wizard-subtitle" id="wizard-subtitle">先确认四类来源的规模与可映射程度，不改动任何数据。</p>
+          </div>
+          <span class="wizard-badge" id="wizard-badge">只读</span>
+        </header>
+        <div class="wizard-body" id="wizard-body"></div>
+        <footer class="wizard-foot" id="wizard-foot">
+          <span class="wizard-foot-note" id="wizard-foot-note">扫描不会写入资源或偏好。</span>
+        </footer>
+      </section>
+    </div>
+
+    <aside class="rail" aria-label="迁移辅助信息">
+      <section class="rail-card guard-card" id="guard-card">
+        <div class="rail-card-head">
+          <span class="rail-eyebrow">LEGACY ENTRY GUARD</span>
+          <span class="guard-state" id="guard-state"><span class="status-dot" id="guard-dot"></span>旧入口可读写</span>
+        </div>
+        <h3>旧语言设置入口</h3>
+        <p id="guard-text">新代码生效后，旧入口只返回迁移提示，不再读取或写入混合资源。</p>
+        <div class="guard-prompt" id="guard-detail">
+          <span class="prompt-label">当前</span>
+          <code>locale=iw · region=UK</code>
+        </div>
+        <button class="btn btn-light" type="button" id="guard-btn">打开旧入口</button>
+      </section>
+
+      <section class="rail-card history-card">
+        <div class="rail-card-head">
+          <span class="rail-eyebrow">RESPONSE HISTORY</span>
+          <span class="mini-badge" id="history-count">0</span>
+        </div>
+        <h3>运行与响应历史</h3>
+        <p class="rail-note">新操作开始时，上一响应自动归档；迟到响应只进入历史。</p>
+        <div class="history-list" id="history-list"></div>
+        <div class="history-empty" id="history-empty">还没有运行记录。开始预检后，每次响应都会留档。</div>
+      </section>
+
+      <section class="rail-card sample-card">
+        <div class="rail-card-head">
+          <span class="rail-eyebrow">GO SAMPLE API</span>
+          <span class="mini-badge signature" id="sample-signature">····</span>
+        </div>
+        <h3>可预测的样例值</h3>
+        <p class="rail-note">由 Go 迁移模块下发固定模拟值；同一输入可重复获取，结果签名一致。</p>
+        <div class="sample-grid">
+          <span>total</span><strong id="sample-total">—</strong>
+          <span>manual</span><strong id="sample-manual">—</strong>
+          <span>fail once</span><strong id="sample-failures">—</strong>
+          <span>attempt</span><strong id="sample-attempt">1</strong>
+        </div>
+        <p class="sample-path"><code>/api/v1/migration/sample?attempt=1</code></p>
+        <div class="sample-actions">
+          <button class="btn btn-ghost" type="button" id="sample-btn">重新获取</button>
+          <button class="btn btn-ghost" type="button" id="sample-echo-btn">演练迟到响应</button>
+        </div>
+        <p class="sample-note" id="sample-note">等待首次获取…</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="page-foot">
+    <span>LinguaShift · 遗留语言代码迁移模块 · v1.0.0</span>
+    <span>本地运行 · Go sample API · revision <span id="foot-revision">0</span></span>
+  </footer>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" id="modal-close" aria-label="关闭">×</button>
+      <p class="modal-kicker" id="modal-kicker">迁移提示</p>
+      <h3 id="modal-title">旧入口已锁定</h3>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" id="modal-primary">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
