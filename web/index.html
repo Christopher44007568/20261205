@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10231d" />
+    <title>Fieldnote · 发布工程手册</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="app">
+      <aside class="catalog-panel" id="catalog-panel" aria-label="页面目录">
+        <div class="rail-head">
+          <div class="rail-mark" aria-hidden="true">FN</div>
+          <div>
+            <p class="eyebrow">LOCAL FIELD GUIDE</p>
+            <p class="rail-title">发布工程</p>
+          </div>
+          <button class="icon-button rail-close" id="rail-close" type="button" aria-label="关闭目录">×</button>
+        </div>
+
+        <div class="catalog-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.4"/><path d="m13 13 4 4"/></svg>
+          <input id="catalog-search" type="search" placeholder="筛选章节  /  按 J 跳转" autocomplete="off" />
+          <kbd>⌘K</kbd>
+        </div>
+
+        <div class="rail-label">
+          <span>页面目录</span>
+          <span id="catalog-count">5 章</span>
+        </div>
+        <nav class="catalog-nav" id="catalog-nav" aria-label="章节导航"></nav>
+
+        <section class="simulator-card" aria-labelledby="simulator-title">
+          <div class="simulator-heading">
+            <div>
+              <p class="eyebrow">GO INTERFACE SIMULATOR</p>
+              <h2 id="simulator-title">协调器场景</h2>
+            </div>
+            <span class="api-light" id="api-light" title="接口状态"></span>
+          </div>
+          <div class="scene-switcher" role="group" aria-label="切换模拟器状态">
+            <button type="button" data-scene="normal" aria-pressed="true">正常</button>
+            <button type="button" data-scene="delayed" aria-pressed="false">延迟</button>
+            <button type="button" data-scene="fault" aria-pressed="false">故障</button>
+          </div>
+          <p class="simulator-status" id="simulator-status">本地协调即时确认 · 同一来源只提交一次。</p>
+          <button class="outline-button full-width" id="resolve-now" type="button">
+            <span>同步当前协调结果</span><span aria-hidden="true">↗</span>
+          </button>
+        </section>
+
+        <section class="telemetry-card" aria-label="滚动状态">
+          <div class="telemetry-top">
+            <span class="eyebrow">SCROLL STATE</span>
+            <span id="telemetry-percent">0%</span>
+          </div>
+          <div class="telemetry-track"><span id="telemetry-fill"></span></div>
+          <dl class="telemetry-grid">
+            <div><dt>当前章节</dt><dd id="telemetry-section">概览</dd></div>
+            <div><dt>粘性高度</dt><dd id="telemetry-height">—</dd></div>
+            <div><dt>边界状态</dt><dd id="telemetry-boundary">已展开</dd></div>
+          </dl>
+        </section>
+
+        <div class="rail-foot">
+          <span>所有目录与测试数据均在本地</span>
+          <span>R26.12</span>
+        </div>
+      </aside>
+
+      <button class="rail-scrim" id="rail-scrim" type="button" aria-label="关闭目录"></button>
+
+      <main class="workspace">
+        <div class="scroll-root" id="main-scroll" data-sticky-root="main-scroll" tabindex="-1">
+          <header
+            class="banner"
+            id="main-banner"
+            data-sticky-layer
+            data-layer-id="banner"
+            data-priority="100"
+            data-fallback="never"
+          >
+            <button class="catalog-toggle" id="catalog-toggle" type="button" aria-label="打开页面目录">
+              <span></span><span></span><span></span>
+            </button>
+            <div class="brand">
+              <span class="brand-symbol" aria-hidden="true"><i></i></span>
+              <span class="brand-copy">
+                <strong>Fieldnote</strong>
+                <small>RELEASE DESK</small>
+              </span>
+            </div>
+            <div class="banner-route">
+              <span>知识库</span><span aria-hidden="true">/</span><span>发布工程</span><span aria-hidden="true">/</span><span class="route-current" id="route-current">概览</span>
+            </div>
+            <div class="banner-actions">
+              <span class="environment-pill"><i></i> LOCAL · 26.12</span>
+              <button class="scene-trigger" id="scene-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+                <span>仿真</span><b id="scene-trigger-label">正常</b><span class="chevron" aria-hidden="true"></span>
+              </button>
+              <button class="avatar" type="button" aria-label="当前用户：林屿">YL</button>
+            </div>
+          </header>
+
+          <section
+            class="chapter-head"
+            id="chapter-head"
+            data-sticky-layer
+            data-layer-id="chapter-head"
+            data-priority="80"
+            data-fallback="replace"
+            aria-labelledby="chapter-title"
+          >
+            <div class="chapter-copy">
+              <p class="eyebrow"><span id="chapter-kicker">CONTEXT</span><span class="slash">/</span><span id="chapter-number">CH. 01</span></p>
+              <div class="chapter-title-row">
+                <h1 id="chapter-title">发布概览</h1>
+                <span class="chapter-condensed" id="chapter-condensed">01 · 发布概览</span>
+                <span class="live-dot">同步中</span>
+              </div>
+              <p class="chapter-summary" id="chapter-summary">本周发布窗口、风险水位和关键决策都集中在这里。</p>
+            </div>
+            <div class="chapter-progress" aria-label="章节进度">
+              <div class="progress-meta"><span id="progress-label">01 / 05</span><span>手册进度</span></div>
+              <div class="progress-track"><span id="progress-fill"></span></div>
+            </div>
+          </section>
+
+          <div
+            class="toolbar toolbar-primary"
+            id="primary-toolbar"
+            data-sticky-layer
+            data-layer-id="primary-toolbar"
+            data-priority="60"
+            data-fallback="compact"
+            role="toolbar"
+            aria-label="章节工具栏"
+          >
+            <nav class="primary-tabs" id="primary-tabs" aria-label="内容视图"></nav>
+            <div class="toolbar-meta"><span class="toolbar-separator"></span><span id="filter-state">显示全部 5 章</span></div>
+            <div class="toolbar-actions">
+              <div class="scale-control" role="group" aria-label="样式缩放">
+                <button type="button" id="scale-down" aria-label="缩小字号">A−</button>
+                <span id="scale-value">100%</span>
+                <button type="button" id="scale-up" aria-label="放大字号">A+</button>
+              </div>
+              <button class="toolbar-button density-button" id="density-toggle" type="button" aria-pressed="false">
+                <span class="button-icon" aria-hidden="true">≡</span><span class="button-label">紧凑</span>
+              </button>
+              <button class="toolbar-button" id="open-inspector" type="button" aria-haspopup="dialog">
+                <span class="button-icon" aria-hidden="true">◎</span><span class="button-label">协调视图</span>
+              </button>
+              <button class="toolbar-button overflow-button" id="toolbar-overflow" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="更多工具栏操作">
+                <span aria-hidden="true">•••</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="toolbar toolbar-secondary"
+            id="secondary-toolbar"
+            data-sticky-layer
+            data-layer-id="secondary-toolbar"
+            data-priority="40"
+            data-fallback="collapse"
+            role="toolbar"
+            aria-label="筛选工具栏"
+          >
+            <span class="filter-caption">筛选</span>
+            <div class="filter-chips" id="filter-chips"></div>
+            <div class="secondary-actions">
+              <span class="revision-mark">LOCAL DATA · <b>REV 7</b></span>
+              <button class="text-button" id="copy-link" type="button">复制章节链接 <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+
+          <div class="page-content" id="page-content">
+            <div class="hero-plate">
+              <p class="eyebrow">FIELD MANUAL · VOLUME 04</p>
+              <div class="hero-grid">
+                <h2>把发布变成一段<br /><em>可以解释的过程。</em></h2>
+                <div class="hero-aside">
+                  <p>所有内容保存在本地目录。滚动、缩放或切换仿真场景，都不会改写你的阅读位置。</p>
+                  <div class="hero-meta"><span>更新 <b id="updated-at">2026-12-04</b></span><span>负责人 <b id="doc-owner">Release Guild</b></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="catalog-content" class="catalog-content"></div>
+
+            <section class="nested-module" id="nested-demo" aria-labelledby="nested-heading">
+              <div class="module-heading">
+                <div>
+                  <p class="eyebrow">NESTED SCROLL / LIVE</p>
+                  <h2 id="nested-heading" tabindex="-1">独立滚动容器</h2>
+                </div>
+                <span class="module-badge">各自计算 · 各自展开</span>
+              </div>
+              <p class="module-lede">内层的横幅、章节标题与工具栏拥有自己的粘性预算。滚动到这里或滚动内层内容，上层导航不会替它做出判断。</p>
+              <div class="archive-window" id="nested-scroll" data-sticky-root="nested-archive" tabindex="0" aria-label="嵌套滚动归档示例">
+                <header class="inner-banner" data-sticky-layer data-layer-id="inner-banner" data-priority="100" data-fallback="never">
+                  <span class="inner-badge">AR</span>
+                  <strong>归档浏览器</strong>
+                  <span class="inner-banner-state" id="inner-state">内层顶部</span>
+                  <span class="inner-key">↕ 独立滚动</span>
+                </header>
+                <div class="inner-chapter" data-sticky-layer data-layer-id="inner-chapter" data-priority="80" data-fallback="replace">
+                  <span class="eyebrow">ARCHIVE / 2024—2026</span>
+                  <h3>已关闭的发布记录</h3>
+                  <span class="inner-chapter-compact">归档记录</span>
+                </div>
+                <div class="inner-toolbar" data-sticky-layer data-layer-id="inner-toolbar" data-priority="55" data-fallback="collapse">
+                  <div class="inner-tabs"><button type="button" class="active">全部 14</button><button type="button">需复盘 3</button><button type="button">已归档 11</button></div>
+                  <span class="inner-count">按日期倒序</span>
+                </div>
+                <div class="inner-foot">已载入 14 条本地记录</div>
+                <div class="archive-list" id="archive-list"></div>
+              </div>
+            </section>
+
+            <footer class="page-footer">
+              <span>Fieldnote · Release Engineering</span>
+              <span>本地构建 / 无外部依赖</span>
+            </footer>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <aside class="inspector" id="inspector" role="dialog" aria-modal="false" aria-labelledby="inspector-title">
+      <div class="inspector-head">
+        <div><p class="eyebrow">COLLISION COORDINATOR</p><h2 id="inspector-title">粘性堆栈检查器</h2></div>
+        <button class="icon-button" id="inspector-close" type="button" aria-label="关闭检查器">×</button>
+      </div>
+      <div class="inspector-source-tabs" role="group" aria-label="检查的滚动来源">
+        <button type="button" data-inspect-source="main-scroll" class="is-active" aria-pressed="true">主滚动</button>
+        <button type="button" data-inspect-source="nested-archive" aria-pressed="false">嵌套归档</button>
+      </div>
+      <div class="inspector-summary">
+        <span>当前来源</span><strong id="inspector-source">main-scroll</strong>
+        <span>预算 / 使用</span><strong id="inspector-budget">—</strong>
+        <span>边界覆盖</span><strong id="inspector-boundary">无</strong>
+      </div>
+      <div class="inspector-stack" id="inspector-stack"></div>
+      <div class="inspector-policy">
+        <p>折叠顺序严格按显式优先级。高优先级区域只能紧凑替换，不会被永久移除；窗口恢复后从原始配置重新计算。</p>
+      </div>
+    </aside>
+
+    <div class="overflow-menu" id="overflow-menu" role="menu" aria-label="折叠工具栏操作" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="coordinator.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

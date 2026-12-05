@@ -1,0 +1,187 @@
+{
+  "product": "Fieldnote",
+  "edition": "Release Engineering / 26.12",
+  "title": "发布工程手册",
+  "summary": "从候车室到生产环境，一份可追溯、可回退的发布操作手册。",
+  "updatedAt": "2026-12-04 18:40",
+  "owner": "Release Guild",
+  "sections": [
+    {
+      "id": "overview",
+      "number": "01",
+      "nav": "概览",
+      "kicker": "CONTEXT",
+      "title": "发布概览",
+      "summary": "本周发布窗口、风险水位和关键决策都集中在这里。",
+      "blocks": [
+        {
+          "type": "lede",
+          "text": "这不是一份追求“零风险”的手册。它帮助团队在风险出现时，仍能保持一致判断：谁来决定、向哪里回退、如何证明系统已经恢复。"
+        },
+        {
+          "type": "metrics",
+          "items": [
+            {"value": "03", "unit": "项", "label": "待发布变更", "tone": "ink"},
+            {"value": "92", "unit": "%", "label": "就绪检查完成", "tone": "lime"},
+            {"value": "18", "unit": "min", "label": "预计停机窗口", "tone": "coral"},
+            {"value": "2.4", "unit": "x", "label": "当前风险水位", "tone": "sand"}
+          ]
+        },
+        {
+          "type": "note",
+          "label": "本轮决策",
+          "title": "先放行 10%，守住 30 分钟观察窗",
+          "text": "支付链路延迟的 P95 已回到基线。若 10% 阶段出现连续两次错误率越线，值班负责人无需等待审批即可冻结放量。",
+          "tag": "DECISION 26-12-A"
+        },
+        {
+          "type": "linkgrid",
+          "items": [
+            {"index": "A", "title": "发布前检查", "text": "12 项强制项，含数据兼容与回退演练。", "jump": "readiness"},
+            {"index": "B", "title": "放量节奏", "text": "10 → 25 → 50 → 100 的分段门槛。", "jump": "rollout"},
+            {"index": "C", "title": "异常处置", "text": "首 5 分钟、15 分钟和 30 分钟动作。", "jump": "rollback"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "readiness",
+      "number": "02",
+      "nav": "就绪检查",
+      "kicker": "PRE-FLIGHT",
+      "title": "发布就绪检查",
+      "summary": "只记录可验证的事实；任何“应该没问题”都不算通过。",
+      "blocks": [
+        {
+          "type": "lede",
+          "text": "检查项按失败影响排序。标有“阻断”的项目未完成时，发布单不能进入等待队列；其余项目可由发布负责人带风险签署。"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            {"id": "compat", "label": "数据迁移双写已演练", "detail": "回放最近 7 天样本，校验差异低于 0.01%。", "owner": "数据平台", "blocking": true, "checked": true},
+            {"id": "rollback", "label": "回退脚本在预发环境通过", "detail": "回退后核心读链路恢复，缓存无雪崩。", "owner": "SRE", "blocking": true, "checked": true},
+            {"id": "flag", "label": "功能开关默认关闭", "detail": "按租户灰度，支持 30 秒内全局关闭。", "owner": "客户端", "blocking": true, "checked": false},
+            {"id": "oncall", "label": "值班链路和升级联系人确认", "detail": "主备值班均在群内完成签到。", "owner": "值班经理", "blocking": false, "checked": true}
+          ]
+        },
+        {
+          "type": "note",
+          "label": "阻断说明",
+          "title": "功能开关尚未完成默认值切换",
+          "text": "当前配置仍有 2 个灰度单元默认开启。完成切换后，点击上方检查项，目录中的完成度会即时更新。",
+          "tag": "BLOCKING"
+        }
+      ]
+    },
+    {
+      "id": "rollout",
+      "number": "03",
+      "nav": "放量节奏",
+      "kicker": "ROLLOUT",
+      "title": "灰度放量节奏",
+      "summary": "每一档放量都有明确的停留时间、观察指标和停止条件。",
+      "blocks": [
+        {
+          "type": "lede",
+          "text": "放量不是定时任务。只有观察窗完整、指标未越线且值班负责人确认后，才进入下一档。下面的时间轴展示标准路径，不替代现场判断。"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {"step": "01", "percent": "10%", "window": "30 min", "gate": "错误率 < 0.8% · P95 < 420 ms", "state": "active"},
+            {"step": "02", "percent": "25%", "window": "30 min", "gate": "支付成功率不低于基线 0.3pp", "state": "next"},
+            {"step": "03", "percent": "50%", "window": "45 min", "gate": "队列积压 < 200 · 无人工告警", "state": "next"},
+            {"step": "04", "percent": "100%", "window": "2 h", "gate": "核心链路全天候观察", "state": "final"}
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "放量闸门指标",
+          "columns": ["指标", "基线", "冻结阈值", "当前"],
+          "rows": [
+            ["HTTP 5xx", "0.12%", "> 0.8%", "0.19%"],
+            ["支付 P95", "312 ms", "> 420 ms", "356 ms"],
+            ["队列积压", "84", "> 200", "112"],
+            ["客户端崩溃率", "0.07%", "> 0.20%", "0.08%"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rollback",
+      "number": "04",
+      "nav": "异常处置",
+      "kicker": "CONTAINMENT",
+      "title": "回滚与值班",
+      "summary": "先冻结影响面，再回退；先恢复服务，再定位原因。",
+      "blocks": [
+        {
+          "type": "lede",
+          "text": "回滚是一种受控操作，不是失败惩罚。任何具备发布权限的值班成员都可以在指标越线后发起冻结，随后由发布负责人确认回退路径。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {"time": "T+0", "title": "冻结放量", "text": "关闭入口流量，暂停所有调度，保留现场日志与指标。"},
+            {"time": "T+2", "title": "判定影响面", "text": "确认是版本、依赖还是数据问题；同步客户成功与值班群。"},
+            {"time": "T+5", "title": "执行回退", "text": "优先关闭功能开关；必要时回滚版本，禁止同时执行两项高风险操作。"},
+            {"time": "T+30", "title": "恢复验证", "text": "核对黄金信号、抽样业务单据，并补齐时间线记录。"}
+          ]
+        },
+        {
+          "type": "note",
+          "label": "升级条件",
+          "title": "出现任一以下情况，立即升级到事故指挥官",
+          "text": "连续 5 分钟核心成功率低于 95%；数据差异影响对账；回退超过 15 分钟仍未恢复；或需要跨三个以上团队协同。",
+          "tag": "ESCALATE"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "number": "05",
+      "nav": "口径说明",
+      "kicker": "REFERENCE",
+      "title": "字段与口径",
+      "summary": "统一指标、时间窗和状态词，减少跨团队沟通损耗。",
+      "blocks": [
+        {
+          "type": "lede",
+          "text": "以下口径适用于本手册中的所有看板与复盘记录。若业务线有更严格的内部标准，以更严格者为准，并在发布单中注明差异。"
+        },
+        {
+          "type": "table",
+          "caption": "状态词汇表",
+          "columns": ["状态", "含义", "允许操作"],
+          "rows": [
+            ["DRAFT", "方案草拟，未提交检查", "编辑、删除"],
+            ["READY", "阻断项全部完成", "进入等待队列"],
+            ["HOLD", "存在未关闭风险", "补证、撤回"],
+            ["LIVE", "正在放量或观察", "暂停、回退、继续"],
+            ["CLOSED", "发布结束并归档", "只读"]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "统计窗口",
+          "title": "所有比值均使用最近一个完整小时",
+          "text": "遇到流量突增或采样缺口时，使用同星期、同时段的历史基线。禁止用局部分钟数据替代完整窗口。",
+          "tag": "MEASUREMENT"
+        }
+      ]
+    }
+  ],
+  "toolbar": {
+    "tabs": [
+      {"id": "all", "label": "全部内容"},
+      {"id": "playbook", "label": "操作手册"},
+      {"id": "reference", "label": "参考口径"}
+    ],
+    "filters": [
+      {"id": "blocking", "label": "阻断项"},
+      {"id": "decisions", "label": "决策记录"},
+      {"id": "templates", "label": "模板"}
+    ]
+  }
+}
