@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICU 复数边界测试矩阵</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>ICU 复数边界测试矩阵</h1>
+    <div class="controls">
+      <label>语言
+        <select id="language-select" aria-label="选择语言"></select>
+      </label>
+      <label>版本
+        <select id="version-select" aria-label="选择矩阵版本"></select>
+      </label>
+      <button id="refresh-btn" type="button">后台刷新</button>
+      <span id="sync-status" class="status" role="status" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <nav class="view-tabs" role="tablist" aria-label="复数边界测试视图">
+    <button class="tab active" id="tab-matrix" role="tab" aria-selected="true"
+            data-view="matrix" type="button">边界矩阵</button>
+    <button class="tab" id="tab-diagnostics" role="tab" aria-selected="false"
+            data-view="diagnostics" type="button">
+      诊断清单 <span id="diag-count-badge" class="badge">0</span>
+    </button>
+  </nav>
+
+  <main>
+    <section id="view-matrix" class="view" role="tabpanel">
+      <div class="summary-cards" id="summary-cards"></div>
+      <div class="table-wrap">
+        <table id="matrix-table">
+          <thead>
+            <tr>
+              <th>分组</th>
+              <th>输入</th>
+              <th>操作数</th>
+              <th>命中类别</th>
+              <th>命中分支与优先级</th>
+              <th>标记</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-diagnostics" class="view hidden" role="tabpanel">
+      <div class="diag-columns">
+        <article class="diag-panel" id="panel-missing">
+          <header>
+            <h2>缺失复数类别</h2>
+            <span class="panel-hint">与规则重复分开诊断，互不合并</span>
+          </header>
+          <ul class="diag-list" id="missing-list"></ul>
+        </article>
+        <article class="diag-panel" id="panel-duplicate">
+          <header>
+            <h2>规则重复 / 多数命中</h2>
+            <span class="panel-hint">标注 CLDR 首匹配优先级</span>
+          </header>
+          <ul class="diag-list" id="duplicate-list"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="row-detail">
+    <article>
+      <button id="detail-close" class="dialog-close" type="button" aria-label="关闭">×</button>
+      <h2>命中依据追溯</h2>
+      <div id="detail-body"></div>
+    </article>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
