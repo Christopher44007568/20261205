@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>多语言下载文件名生成器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>多语言下载文件名生成器</h1>
+      <p class="subtitle">
+        按语言、文档类型与版本生成跨系统合法文件名；清理非法字符与方向控制符，稳定序号区分同日多次下载。
+      </p>
+    </header>
+
+    <main>
+      <section class="card" id="scenario-card">
+        <h2>1. 切换场景</h2>
+        <div class="row">
+          <label for="scenario-select">演示场景</label>
+          <select id="scenario-select"></select>
+        </div>
+        <p id="scenario-desc" class="muted"></p>
+        <div id="sync-stats" class="stats"></div>
+      </section>
+
+      <section class="card">
+        <h2>2. 选择文档并生成名称</h2>
+        <div class="filters">
+          <label>状态筛选
+            <select id="filter-status">
+              <option value="">全部</option>
+              <option value="published">已发布</option>
+              <option value="pending_draft">待审草稿</option>
+              <option value="archived">已归档</option>
+            </select>
+          </label>
+          <label>同步筛选
+            <select id="filter-synced">
+              <option value="">全部</option>
+              <option value="true">仅已同步</option>
+              <option value="false">仅未同步</option>
+            </select>
+          </label>
+          <span class="muted" id="filter-hint">筛选仅调整展示范围，不会修改文档状态。</span>
+        </div>
+        <table id="documents-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>标题</th><th>语言</th><th>类型</th>
+              <th>版本</th><th>状态</th><th>已同步</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="card" id="generator-card">
+        <h2>3. 生成与下载</h2>
+        <div class="grid">
+          <label>语言（仅影响新名称）
+            <select id="input-language"></select>
+          </label>
+          <label>文档类型（仅影响新名称）
+            <select id="input-doctype"></select>
+          </label>
+          <label>目标系统规则
+            <select id="input-platform">
+              <option value="portable">通用（所有系统合法）</option>
+              <option value="windows">Windows</option>
+              <option value="macos">macOS</option>
+              <option value="linux">Linux</option>
+            </select>
+          </label>
+          <label>下载日期
+            <input id="input-date" type="text" placeholder="YYYYMMDD" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="btn-preview" type="button">预览文件名</button>
+          <button id="btn-download" type="button" class="primary">确认下载（写入不可变记录）</button>
+        </div>
+
+        <div id="preview-box" class="result hidden">
+          <h3>生成结果</h3>
+          <p><strong>计划文件名：</strong><code id="preview-name"></code></p>
+          <p><strong>本次序号：</strong><span id="preview-seq"></span>
+             <span class="muted">（同一文档+版本+日期的稳定序号）</span></p>
+          <p id="preview-warnings"></p>
+          <div id="conflict-box" class="conflict hidden">
+            <h4>名称冲突，无法静默覆盖</h4>
+            <p class="muted">该文件名已被记录 <code id="conflict-record"></code> 使用，请选择替代候选：</p>
+            <ul id="conflict-candidates"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. 下载记录（不可变）</h2>
+        <p class="muted">
+          修改语言或文档类型只会更新下一次生成的名称，不会改写这里的任何历史记录。
+        </p>
+        <table id="records-table">
+          <thead>
+            <tr><th>记录 ID</th><th>文档</th><th>语言</th><th>类型</th><th>版本</th>
+            <th>日期</th><th>序号</th><th>系统</th><th>文件名</th><th>清理动作</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
