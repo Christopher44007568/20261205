@@ -1,0 +1,4 @@
+.smoke/
+*.log
+/nrpa-server
+node_modules/

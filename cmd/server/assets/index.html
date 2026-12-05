@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>嵌套返回路径可视化 · 嵌套返回路径动画器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b6cf6'/%3E%3Cpath d='M20 9l-7 7 7 7' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-dock="open">
+  <div id="app-shell" class="app-shell">
+    <header class="app-header">
+      <div class="app-title">
+        <span class="app-logo" aria-hidden="true">↳</span>
+        <div>
+          <h1>嵌套弹窗返回路径可视化</h1>
+          <p>打开 · 切页 · 关闭 · 取消 —— 标出实际焦点来源与返回目标</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span id="content-version-pill" class="pill pill-neutral" data-content-version>内容版本 v0</span>
+        <span id="focus-readout" class="pill pill-focus" title="document.activeElement 的实时描述">
+          当前焦点：<b id="focus-readout-label">页面主体</b>
+        </span>
+      </div>
+    </header>
+
+    <main class="app-main" id="region-app-root" data-focus-key="region-app-root">
+      <section class="panel" id="projects-section" data-focus-key="region-projects" aria-labelledby="projects-heading">
+        <div class="panel-head">
+          <h2 id="projects-heading">项目工作台</h2>
+          <p>每张项目卡片的按钮都是一个真实的焦点来源；点击后打开第一层弹窗。</p>
+        </div>
+        <ul class="project-list" id="project-list" data-focus-key="region-project-list" aria-label="项目列表">
+          <li class="project-card" data-focus-key="card-alpha" data-project="alpha">
+            <div class="card-body">
+              <h3>极光看板</h3>
+              <p>12 名成员 · 4 个进行中的迭代</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="trigger-open-project-alpha"
+              data-focus-key="trigger-open-project-alpha" data-action="open-layer" data-layer="project"
+              aria-haspopup="dialog">打开「极光看板」返回路径</button>
+          </li>
+          <li class="project-card" data-focus-key="card-beta" data-project="beta">
+            <div class="card-body">
+              <h3>北极星报表</h3>
+              <p>6 名成员 · 2 个进行中的迭代</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="trigger-open-project-beta"
+              data-focus-key="trigger-open-project-beta" data-action="open-layer" data-layer="project"
+              data-project-id="beta" aria-haspopup="dialog">打开「北极星报表」返回路径</button>
+          </li>
+          <li class="project-card" data-focus-key="card-gamma" data-project="gamma">
+            <div class="card-body">
+              <h3>银河监控</h3>
+              <p>21 名成员 · 7 个进行中的迭代</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="trigger-open-project-gamma"
+              data-focus-key="trigger-open-project-gamma" data-action="open-layer" data-layer="project"
+              data-project-id="gamma" aria-haspopup="dialog">打开「银河监控」返回路径</button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel" id="notes-section" data-focus-key="region-notes" aria-labelledby="notes-heading">
+        <div class="panel-head">
+          <h2 id="notes-heading">工作台工具</h2>
+          <p>这些控件用于制造不同的实际焦点来源（输入框、按钮）。</p>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="project-search" class="input" data-focus-key="project-search"
+                 placeholder="搜索项目（此处聚焦后再打开弹窗，来源会记录为输入框）" aria-label="搜索项目" />
+          <button type="button" class="btn btn-ghost" id="btn-notify" data-focus-key="btn-notify">显示一条通知</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-root">
+    <div class="modal-overlay" id="modal-project" data-layer-id="project" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" tabindex="-1">
+        <header class="modal-head">
+          <h2 id="modal-project-title">项目详情 · 极光看板</h2>
+          <button type="button" class="icon-btn" id="btn-project-close" data-focus-key="close-project"
+                  data-action="close-layer" data-layer="project" aria-label="关闭项目详情">×</button>
+        </header>
+        <div class="tablist" role="tablist" aria-label="项目详情页面切换">
+          <button type="button" role="tab" id="tab-project-overview" data-focus-key="tab-project-overview"
+                  data-action="switch-page" data-layer="project" data-page="overview" aria-selected="true">概览</button>
+          <button type="button" role="tab" id="tab-project-members" data-focus-key="tab-project-members"
+                  data-action="switch-page" data-layer="project" data-page="members" aria-selected="false">成员</button>
+          <button type="button" role="tab" id="tab-project-settings" data-focus-key="tab-project-settings"
+                  data-action="switch-page" data-layer="project" data-page="settings" aria-selected="false">设置</button>
+        </div>
+        <div class="modal-body">
+          <section role="tabpanel" id="page-project-overview" data-page-panel="overview" aria-labelledby="tab-project-overview">
+            <p class="muted">这是第一层弹窗的「概览」页。切页会记录被点击标签的真实焦点来源与页面锚点。</p>
+            <div class="stat-row">
+              <div class="stat"><b>12</b><span>成员</span></div>
+              <div class="stat"><b>4</b><span>迭代</span></div>
+              <div class="stat"><b>98%</b><span>完成率</span></div>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-open-report" data-focus-key="open-report"
+                    data-action="open-layer" data-layer="report" aria-haspopup="dialog">打开「审计报告」弹窗（第二层分支）</button>
+          </section>
+          <section role="tabpanel" id="page-project-members" data-page-panel="members" aria-labelledby="tab-project-members" hidden>
+            <div class="inline-toolbar">
+              <span class="muted">成员列表内容可被“内容变化”替换，用于制造失效返回点。</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-members"
+                      data-focus-key="refresh-members" data-action="mutate-members">刷新成员列表</button>
+            </div>
+            <ul class="member-list" id="member-list" data-focus-key="region-member-list" aria-label="成员列表">
+              <li class="member-row" data-focus-key="member-row-m-7" data-member="m-7">
+                <span class="avatar" aria-hidden="true">林</span>
+                <div class="member-info"><b>林晚</b><span>前端负责人 · m-7</span></div>
+                <button type="button" class="btn btn-secondary btn-sm" id="edit-member-m-7"
+                        data-focus-key="edit-member-m-7" data-member="m-7"
+                        data-action="open-layer" data-layer="member-edit" aria-haspopup="dialog">编辑成员</button>
+              </li>
+              <li class="member-row" data-focus-key="member-row-m-12" data-member="m-12">
+                <span class="avatar" aria-hidden="true">陈</span>
+                <div class="member-info"><b>陈默</b><span>后端工程师 · m-12</span></div>
+                <button type="button" class="btn btn-secondary btn-sm" id="edit-member-m-12"
+                        data-focus-key="edit-member-m-12" data-member="m-12"
+                        data-action="open-layer" data-layer="member-edit" data-member-id="m-12" aria-haspopup="dialog">编辑成员</button>
+              </li>
+              <li class="member-row" data-focus-key="member-row-m-23" data-member="m-23">
+                <span class="avatar" aria-hidden="true">周</span>
+                <div class="member-info"><b>周舟</b><span>测试工程师 · m-23</span></div>
+                <button type="button" class="btn btn-secondary btn-sm" id="edit-member-m-23"
+                        data-focus-key="edit-member-m-23" data-member="m-23"
+                        data-action="open-layer" data-layer="member-edit" data-member-id="m-23" aria-haspopup="dialog">编辑成员</button>
+              </li>
+            </ul>
+          </section>
+          <section role="tabpanel" id="page-project-settings" data-page-panel="settings" aria-labelledby="tab-project-settings" hidden>
+            <label class="field"><span>项目名称</span><input type="text" class="input" data-focus-key="project-name-input" value="极光看板" /></label>
+            <label class="field checkbox"><input type="checkbox" data-focus-key="project-archived" /> <span>归档项目</span></label>
+            <p class="muted">在设置页按 Esc 或点取消，同样会记录实际焦点来源并返回项目触发控件。</p>
+          </section>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="btn-project-cancel" data-focus-key="cancel-project"
+                  data-action="cancel-layer" data-layer="project">取消</button>
+          <button type="button" class="btn btn-primary" id="btn-project-done" data-focus-key="done-project"
+                  data-action="close-layer" data-layer="project">完成</button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-member-edit" data-layer-id="member-edit" hidden>
+      <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="modal-member-title" tabindex="-1">
+        <header class="modal-head">
+          <h2 id="modal-member-title">编辑成员 · 林晚</h2>
+          <button type="button" class="icon-btn" id="btn-member-close" data-focus-key="close-member-edit"
+                  data-action="close-layer" data-layer="member-edit" aria-label="关闭成员编辑">×</button>
+        </header>
+        <div class="modal-body">
+          <label class="field"><span>成员姓名</span>
+            <input type="text" class="input" id="member-name-input" data-focus-key="member-name-input" value="林晚" />
+          </label>
+          <label class="field"><span>角色</span>
+            <select class="input" data-focus-key="member-role-select">
+              <option>前端负责人</option><option>后端工程师</option><option>测试工程师</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-danger" id="btn-remove-member" data-focus-key="remove-member"
+                  data-action="open-layer" data-layer="confirm-remove" aria-haspopup="dialog">移除该成员…</button>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="btn-member-cancel" data-focus-key="cancel-member-edit"
+                  data-action="cancel-layer" data-layer="member-edit">取消</button>
+          <button type="button" class="btn btn-primary" id="btn-member-save" data-focus-key="save-member-edit"
+                  data-action="close-layer" data-layer="member-edit">保存</button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-confirm-remove" data-layer-id="confirm-remove" hidden>
+      <div class="modal-dialog modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="modal-confirm-title" tabindex="-1">
+        <header class="modal-head"><h2 id="modal-confirm-title">确认移除成员</h2></header>
+        <div class="modal-body">
+          <p>将把 <b id="confirm-member-name">林晚（m-7）</b> 从「极光看板」移除。该操作在本演示中仅记录路径，不真正删除数据。</p>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="btn-confirm-cancel" data-focus-key="cancel-confirm-remove"
+                  data-action="cancel-layer" data-layer="confirm-remove">取消</button>
+          <button type="button" class="btn btn-danger" id="btn-confirm-ok" data-focus-key="confirm-remove-ok"
+                  data-action="close-layer" data-layer="confirm-remove">确认移除</button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-report" data-layer-id="report" hidden>
+      <div class="modal-dialog modal-md" role="dialog" aria-modal="true" aria-labelledby="modal-report-title" tabindex="-1">
+        <header class="modal-head">
+          <h2 id="modal-report-title">审计报告 · 最近 30 天</h2>
+          <button type="button" class="icon-btn" id="btn-report-close" data-focus-key="close-report"
+                  data-action="close-layer" data-layer="report" aria-label="关闭审计报告">×</button>
+        </header>
+        <div class="modal-body">
+          <table class="report-table">
+            <thead><tr><th>时间</th><th>事件</th><th>操作者</th></tr></thead>
+            <tbody>
+              <tr><td>12-05 09:12</td><td>打开项目详情</td><td>林晚</td></tr>
+              <tr><td>12-05 09:20</td><td>切换到成员页</td><td>林晚</td></tr>
+              <tr><td>12-05 09:31</td><td>编辑成员 m-7</td><td>林晚</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="btn-report-cancel" data-focus-key="cancel-report"
+                  data-action="cancel-layer" data-layer="report">取消</button>
+          <button type="button" class="btn btn-primary" id="btn-report-done" data-focus-key="done-report"
+                  data-action="close-layer" data-layer="report">关闭报告</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <aside class="path-dock" id="path-dock" aria-label="返回路径可视化面板">
+    <div class="dock-head">
+      <div class="dock-title">
+        <h2>返回路径可视化</h2>
+        <span class="version-badge" id="nrpa-version-badge" data-version-badge title="Go 嵌套返回路径动画器响应版本">NRPA …</span>
+      </div>
+      <div class="dock-head-actions">
+        <span class="server-dot" id="server-status" data-state="checking" title="Go mock API 连接状态"><span class="dot"></span><b id="server-status-text">检测中</b></span>
+        <button type="button" class="icon-btn dock-toggle" id="btn-dock-toggle" aria-expanded="true" aria-controls="dock-body" aria-label="折叠或展开路径面板">−</button>
+      </div>
+    </div>
+    <div class="dock-body" id="dock-body">
+      <section class="dock-section" aria-labelledby="graph-heading">
+        <h3 id="graph-heading">当前嵌套路径</h3>
+        <div id="path-graph" class="path-graph" data-path-graph></div>
+      </section>
+
+      <section class="dock-section" aria-labelledby="history-heading">
+        <div class="section-head">
+          <h3 id="history-heading">路径历史（方向键浏览）</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-history-browse"
+                  aria-pressed="false" data-browse-toggle>方向键浏览：关</button>
+        </div>
+        <p class="hint" id="history-hint">点击历史项或聚焦列表后用 ← → 查看；浏览时不会移动页面焦点。</p>
+        <div id="history-list" class="history-list" role="listbox" tabindex="0"
+             aria-label="返回路径历史记录，使用左右方向键浏览" data-history-list></div>
+        <div id="history-detail" class="history-detail" data-history-detail aria-live="polite">
+          <p class="muted">尚无记录。打开任意弹窗后，这里会显示每次事件的实际焦点来源与返回目标。</p>
+        </div>
+      </section>
+
+      <section class="dock-section" aria-labelledby="ledger-heading">
+        <div class="section-head">
+          <h3 id="ledger-heading">动画分支台账</h3>
+          <span class="ledger-batch" id="ledger-batch-id" data-ledger-batch>无批次</span>
+        </div>
+        <div class="ledger-cols">
+          <div class="ledger-col ledger-ok">
+            <h4>成功项 <span id="count-ok" class="count">0</span></h4>
+            <ul id="ledger-succeeded" data-ledger-succeeded></ul>
+          </div>
+          <div class="ledger-col ledger-fail">
+            <h4>失败项 <span id="count-fail" class="count">0</span></h4>
+            <ul id="ledger-failed" data-ledger-failed></ul>
+          </div>
+          <div class="ledger-col ledger-pending">
+            <h4>进行中/待处理 <span id="count-pending" class="count">0</span></h4>
+            <ul id="ledger-pending" data-ledger-pending></ul>
+          </div>
+        </div>
+        <div class="ledger-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-retry-failed" disabled>重试失败分支（仅补做失败项）</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-demo">演示：迟到结果 + 失败分支</button>
+        </div>
+        <label class="check-line"><input type="checkbox" id="chk-fault-inject" /> 故障注入：下一事件的“返回连线”分支失败</label>
+      </section>
+
+      <section class="dock-section" aria-labelledby="reconcile-heading">
+        <div class="section-head">
+          <h3 id="reconcile-heading">前后端版本对账</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reconcile">立即对账</button>
+        </div>
+        <div id="reconcile-status" class="reconcile-status" data-reconcile-status>尚未对账</div>
+        <div id="reconcile-detail" class="reconcile-detail" data-reconcile-detail></div>
+      </section>
+
+      <section class="dock-section" aria-labelledby="demo-heading">
+        <h3 id="demo-heading">内容变化与重置</h3>
+        <div class="demo-grid">
+          <button type="button" class="btn btn-warn btn-sm" id="btn-mutate-root">内容变化：移除 Alpha 触发卡片</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-restore-root">恢复工作台内容</button>
+          <button type="button" class="btn btn-warn btn-sm" id="btn-mutate-member">内容变化：移除成员 m-7 行</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-close-all">关闭全部弹层并恢复最初控件</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">重置演示状态</button>
+        </div>
+        <p class="hint">快捷键：<kbd>Esc</kbd> 取消顶层弹层；历史列表聚焦或开启浏览后 <kbd>←</kbd> <kbd>→</kbd> 浏览历史。</p>
+      </section>
+    </div>
+  </aside>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false" data-toast-region></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "nested-return-path-animator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nested modal return-path visualization with focus-source tracking, arrow-key history, invalid-target ancestor fallback and a versioned Go mock animator API",
+  "scripts": {
+    "test": "node --test testdata/focus.node.test.js testdata/path-model.node.test.js testdata/animator.node.test.js",
+    "serve": "go run ./cmd/server",
+    "build": "go build ./...",
+    "go-test": "go test ./...",
+    "smoke": "bash scripts/smoke.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
