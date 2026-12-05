@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "locales": [
+    "en",
+    "zh",
+    "pl"
+  ],
+  "messages": [
+    {
+      "locale": "en",
+      "messageId": "save.succeeded",
+      "args": null,
+      "text": "Saved successfully."
+    },
+    {
+      "locale": "en",
+      "messageId": "save.failed",
+      "args": {
+        "detail": "network timeout"
+      },
+      "text": "Save failed: network timeout."
+    },
+    {
+      "locale": "en",
+      "messageId": "error.generic",
+      "args": {
+        "detail": "disk full"
+      },
+      "text": "An error occurred: disk full."
+    },
+    {
+      "locale": "en",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "1"
+      },
+      "text": "Filter applied: 1 matching record."
+    },
+    {
+      "locale": "en",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "2"
+      },
+      "text": "Filter applied: 2 matching records."
+    },
+    {
+      "locale": "en",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "5"
+      },
+      "text": "Filter applied: 5 matching records."
+    },
+    {
+      "locale": "en",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "12"
+      },
+      "text": "Filter applied: 12 matching records."
+    },
+    {
+      "locale": "en",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "22"
+      },
+      "text": "Filter applied: 22 matching records."
+    },
+    {
+      "locale": "zh",
+      "messageId": "save.succeeded",
+      "args": null,
+      "text": "保存成功。"
+    },
+    {
+      "locale": "zh",
+      "messageId": "save.failed",
+      "args": {
+        "detail": "network timeout"
+      },
+      "text": "保存失败：network timeout。"
+    },
+    {
+      "locale": "zh",
+      "messageId": "error.generic",
+      "args": {
+        "detail": "disk full"
+      },
+      "text": "发生错误：disk full。"
+    },
+    {
+      "locale": "zh",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "1"
+      },
+      "text": "已应用筛选：1 条匹配记录。"
+    },
+    {
+      "locale": "zh",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "2"
+      },
+      "text": "已应用筛选：2 条匹配记录。"
+    },
+    {
+      "locale": "zh",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "5"
+      },
+      "text": "已应用筛选：5 条匹配记录。"
+    },
+    {
+      "locale": "zh",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "12"
+      },
+      "text": "已应用筛选：12 条匹配记录。"
+    },
+    {
+      "locale": "zh",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "22"
+      },
+      "text": "已应用筛选：22 条匹配记录。"
+    },
+    {
+      "locale": "pl",
+      "messageId": "save.succeeded",
+      "args": null,
+      "text": "Zapisano pomyślnie."
+    },
+    {
+      "locale": "pl",
+      "messageId": "save.failed",
+      "args": {
+        "detail": "network timeout"
+      },
+      "text": "Nie udało się zapisać: network timeout."
+    },
+    {
+      "locale": "pl",
+      "messageId": "error.generic",
+      "args": {
+        "detail": "disk full"
+      },
+      "text": "Wystąpił błąd: disk full."
+    },
+    {
+      "locale": "pl",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "1"
+      },
+      "text": "Zastosowano filtr: 1 pasujący rekord."
+    },
+    {
+      "locale": "pl",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "2"
+      },
+      "text": "Zastosowano filtr: 2 pasujące rekordy."
+    },
+    {
+      "locale": "pl",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "5"
+      },
+      "text": "Zastosowano filtr: 5 pasujących rekordów."
+    },
+    {
+      "locale": "pl",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "12"
+      },
+      "text": "Zastosowano filtr: 12 pasujących rekordów."
+    },
+    {
+      "locale": "pl",
+      "messageId": "filter.applied",
+      "args": {
+        "count": "22"
+      },
+      "text": "Zastosowano filtr: 22 pasujące rekordy."
+    }
+  ],
+  "batch": {
+    "batchId": "B-GOLDEN",
+    "total": 6,
+    "succeeded": 4,
+    "failed": 2,
+    "failures": [
+      {
+        "id": "r-3",
+        "reason": "simulated rejection of record 3"
+      },
+      {
+        "id": "r-6",
+        "reason": "simulated rejection of record 6"
+      }
+    ],
+    "retryToken": "B-GOLDEN#1"
+  },
+  "batchMessages": {
+    "en": {
+      "batch.failed": "Batch B-GOLDEN failed: 2 record(s) rejected, first id: r-3.",
+      "batch.summary": "Batch B-GOLDEN: 4 records succeeded, 2 records failed."
+    },
+    "pl": {
+      "batch.failed": "Partia B-GOLDEN nie powiodła się: 2 record(s) rejected, first id: r-3.",
+      "batch.summary": "Partia B-GOLDEN: 4 rekordy udały się, 2 rekordy nie udały się."
+    },
+    "zh": {
+      "batch.failed": "批次 B-GOLDEN 失败：2 record(s) rejected, first id: r-3。",
+      "batch.summary": "批次 B-GOLDEN：成功 4 条，失败 2 条。"
+    }
+  }
+}

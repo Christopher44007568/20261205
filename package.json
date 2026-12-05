@@ -1,0 +1,14 @@
+{
+  "name": "localized-a11y-announcer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Localized accessibility announcement station with a Go interface simulator",
+  "scripts": {
+    "test": "node --test web/test/*.test.js",
+    "reconcile": "node scripts/reconcile.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
